@@ -15,7 +15,7 @@ draft: true
 jupyter: python3
 ---
 
-<!-- LUONNOS: kirjoita leipäteksti omalla äänellä. Ranskalaiset viivat ovat runko. Poista draft: true, kun valmis. -->
+
 
 ![](kuvat/nostokuva.png){fig-alt="Kaksi karttaa Uudenmaan, Varsinais-Suomen, Kanta-Hämeen ja Pirkanmaan alueesta. Vasemmalla 7,3 % maa-alasta on yli 1 250 metrin päässä asuinrakennuksista, oikealla 2,9 %, kun myös vapaa-ajan asunnot lasketaan."}
 
