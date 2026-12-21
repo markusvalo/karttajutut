@@ -4,11 +4,11 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, julkaisuohje (#3, PR tulossa) · **main:** pushattu, CI vihreä
+**Päivitetty:** 21.12.2026, PR #4 yhdistetty ja sivusto julkaistu Pagesiin · **main:** `7088701`, CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
-- Repo `markusvalo/karttajutut` on julkinen GitHubissa, ja main on pushattu 21.12.2026. GitHub Pages ei ole vielä päällä.
+- Repo `markusvalo/karttajutut` on julkinen GitHubissa, ja main on pushattu 21.12.2026. Sivusto on GitHub Pagesissa (*Julkaisu* onnistui 21.12.2026).
 - Rakenne päätetty 21.12.2026 (ADR 0001): Quarto-blogi, Cookiecutter Data Science -datakäytäntö, paikka v0.3.3.
 - Ensimmäinen juttu: `posts/2026-12-21-tuulivoima-1250m` (luonnos, `draft: true`).
 - Jutun vaiheet alusta julkaisuun: `docs/julkaisuohje.md` (#3).
@@ -24,13 +24,12 @@
 | Asia | Tila | Seuraava askel |
 |---|---|---|
 | `pixi.lock` | Puuttuu | `pixi install` ja lukon commit. |
-| GitHub Pages | Ei käytössä | Ylläpitäjä: *Settings → Pages → Source: GitHub Actions*. |
 | Codespaces | `.devcontainer/` valmis, ei testattu GitHubissa | Avaa codespace, aja `pixi run esikatselu`. |
 | Actions-versiot `julkaisu.yml` | quarto-actions/setup@v2, upload-pages-artifact@v3, deploy-pages@v4. Dependabot avasi PR:t #1 (deploy-pages 4→5, CI vihreä) ja #2 (upload-pages-artifact 3→5, CI kaatui pixin lataukseen `libclang`, ei liity muutokseen) | Ylläpitäjä päättää; #2:n CI ajetaan uudelleen. |
 
 ## Odottaa ylläpitäjää
 
-- GitHub Pages päälle: *Settings → Pages → Source: GitHub Actions*, sitten *Actions → Julkaisu → Run workflow*.
+- Sivuston tarkistus selaimessa: etusivu ilman luonnosta ja luonnoksen osoite tyhjänä (agentti ei pääse github.io:hon).
 - Pirkanmaan vaihemaakuntakaava *Elonkirjo ja energia*: lainvoimaisuus tarkistettava (valitettu; voimaan 16.6.2025).
 - EV 247/2026 vp -linkin toimivuus jutun lähteissä.
 - Julkaisun jälkeen somekortin tarkistus: LinkedIn Post Inspector ja Facebook Sharing Debugger.
@@ -43,6 +42,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: PR #4 (julkaisuohje) yhdistetty, #3 suljettu; GitHub Pages päällä ja *Julkaisu* vihreä ensimmäistä kertaa.
 - 21.12.2026: julkaisuohje `docs/julkaisuohje.md` (#3). Ylläpitäjän päätös: luonnokset pysyvät tässä julkisessa repossa, näkyvyys hyväksytty; yksityistä luonnosrepoa ei tehdä nyt.
 - 21.12.2026: ensimmäinen push GitHubiin (main `1c5b729`, kolme committia). Actionsissa CI vihreä; Julkaisu: rakennus onnistui, julkaisu kaatui odotetusti (Pages ei päällä, 404); Handover ajetaan vain PR:issä. Dependabot avasi PR:t #1 ja #2.
 - 21.12.2026: repo luotu julkisena GitHubiin (tyhjä, push odottaa); koodin lisenssi MIT (ylläpitäjän päätös), tekstit ja kuvat CC BY 4.0.
