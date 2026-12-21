@@ -1,0 +1,4 @@
+# Profiili `luonnos`: näyttää luonnokset (draft: true) esikatselussa (#13).
+# Käyttö: pixi run esikatselu-luonnos. Julkaisu ei käytä tätä, joten luonnokset pysyvät sivustolla piilossa.
+website:
+  draft-mode: visible

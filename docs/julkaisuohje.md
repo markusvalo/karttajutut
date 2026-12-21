@@ -81,7 +81,8 @@ erillinen päätös.
    toistokomennot) ja *Lähteet*. Erottele viralliset päätökset ja omat tulkinnat.
 3. Luvut tekstiin vain `tulokset.json`:sta. Koodisolut lukevat sen, eivätkä ne aja analyysia.
 4. Jokaisella kuvalla `fig-alt`.
-5. Esikatselu: `pixi run esikatselu` (portti 4200, näyttää myös luonnokset).
+5. Esikatselu: `pixi run esikatselu-luonnos` (portti 4200). Luonnos näkyy etusivulla ja omassa osoitteessaan.
+   Tavallinen `pixi run esikatselu` näyttää sivuston kuten julkaistuna, eli ilman luonnoksia.
 6. Visuaalinen editori: hiiren oikea `index.qmd`:n päällä → *Edit in Visual Mode* (Ctrl+Shift+F4), takaisin
    *Edit in Source Mode*. Toimii Chromessa ja Edgessä. Oikoluku on pois päältä, koska suomen sanakirjaa ei ole (#12).
 

@@ -77,7 +77,7 @@ Vaiheet alusta julkaisuun: [docs/julkaisuohje.md](docs/julkaisuohje.md).
 
 ## Työnkulku
 
-- Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu`
+- Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu` (luonnokset: `esikatselu-luonnos`)
   (portti 4200).
 - Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen, github.dev pieniin
   korjauksiin, raskaat haut ylläpitäjän kehityskoneella.

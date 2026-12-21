@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, oikoluku pois Codespacesista (#12, PR #11) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 21.12.2026, luonnosten esikatselu (#13) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -39,6 +39,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: `pixi run esikatselu` ei näyttänyt luonnosta (Quarton oletus `draft-mode: gone` koskee myös esikatselua). Lisätty profiili `_quarto-luonnos.yml` ja tehtävä `esikatselu-luonnos`; julkaisuohje, README ja CLAUDE.md korjattu (#13). Testattu: luonnoksen sivu tyhjä ilman profiilia, sisältö profiililla.
+- 21.12.2026: PR #11 yhdistetty, #12 suljettu.
 - 21.12.2026: Quarto-editorin oikoluku pois devcontainerissa (`quarto.visualEditor.spelling: false`), koska sanakirjoissa ei ole suomea; ylläpitäjän päätös (#12, PR #11). Visuaalinen editori toimii myös Edgessä.
 - 21.12.2026: PR #10 yhdistetty, #9 suljettu: visuaalinen editori toimii Codespacesissa.
 - 21.12.2026: Codespaces: Quarto-laajennus ei löytänyt pixin Quartoa (vaatii aktivoinnin), korjaus: `QUARTO_*`-muuttujat devcontainerin `remoteEnv`:iin (#9; `.bashrc`-hook ja käynnistysskripti eivät riittäneet, koska laajennus ajaa ympäristön `bin/quarto`:a suoraan); julkaisuohjeeseen visuaalinen editori. Testattu: editori aukeaa Rebuild Containerin jälkeen; Pythonin kielipalvelimen aikakatkaisuvaroitus jää (ei estä kirjoittamista).
@@ -47,8 +49,6 @@
 - 21.12.2026: Dependabotin PR #1 (deploy-pages 4→5) yhdistetty; `julkaisu.yml`:n Actions-versiot ajan tasalla.
 - 21.12.2026: Dependabotin PR #2 (upload-pages-artifact 3→5) yhdistetty; #1:n CI vihreä uusintaajossa. Korjattu aiempi kirjaus, jossa #1:n ja #2:n CI-tulokset olivat väärin päin.
 - 21.12.2026: PR #4 (julkaisuohje) yhdistetty, #3 suljettu; GitHub Pages päällä ja *Julkaisu* vihreä ensimmäistä kertaa.
-- 21.12.2026: julkaisuohje `docs/julkaisuohje.md` (#3). Ylläpitäjän päätös: luonnokset pysyvät tässä julkisessa repossa, näkyvyys hyväksytty; yksityistä luonnosrepoa ei tehdä nyt.
-- 21.12.2026: ensimmäinen push GitHubiin (main `1c5b729`, kolme committia). Actionsissa CI vihreä; Julkaisu: rakennus onnistui, julkaisu kaatui odotetusti (Pages ei päällä, 404); Handover ajetaan vain PR:issä. Dependabot avasi PR:t #1 ja #2.
 
 ## Tiedossa olevat riskit ja huomiot
 
