@@ -1,6 +1,6 @@
 # Julkaisuohje: juttu alusta julkaisuun
 
-Tämä ohje kulkee jutun ideasta LinkedIn-artikkeliin asti. Säännöt, joihin ohje nojaa, ovat [CLAUDE.md](../CLAUDE.md):ssä
+Tämä ohje kulkee jutun ideasta julkaisuun ja LinkedIn-postaukseen asti. Säännöt, joihin ohje nojaa, ovat [CLAUDE.md](../CLAUDE.md):ssä
 (*Juttu*, *Ehdottomat säännöt*), ja rakenteen perustelut ovat [ADR 0001](adr/0001-rakenne.md):ssä.
 
 ## Luonnosten näkyvyys (päätös 21.12.2026)
@@ -48,7 +48,7 @@ erillinen päätös.
    (`python -m analyysit.<aihe>.<vaihe>`).
 2. `hae` lataa raakadatan `data/raw/`:iin (ei muokata), `laske` tuottaa välitulokset ja kirjoittaa jutun kansioon
    pienen `tulokset.json`:n, ja `kuvat` piirtää kuvat `kuvat/`-kansioon.
-3. Kuvat: `nostokuva.png` 1920×1080 (artikkelin kansi, isot luvut), `jakokuva.png` 1200×630 (linkkikortti), muut
+3. Kuvat: `nostokuva.png` 1920×1080 (jutun alku ja etusivun listaus, isot luvut), `jakokuva.png` 1200×630 (linkkikortti), muut
    1600 px leveitä. Jokaisessa kartassa lähde, lisenssi, aineiston ajankohta, CRS, mittakaava ja tarvittaessa
    pohjoisnuoli. Paletit `karttajutut.kartta`:sta, tekstit suomeksi, desimaalipilkku ja tuhaterotin välilyönti.
 4. Testi ilman verkkoa `tests/`:iin. Tarkista `pixi run test` ja `pixi run lint`.
@@ -106,11 +106,11 @@ Keskeneräisen jutun voi yhdistää mainiin, jotta haara ei vanhene: PR, jossa `
 ## 7. Julkaisun jälkeen
 
 1. Avaa juttu osoitteessa `https://markusvalo.github.io/karttajutut/posts/<kansio>/` ja tarkista kuvat ja taulukot.
-2. Tarkista somekortti: [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja
-   [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). Jos kortti on vanha, pyydä uusi haku
-   (*Scrape Again*).
-3. LinkedIn-artikkeli: kansikuvaksi `nostokuva.png`, teksti sivustolta, loppuun rivi
-   "Alun perin julkaistu: <jutun osoite>". Sivusto on alkuperäinen lähde (`canonical-url`).
+2. LinkedIn-postaus: liitä jutun osoite, jolloin linkkikortti (otsikko ja `jakokuva.png`) tulee metatiedoista. Kortti
+   säilyy, vaikka osoitteen poistaa tekstistä, joten tilalle voi kirjoittaa saatteen. LinkedIn-artikkelia ei tehdä:
+   teksti on vain sivustolla (ylläpitäjän päätös 21.12.2026).
+3. Jos kortti näyttää väärältä tai vanhalta: [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja
+   [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/), uusi haku (*Scrape Again*).
 4. Kirjaa handoveriin julkaisu (sivusto ja LinkedIn) omana committinaan.
 
 ## Jutun päivittäminen

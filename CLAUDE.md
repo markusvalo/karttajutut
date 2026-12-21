@@ -1,7 +1,8 @@
 # Ohjeet tekoälyagentille
 
 Tämä repo on julkinen Quarto-sivusto (https://markusvalo.github.io/karttajutut), jossa jokainen juttu on toistettava
-paikkatietoanalyysi. Ylläpitäjä on maanmittari. Jutut ovat suomeksi, ja ne julkaistaan myös LinkedIn-artikkeleina.
+paikkatietoanalyysi. Ylläpitäjä on maanmittari. Jutut ovat suomeksi, ja niistä kerrotaan LinkedIn-postauksella, joka linkittää sivustolle (ei LinkedIn-artikkelia, ylläpitäjän
+päätös 21.12.2026).
 Rakenne on kuvattu ADR:ssä [0001](docs/adr/0001-rakenne.md).
 
 ## Handover: tilannekuva `docs/handover.md` (ehdoton sääntö, ei poikkeuksia)
@@ -57,12 +58,12 @@ Vaiheet alusta julkaisuun: [docs/julkaisuohje.md](docs/julkaisuohje.md).
   suorilla osoitteilla (ylläpitäjän päätös 21.12.2026, ks. julkaisuohje). Luonnokseen ei kirjoiteta mitään, mikä ei
   saa olla julkista ennen julkaisua. Julkaisu: poista `draft`, renderöi paikallisesti (`pixi run renderoi`) ja
   commitoi myös `_freeze/`.
-- Kuvat: `nostokuva.png` 1920×1080 (LinkedIn-artikkelin kansi, isot luvut, vähän tekstiä), `jakokuva.png` 1200×630
+- Kuvat: `nostokuva.png` 1920×1080 (jutun alku ja listaus, isot luvut, vähän tekstiä), `jakokuva.png` 1200×630
   (linkkikortti LinkedInissä ja Facebookissa), muut leveys 1600 px. Jokaisella kuvalla `fig-alt`.
 - Somekortti jutun alkuun: `image` (nostokuva, listaus), `open-graph` ja `twitter-card` (title ≤ 70 merkkiä ilman
   sivuston nimeä, image: jakokuva, image-alt) sekä `description` (≤ 160 merkkiä). Sivustotasolla `canonical-url` ja
-  `og:locale fi_FI` (`_quarto.yml`). Julkaisun jälkeen kortti tarkistetaan LinkedInin Post Inspectorilla ja Facebookin
-  Sharing Debuggerilla. LinkedIn-artikkelin loppuun rivi "Alun perin julkaistu: <sivuston osoite>".
+  `og:locale fi_FI` (`_quarto.yml`). Kortti näkyy LinkedIn-postauksen luonnoksessa; jos se on väärä, tarkistus
+  LinkedInin Post Inspectorilla ja Facebookin Sharing Debuggerilla.
 - Skriptit ajetaan repon juuresta moduuleina (`python -m analyysit.<aihe>.<vaihe>`).
 - Jokainen uusi analyysi saa testin. Testit eivät käytä verkkoa.
 - Yhteinen koodi `src/karttajutut`:iin vasta, kun toinen juttu tarvitsee sitä. Yleishyödyllinen ratkaisu viedään
