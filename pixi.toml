@@ -34,6 +34,8 @@ test = "pytest"
 lint = "ruff check . && ruff format --check ."
 muotoile = "ruff format . && ruff check . --fix"
 esikatselu = "quarto preview --port 4200 --no-browser"
+# Luonnokset näkyviin (profiili _quarto-luonnos.yml, #13)
+esikatselu-luonnos = "quarto preview --profile luonnos --port 4200 --no-browser"
 renderoi = "quarto render"
 # Juttu: tuulivoiman 1 250 metrin sääntö
 tuulivoima-hae = "python -m analyysit.tuulivoima_1250m.hae"
