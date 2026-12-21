@@ -4,13 +4,14 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, ensimmäinen push GitHubiin ja Dependabotin PR:t #1, #2 · **main:** pushattu, CI vihreä
+**Päivitetty:** 21.12.2026, julkaisuohje (#3, PR tulossa) · **main:** pushattu, CI vihreä
 
 ## Tila yhdellä silmäyksellä
 
 - Repo `markusvalo/karttajutut` on julkinen GitHubissa, ja main on pushattu 21.12.2026. GitHub Pages ei ole vielä päällä.
 - Rakenne päätetty 21.12.2026 (ADR 0001): Quarto-blogi, Cookiecutter Data Science -datakäytäntö, paikka v0.3.3.
 - Ensimmäinen juttu: `posts/2026-12-21-tuulivoima-1250m` (luonnos, `draft: true`).
+- Jutun vaiheet alusta julkaisuun: `docs/julkaisuohje.md` (#3).
 
 ## Jutut
 
@@ -42,6 +43,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: julkaisuohje `docs/julkaisuohje.md` (#3). Ylläpitäjän päätös: luonnokset pysyvät tässä julkisessa repossa, näkyvyys hyväksytty; yksityistä luonnosrepoa ei tehdä nyt.
 - 21.12.2026: ensimmäinen push GitHubiin (main `1c5b729`, kolme committia). Actionsissa CI vihreä; Julkaisu: rakennus onnistui, julkaisu kaatui odotetusti (Pages ei päällä, 404); Handover ajetaan vain PR:issä. Dependabot avasi PR:t #1 ja #2.
 - 21.12.2026: repo luotu julkisena GitHubiin (tyhjä, push odottaa); koodin lisenssi MIT (ylläpitäjän päätös), tekstit ja kuvat CC BY 4.0.
 - 21.12.2026: somekortit (jakokuva 1200×630, open-graph/twitter-card, canonical-url, og:locale fi_FI) ja Codespaces-asetukset; ylläpitäjän päätös: kirjoitus selaimessa Codespacesissa.
@@ -50,5 +52,7 @@
 ## Tiedossa olevat riskit ja huomiot
 
 - Repo on julkinen: ei henkilötietoja, salaisuuksia eikä API-avaimia vaativia lähteitä.
+- Luonnokset (`draft: true`) ovat julkisia GitHubissa, ja niiden `kuvat/` ja `tulokset.json` ovat sivustolla suorilla osoitteilla (sivu itse on tyhjä, `draft-mode: gone`). Hyväksytty 21.12.2026; vaihtoehto myöhemmin yksityinen luonnosrepo.
+- Mainissa ei ole haarasuojausta eikä rulesettejä. Issue-pohjien labelit (esim. `tehtävä`) ja milestonet puuttuvat repolta.
 - Ryhdin rakennusdata päivittyy jatkuvasti: uusinta-ajo voi muuttaa lukuja hieman. Jutun luvut ovat `tulokset.json`:ssa.
 - Idea paikkatieto-pohjaan: `karttajutut.virtahaku` (suurten OGC API -pistelähteiden virtahaku) kirjastoon.
