@@ -19,9 +19,9 @@ toisin kerrota.
 | Haluan… | Näin |
 |---|---|
 | toistaa jutun luvut | `pixi install` ja jutun tehtävät, esim. `pixi run tuulivoima-hae`, `-laske`, `-kuvat` |
-| kirjoittaa juttua selaimessa | *Code → Codespaces → Create codespace on main*; avautuu VS Code, jossa pixi ja Quarto. Esikatselu: `pixi run esikatselu` (portti 4200 aukeaa automaattisesti) |
+| kirjoittaa juttua selaimessa | *Code → Codespaces → Create codespace on main*; avautuu VS Code, jossa pixi ja Quarto. Esikatselu: `pixi run esikatselu-luonnos` (portti 4200 aukeaa automaattisesti, luonnokset näkyvät) |
 | korjata pikaisesti tekstiä | paina repon sivulla `.` (github.dev), muokkaa ja commitoi |
-| esikatsella sivustoa | `pixi run esikatselu` (näyttää myös luonnokset) |
+| esikatsella sivustoa | `pixi run esikatselu` (kuten julkaistuna) tai `pixi run esikatselu-luonnos` (myös luonnokset) |
 | tarkistaa somekortin | julkaisun jälkeen [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) |
 | aloittaa uuden jutun tai julkaista sen | [julkaisuohje](docs/julkaisuohje.md): alusta julkaisuun ja LinkedIniin |
 | lisätä lähteen | `config/lahteet.yaml` lisensseineen, tarkistus `pixi run python -m paikka kokoelmat <lähde>` |
