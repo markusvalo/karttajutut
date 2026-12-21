@@ -21,13 +21,13 @@ jupyter: python3
 
 ## Mistä on kyse
 
-- Eduskunta hyväksyi joulukuussa 2026 uuden alueidenkäyttölain (EV 247/2026 vp).
-- **68 § 2 mom.:** Jos tuulivoimaa ohjaava yleiskaava ei sijoitu maakuntakaavan tuulivoima-alueelle, voimala on sijoitettava vähintään 1 250 metrin päähän kolmenlaisista kohteista:
+- Eduskunta hyväksyi joulukuussa 2026 uuden alueidenkäyttölain (`EV 247/2026 vp`).
+- `68 § 2 mom.`: Jos tuulivoimaa ohjaava yleiskaava ei sijoitu maakuntakaavan tuulivoima-alueelle, voimala on sijoitettava vähintään 1 250 metrin päähän kolmenlaisista kohteista:
   - olemassa olevista asuinrakennuksista
   - asuinrakennuspaikoista, joille on myönnetty rakentamislupa
-  - asuinrakennuspaikoista, jotka on osoitettu asemakaavassa tai sellaisessa yleiskaavassa, jota voidaan käyttää rakentamisluvan perusteena (40 §) tai jolla ohjataan rantarakentamista (73 §).
-- Poikkeukset: voimassa oleva tuulivoimakaava (3 mom.) ja 4/5 lähiasukkaiden suostumus (4 mom.).
-- Voimaantulopäivä vahvistetaan myöhemmin. Ennen 1.1.2026 vireille tulleisiin kaavoihin sovelletaan vanhoja säännöksiä (128 §).
+  - asuinrakennuspaikoista, jotka on osoitettu asemakaavassa tai sellaisessa yleiskaavassa, jota voidaan käyttää rakentamisluvan perusteena (`40 §`) tai jolla ohjataan rantarakentamista (`73 §`).
+- Poikkeukset: voimassa oleva tuulivoimakaava (`3 mom.`) ja 4/5 lähiasukkaiden suostumus (`4 mom.`).
+- Voimaantulopäivä vahvistetaan myöhemmin. Ennen 1.1.2026 vireille tulleisiin kaavoihin sovelletaan vanhoja säännöksiä (`128 §`).
 
 ## Mitä jää jäljelle
 
@@ -61,7 +61,7 @@ rivit.append(f"| **Yhteensä** | {f(t['maa_km2'], 0)} | {f(t['A']['vapaa_pct'])}
 Markdown("\n".join(rivit))
 ```
 
-- Pykälä puhuu asuinrakennuksista, mutta mukana ovat myös 73 §:n ranta-alueiden yleiskaavojen rakennuspaikat, jotka ovat usein loma-asutusta. (Oma tulkintani, ei juridinen kanta).
+- Pykälä puhuu asuinrakennuksista, mutta mukana ovat myös 73 §:n ranta-alueiden yleiskaavojen rakennuspaikat, jotka ovat usein loma-asutusta. (Oma tulkintani)
 - Varsinais-Suomessa mökit pudottavat osuuden 5,0 prosentista 1,4 prosenttiin.
 
 ## Maakuntakaavan tuulivoima-alueet
