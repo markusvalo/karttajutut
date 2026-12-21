@@ -4,7 +4,9 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "curl -fsSL https://pixi.sh/install.sh | bash && ~/.pixi/bin/pixi install",
+  // shell-hook ~/.bashrc:hen: VS Code lukee ympäristön kirjautumisshellistä, joten laajennukset (Quarto, Python)
+  // näkevät aktivoidun pixi-ympäristön. Conda-forgen Quarto ei toimi ilman aktivointia (#9).
+  "postCreateCommand": "curl -fsSL https://pixi.sh/install.sh | bash && ~/.pixi/bin/pixi install && echo 'eval \"$(~/.pixi/bin/pixi shell-hook --manifest-path /workspaces/karttajutut/pixi.toml)\"' >> ~/.bashrc",
   "forwardPorts": [
     4200
   ],

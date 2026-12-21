@@ -82,6 +82,8 @@ erillinen päätös.
 3. Luvut tekstiin vain `tulokset.json`:sta. Koodisolut lukevat sen, eivätkä ne aja analyysia.
 4. Jokaisella kuvalla `fig-alt`.
 5. Esikatselu: `pixi run esikatselu` (portti 4200, näyttää myös luonnokset).
+6. Visuaalinen editori: hiiren oikea `index.qmd`:n päällä → *Edit in Visual Mode* (Ctrl+Shift+F4), takaisin
+   *Edit in Source Mode*. Toimii Chromessa; Edgessä se ei auennut (21.12.2026).
 
 ## 5. Luonnos mainiin (valinnainen)
 
