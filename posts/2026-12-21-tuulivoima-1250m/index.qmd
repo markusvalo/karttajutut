@@ -11,7 +11,6 @@ open-graph:
 twitter-card:
   title: "7 vai 3 prosenttia? Tuulivoiman etäisyyssääntö ja mökit"
   image: kuvat/jakokuva.png
-draft: false
 jupyter: python3
 ---
 
