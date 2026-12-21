@@ -43,6 +43,8 @@
       "settings": {
         "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.pixi/envs/default/bin/python",
         "quarto.path": "${containerWorkspaceFolder}/.pixi/envs/default/bin/quarto",
+        // Visuaalisen editorin oikoluvussa ei ole suomen sanakirjaa (#12).
+        "quarto.visualEditor.spelling": false,
         "files.encoding": "utf8",
         "files.eol": "\n",
         "[python]": {
