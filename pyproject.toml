@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "karttajutut"
+version = "0.1.0"
+description = "Karttajuttujen yhteiset apuvälineet: virtahaku, rasterianalyysi ja karttojen tyyli."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.0",
+    "rasterio>=1.4",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "requests>=2.32",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/karttajutut"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "analyysit"]
+extend-exclude = ["_freeze", "_site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+# Kuten paikkatieto-pohjassa: suomenkieliset nimet ja merkkijonot.
+ignore = ["RUF001", "RUF002", "RUF003", "N818"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["karttajutut", "analyysit"]
+known-third-party = ["paikka"]

@@ -1,0 +1,7 @@
+# Kaikkien juttujen yhteiset asetukset.
+# Raskas analyysi ajetaan pixi-tehtävinä (analyysit/<jutto>/), ei renderöinnin aikana. Jutun koodisolut
+# lukevat vain valmiit tulokset (tulokset.json), ja freeze tallentaa niiden tulosteet _freeze/-kansioon,
+# joten julkaisutyönkulku ei aja Pythonia.
+freeze: true
+title-block-banner: true
+author: "Markus Valo"

@@ -1,0 +1,84 @@
+{
+ "parametrit": {
+  "epsg": 3067,
+  "etaisyys_m": 1250,
+  "ruutu_m": 25,
+  "min_yhtenainen_km2": 1.0
+ },
+ "pisteet": {
+  "asuin": 777650,
+  "vapaa_ajan": 245466
+ },
+ "maa_km2": 41528.236875,
+ "tv_alueet": {
+  "lkm": {
+   "Varsinais-Suomi": 22,
+   "Pirkanmaa": 18,
+   "Uusimaa": 4,
+   "Kanta-Häme": 3
+  },
+  "maalla_km2": 400.314375
+ },
+ "maakunnat": {
+  "Uusimaa": {
+   "maa_km2": 9458.553125,
+   "tv_maalla_km2": 70.0725,
+   "A": {
+    "vapaa_km2": 371.13437500000003,
+    "vapaa_pct": 3.9237964844649533
+   },
+   "B": {
+    "vapaa_km2": 175.201875,
+    "vapaa_pct": 1.8523115817462832
+   }
+  },
+  "Varsinais-Suomi": {
+   "maa_km2": 10739.865625,
+   "tv_maalla_km2": 121.355,
+   "A": {
+    "vapaa_km2": 534.3675000000001,
+    "vapaa_pct": 4.975551079113245
+   },
+   "B": {
+    "vapaa_km2": 154.835625,
+    "vapaa_pct": 1.441690523944521
+   }
+  },
+  "Kanta-Häme": {
+   "maa_km2": 5704.356875,
+   "tv_maalla_km2": 55.49625,
+   "A": {
+    "vapaa_km2": 470.4475,
+    "vapaa_pct": 8.247161078960369
+   },
+   "B": {
+    "vapaa_km2": 147.7225,
+    "vapaa_pct": 2.589643376756648
+   }
+  },
+  "Pirkanmaa": {
+   "maa_km2": 15625.46125,
+   "tv_maalla_km2": 153.390625,
+   "A": {
+    "vapaa_km2": 1664.908125,
+    "vapaa_pct": 10.655097461522935
+   },
+   "B": {
+    "vapaa_km2": 722.189375,
+    "vapaa_pct": 4.621875562233403
+   }
+  }
+ },
+ "A": {
+  "vapaa_km2": 3040.8575,
+  "vapaa_pct": 7.322385270419694,
+  "yhtenaisia_alueita": 303,
+  "suurin_km2": 115.729375
+ },
+ "B": {
+  "vapaa_km2": 1199.949375,
+  "vapaa_pct": 2.889478256955256,
+  "yhtenaisia_alueita": 180,
+  "suurin_km2": 64.3925
+ }
+}

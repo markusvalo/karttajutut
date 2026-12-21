@@ -1,0 +1,44 @@
+# Julkaisee sivuston GitHub Pagesiin mainin muutoksista. Ei aja analyysia eikä Pythonia: jutut ovat
+# jäädytettyjä (_freeze/ on Gitissä), ja Quarto vain kokoaa sivut.
+name: Julkaisu
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  rakenna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Renderöi (jäädytetyt tulosteet)
+        run: quarto render
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  julkaise:
+    needs: rakenna
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

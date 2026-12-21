@@ -1,0 +1,15 @@
+---
+title: "Karttajutut"
+subtitle: "Karttoja ja avoimen paikkatiedon analyyseja – menetelmät ja koodi avoimesti"
+listing:
+  contents: posts
+  feed: true
+  sort: "date desc"
+  type: default
+  categories: true
+  date-format: "D.M.YYYY"
+  sort-ui: false
+  filter-ui: false
+page-layout: full
+title-block-banner: true
+---

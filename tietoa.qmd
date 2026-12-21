@@ -1,0 +1,20 @@
+---
+title: "Tietoa"
+---
+
+Olen Markus Valo, maanmittari Helsingin seudulta. Teen karttoja ja analyyseja, joissa yhdistän avoimia
+paikkatietoaineistoja: maankäyttöä, kiinteistöjä, kaavoitusta ja joukkoliikennettä.
+
+## Periaatteet
+
+- **Toistettavuus.** Jokaisen jutun luvut ja kuvat syntyvät
+  [repon](https://github.com/markusvalo/karttajutut) koodista. Ohjeet ovat jutun lopussa ja repon README:ssä.
+- **Lähteet näkyviin.** Jokaisessa kuvassa on lähde, lisenssi ja aineiston ajankohta.
+- **Varaukset kerrotaan.** Jokainen juttu kertoo, mitä analyysi ei huomioi.
+- **Koordinaatistot:** analyysit metrisessä järjestelmässä, yleensä ETRS-TM35FIN (EPSG:3067) tai
+  pääkaupunkiseudulla ETRS-GK25FIN (EPSG:3879).
+
+## Lisenssit
+
+Teksti ja kuvat: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi). Koodi: ks. repon LICENSE.
+Aineistojen lisenssit on kerrottu kunkin jutun lähteissä.

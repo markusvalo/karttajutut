@@ -1,0 +1,109 @@
+# Lähderekisteri. Jokainen lähde: mistä, missä koordinaatistossa, millä lisenssillä.
+# Agentti ja putket lukevat tämän – älä kovakoodaa URL-osoitteita skripteihin.
+# Kenttien kuvaus: paikkatieto-pohjan config/lahteet.yaml (paikka.lahteet).
+# Lähteet ovat yhteisiä kaikille julkaisuille; julkaisu viittaa niihin tunnisteella.
+#
+# Tarkistettu verkosta 21.12.2026 (paikka.lahteet / putket.hae_rakennukset).
+
+lahteet:
+
+  ryhti_rakennukset:
+    nimi: Rakennetun ympäristön tietojärjestelmä (Ryhti) – avoimet rakennukset
+    tyyppi: ogc_api_features
+    url: https://paikkatiedot.ymparisto.fi/geoserver/ryhti_building/ogc/features/v1
+    kokoelma: avoimet_rakennukset
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Rakennetun ympäristön tietojärjestelmä (Ryhti), Suomen ympäristökeskus"
+    paivitys: jatkuva
+    huom: >-
+      Pistemäinen sijaintikeskipiste. Suuri: Uusimaa noin 750 000 rakennusta, joten putket.hae_rakennukset
+      hakee sivut virtana tiedostoon eikä paikka.lahteet.hae():lla muistiin. Haku rajataan CQL-suodattimella
+      (paaasiallinen_kayttotarkoitus).
+
+  ryhti_rakennushankkeet:
+    nimi: Rakennetun ympäristön tietojärjestelmä (Ryhti) – rakennushankkeet
+    tyyppi: ogc_api_features
+    url: https://paikkatiedot.ymparisto.fi/geoserver/ryhti_building/ogc/features/v1
+    kokoelma: avoimet_lupa_rakennukset
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Rakennetun ympäristön tietojärjestelmä (Ryhti), Suomen ympäristökeskus"
+    paivitys: jatkuva
+    huom: Uusien rakennusten luvat; toimenpiteen_tila Suunniteltu tai Aloitettu = rakentamisluvan saanut paikka.
+
+  tk_maakunnat:
+    nimi: Tilastokeskus – maakunnat 1:1 000 000 (2026)
+    tyyppi: wfs
+    url: https://geo.stat.fi/geoserver/tilastointialueet/wfs
+    kokoelma: tilastointialueet:maakunta1000k_2026
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Tilastokeskus, tilastointialueet"
+    paivitys: vuosittain
+    huom: Yleistetty; vain rajaukseen ja kartan taustaksi, ei pinta-aloihin.
+
+  tk_kunnat:
+    nimi: Tilastokeskus – kunnat 1:1 000 000 (2026)
+    tyyppi: wfs
+    url: https://geo.stat.fi/geoserver/tilastointialueet/wfs
+    kokoelma: tilastointialueet:kunta1000k_2026
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Tilastokeskus, tilastointialueet"
+    paivitys: vuosittain
+
+  tk_postinumeroalueet:
+    nimi: Tilastokeskus – postinumeroalueet (2026)
+    tyyppi: wfs
+    url: https://geo.stat.fi/geoserver/postialue/wfs
+    kokoelma: postialue:pno_2026
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Tilastokeskus, postinumeroalueet"
+    paivitys: vuosittain
+    huom: Rantaviivaan rajattu, järvet mukana. Käytetään maa-alan rajaukseen.
+
+  ul_maakuntakaavat:
+    nimi: Uudenmaan voimassa olevien maakuntakaavojen epävirallinen yhdistelmä
+    tyyppi: wfs
+    url: https://kartta.uudenmaanliitto.fi/arcgis/services/Hosted/VoimassaOlevienMaakuntakaavojenYhdistelmaWFS/MapServer/WFSServer
+    kokoelma: VoimassaOlevienMaakuntakaavojenYhdistelmaWFS:OsaAlueet
+    epsg: 3067
+    lisaparametrit: {outputFormat: GEOJSON}
+    lisenssi: CC BY 4.0
+    attribuutio: "Uudenmaan liitto, voimassa olevien maakuntakaavojen yhdistelmä"
+    paivitys: kaavamuutosten mukaan
+    huom: ArcGIS WFS antaa GeoJSONin vain parametrilla outputFormat=GEOJSON. Tuulivoima-alueet (4. vaihemaakuntakaava) kaavaMerkL=tv.
+
+  lt_varsinais_suomi:
+    nimi: Varsinais-Suomen maakuntakaavayhdistelmä (HAME)
+    tyyppi: wfs
+    url: https://geoserver.lounaistieto.fi/geoserver/hame_varsinais_suomi/ows
+    kokoelma: hame_varsinais_suomi:OsaAlueet_hame
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Varsinais-Suomen liitto, Lounaistieto"
+    paivitys: kaavamuutosten mukaan
+    huom: Tuulivoimavaihemaakuntakaava (tv). Selvitysalue (Pyhäranta) jätetään pois.
+
+  lt_kanta_hame:
+    nimi: Kanta-Hämeen maakuntakaava 2040 (HAME)
+    tyyppi: wfs
+    url: https://geoserver.lounaistieto.fi/geoserver/hame_kanta_hame/ows
+    kokoelma: hame_kanta_hame:kanta_hame_yhdelma_osa_alueet
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Hämeen liitto, Lounaistieto"
+    paivitys: kaavamuutosten mukaan
+
+  lt_pirkanmaa:
+    nimi: Pirkanmaan maakuntakaavayhdistelmä (HAME)
+    tyyppi: wfs
+    url: https://geoserver.lounaistieto.fi/geoserver/hame_pirkanmaa/ows
+    kokoelma: hame_pirkanmaa:OsaAlueet
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Pirkanmaan liitto, Lounaistieto"
+    paivitys: kaavamuutosten mukaan
+    huom: Vaihemaakuntakaava Elonkirjo ja energia (voimaan 16.6.2025, valitettu). Tarkista lainvoimaisuus.

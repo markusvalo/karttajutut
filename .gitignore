@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Ympäristöt
+.pixi/
+.venv/
+venv/
+
+# Data – ei Gitiin (Cookiecutter Data Science: raw → interim → processed)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Quarto: _site rakennetaan julkaisutyönkulussa. _freeze/ KUULUU Gitiin (jutun tulosteet ilman uudelleenajoa).
+/_site/
+/.quarto/
+**/*.quarto_ipynb
+
+# Paikkatiedon välitiedostot
+*.aux.xml
+*.ovr
+*.gpkg-shm
+*.gpkg-wal
+*.lock
+!pixi.lock
+
+# Salaisuudet
+.env
+.env.*
+*.key
+
+# Käyttöjärjestelmä ja editorit
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json

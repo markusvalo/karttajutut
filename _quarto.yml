@@ -1,0 +1,36 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - tietoa.qmd
+    - posts/**/index.qmd
+  resources:
+    - posts/**/tulokset.json
+
+lang: fi
+
+website:
+  title: "Karttajutut"
+  description: "Karttoja ja avoimen paikkatiedon analyyseja maankäytöstä, kiinteistöistä ja liikkumisesta. Menetelmät ja koodi avoimesti."
+  site-url: https://markusvalo.github.io/karttajutut
+  repo-url: https://github.com/markusvalo/karttajutut
+  repo-actions: [source, issue]
+  open-graph: true
+  navbar:
+    right:
+      - text: Tietoa
+        href: tietoa.qmd
+      - icon: github
+        href: https://github.com/markusvalo/karttajutut
+      - icon: rss
+        href: index.xml
+  page-footer:
+    left: "Teksti ja kuvat CC BY 4.0, Markus Valo. Aineistojen lisenssit kunkin jutun lähteissä."
+    right: "Tehty [Quartolla](https://quarto.org)"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    lightbox: true

@@ -1,0 +1,38 @@
+# Tuulivoiman 1 250 metrin etäisyyssääntö (alueidenkäyttölaki 68 § 2 mom., EV 247/2026 vp).
+# Analyysin parametrit. Lähteet: config/lahteet.yaml.
+
+julkaisu: posts/2026-12-21-tuulivoima-1250m
+data: tuulivoima-1250m          # data/{raw,interim,processed}/<data>/
+
+epsg: 3067                       # ETRS-TM35FIN: useita maakuntia (CLAUDE.md, sallitut järjestelmät)
+etaisyys_m: 1250
+ruutu_m: 25
+min_yhtenainen_km2: 1.0
+
+maakunnat:                       # Tilastokeskuksen maakuntakoodit
+  "01": Uusimaa
+  "02": Varsinais-Suomi
+  "05": Kanta-Häme
+  "06": Pirkanmaa
+
+rakennukset:
+  lahde: ryhti_rakennukset
+  asuin: [Pientalo, Kerrostalo]
+  vapaa_ajan: [Vapaa-ajan asuinrakennus]
+  poistuneet: [Purettu, Tuhoutunut, Poistettu, Poistunut käytöstä]
+
+hankkeet:
+  lahde: ryhti_rakennushankkeet
+  toimenpide: Uusi rakennus tai rakennelma
+  tilat: [Suunniteltu, Aloitettu]   # rakentamisluvan saanut, ei vielä valmis
+
+maa_ala:
+  lahde: tk_postinumeroalueet       # rantaviivaan rajattu, järvet mukana
+  kunnat: tk_kunnat
+  maakunnat: tk_maakunnat
+
+tuulivoima_alueet:                  # maakuntakaavan tuulivoima-alueet (lähde: maakunta)
+  ul_maakuntakaavat: Uusimaa
+  lt_varsinais_suomi: Varsinais-Suomi
+  lt_kanta_hame: Kanta-Häme
+  lt_pirkanmaa: Pirkanmaa
