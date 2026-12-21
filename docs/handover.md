@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, ensimmäinen push GitHubiin · **main:** `1c5b729` pushattu (tämä päivitys omana committinaan)
+**Päivitetty:** 21.12.2026, ensimmäinen push GitHubiin ja Dependabotin PR:t #1, #2 · **main:** pushattu, CI vihreä
 
 ## Tila yhdellä silmäyksellä
 
@@ -25,7 +25,7 @@
 | `pixi.lock` | Puuttuu | `pixi install` ja lukon commit. |
 | GitHub Pages | Ei käytössä | Ylläpitäjä: *Settings → Pages → Source: GitHub Actions*. |
 | Codespaces | `.devcontainer/` valmis, ei testattu GitHubissa | Avaa codespace, aja `pixi run esikatselu`. |
-| Actions-versiot `julkaisu.yml` | quarto-actions/setup@v2, upload-pages-artifact@v3, deploy-pages@v4 | Tarkista uusimmat; Dependabot päivittää kuukausittain. |
+| Actions-versiot `julkaisu.yml` | quarto-actions/setup@v2, upload-pages-artifact@v3, deploy-pages@v4. Dependabot avasi PR:t #1 (deploy-pages 4→5, CI vihreä) ja #2 (upload-pages-artifact 3→5, CI kaatui pixin lataukseen `libclang`, ei liity muutokseen) | Ylläpitäjä päättää; #2:n CI ajetaan uudelleen. |
 
 ## Odottaa ylläpitäjää
 
@@ -42,7 +42,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
-- 21.12.2026: ensimmäinen push GitHubiin (main `1c5b729`, kolme committia); työnkulut CI, Handover ja Julkaisu rekisteröityivät Actionsiin.
+- 21.12.2026: ensimmäinen push GitHubiin (main `1c5b729`, kolme committia). Actionsissa CI vihreä; Julkaisu: rakennus onnistui, julkaisu kaatui odotetusti (Pages ei päällä, 404); Handover ajetaan vain PR:issä. Dependabot avasi PR:t #1 ja #2.
 - 21.12.2026: repo luotu julkisena GitHubiin (tyhjä, push odottaa); koodin lisenssi MIT (ylläpitäjän päätös), tekstit ja kuvat CC BY 4.0.
 - 21.12.2026: somekortit (jakokuva 1200×630, open-graph/twitter-card, canonical-url, og:locale fi_FI) ja Codespaces-asetukset; ylläpitäjän päätös: kirjoitus selaimessa Codespacesissa.
 - 21.12.2026: luonnos luotu; tuulivoima-analyysi siirretty `analyysit/tuulivoima_1250m`:iin ja ajettu kokonaan.
