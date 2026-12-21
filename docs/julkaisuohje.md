@@ -83,7 +83,7 @@ erillinen päätös.
 4. Jokaisella kuvalla `fig-alt`.
 5. Esikatselu: `pixi run esikatselu` (portti 4200, näyttää myös luonnokset).
 6. Visuaalinen editori: hiiren oikea `index.qmd`:n päällä → *Edit in Visual Mode* (Ctrl+Shift+F4), takaisin
-   *Edit in Source Mode*. Toimii Chromessa; Edgessä se ei auennut (21.12.2026).
+   *Edit in Source Mode*. Toimii Chromessa ja Edgessä. Oikoluku on pois päältä, koska suomen sanakirjaa ei ole (#12).
 
 ## 5. Luonnos mainiin (valinnainen)
 
