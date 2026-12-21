@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | Ylläpitäjä: somekortin tarkistus ja LinkedIn-artikkeli. |
+| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | Ylläpitäjä: LinkedIn-postaus (linkkikortti toimii, tarkistettu postauksen luonnoksessa). |
 
 ## Keskeneräinen työ
 
@@ -27,7 +27,6 @@
 ## Odottaa ylläpitäjää
 
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
-- Julkaisun jälkeen somekortin tarkistus: LinkedIn Post Inspector ja Facebook Sharing Debugger.
 
 ## Ympäristö
 
@@ -37,6 +36,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
 - 21.12.2026: ylläpitäjän päätökset (#17): Pirkanmaan vaihemaakuntakaavan tila jätetään jutussa nykyiselleen, eikä sen lainvoimaisuuteen oteta kantaa; EV 247/2026 vp mainitaan tekstinä ilman linkkiä. Lakiviittausten koodimuotoilu on tarkoituksellinen.
 - 21.12.2026: PR #15 yhdistetty, #16 suljettu: tuulivoima-1250m julkaistu, *Julkaisu* vihreä. Commitoitu `_freeze/` oli vanhentunut (renderöitävä aina tekstimuutoksen jälkeen).
 - 21.12.2026: tuulivoima-1250m: ylläpitäjä kirjoitti tekstin ja poisti `draft`-rivin (PR #15, #16); otsikko *Mitä tämä ei kerro* palautettu (pakollinen osio, testi).
@@ -46,7 +46,6 @@
 - 21.12.2026: Quarto-editorin oikoluku pois devcontainerissa (`quarto.visualEditor.spelling: false`), koska sanakirjoissa ei ole suomea; ylläpitäjän päätös (#12, PR #11). Visuaalinen editori toimii myös Edgessä.
 - 21.12.2026: PR #10 yhdistetty, #9 suljettu: visuaalinen editori toimii Codespacesissa.
 - 21.12.2026: Codespaces: Quarto-laajennus ei löytänyt pixin Quartoa (vaatii aktivoinnin), korjaus: `QUARTO_*`-muuttujat devcontainerin `remoteEnv`:iin (#9; `.bashrc`-hook ja käynnistysskripti eivät riittäneet, koska laajennus ajaa ympäristön `bin/quarto`:a suoraan); julkaisuohjeeseen visuaalinen editori. Testattu: editori aukeaa Rebuild Containerin jälkeen; Pythonin kielipalvelimen aikakatkaisuvaroitus jää (ei estä kirjoittamista).
-- 21.12.2026: `pixi.lock` lisätty (#8), luotu Codespacesin `pixi install` -ajossa (linux-64, win-64, osx-arm64).
 
 ## Tiedossa olevat riskit ja huomiot
 
