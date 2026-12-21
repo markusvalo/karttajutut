@@ -69,7 +69,7 @@ Markdown("\n".join(rivit))
 
 - Sääntö ei koske maakuntakaavan tuulivoima-alueita, mutta Uudenmaan alueet ovat valtaosin muutenkin yli 1 250 metrin päässä asutuksesta.
 
-## Mitä kartat eivät kerro
+## Mitä tämä ei kerro
 
 - Kaavoissa osoitetut rakentamattomat asuinrakennuspaikat puuttuvat (luvut ovat ylärajoja).
 - Voimassa olevia tuulivoimakaavoja ei ole rajattu pois.
