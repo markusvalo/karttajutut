@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, Dependabotin PR #2 yhdistetty, #1 odottaa · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 21.12.2026, Dependabotin PR:t #1 ja #2 yhdistetty · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -25,7 +25,6 @@
 |---|---|---|
 | `pixi.lock` | Puuttuu | `pixi install` ja lukon commit. |
 | Codespaces | `.devcontainer/` valmis, ei testattu GitHubissa | Avaa codespace, aja `pixi run esikatselu`. |
-| Actions-versiot `julkaisu.yml` | quarto-actions/setup@v2, upload-pages-artifact@v5 (#2 yhdistetty), deploy-pages@v4. Dependabotin PR #1 (deploy-pages 4→5) on tarpeellinen; sen CI kaatui pixin lataukseen (`libclang`), uusintaajo vihreä | Ylläpitäjä yhdistää #1. |
 
 ## Odottaa ylläpitäjää
 
@@ -42,6 +41,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: Dependabotin PR #1 (deploy-pages 4→5) yhdistetty; `julkaisu.yml`:n Actions-versiot ajan tasalla.
 - 21.12.2026: Dependabotin PR #2 (upload-pages-artifact 3→5) yhdistetty; #1:n CI vihreä uusintaajossa. Korjattu aiempi kirjaus, jossa #1:n ja #2:n CI-tulokset olivat väärin päin.
 - 21.12.2026: PR #4 (julkaisuohje) yhdistetty, #3 suljettu; GitHub Pages päällä ja *Julkaisu* vihreä ensimmäistä kertaa.
 - 21.12.2026: julkaisuohje `docs/julkaisuohje.md` (#3). Ylläpitäjän päätös: luonnokset pysyvät tässä julkisessa repossa, näkyvyys hyväksytty; yksityistä luonnosrepoa ei tehdä nyt.
