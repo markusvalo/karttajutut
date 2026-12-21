@@ -23,7 +23,7 @@ toisin kerrota.
 | korjata pikaisesti tekstiä | paina repon sivulla `.` (github.dev), muokkaa ja commitoi |
 | esikatsella sivustoa | `pixi run esikatselu` (näyttää myös luonnokset) |
 | tarkistaa somekortin | julkaisun jälkeen [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) |
-| aloittaa uuden jutun | uusi kansio `posts/<vvvv-kk-pp>-<aihe>/` ja alipaketti `analyysit/<aihe>/` (ks. [CLAUDE.md](CLAUDE.md), *Juttu*) |
+| aloittaa uuden jutun tai julkaista sen | [julkaisuohje](docs/julkaisuohje.md): alusta julkaisuun ja LinkedIniin |
 | lisätä lähteen | `config/lahteet.yaml` lisensseineen, tarkistus `pixi run python -m paikka kokoelmat <lähde>` |
 | tietää, mistä luku on peräisin | jutun *Miten laskin* ja *Lähteet* sekä `tulokset.json` jutun kansiossa |
 
