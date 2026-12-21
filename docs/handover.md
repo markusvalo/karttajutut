@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, Codespacesin Quarto-laajennuksen korjaus (#9) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 21.12.2026, PR #10 yhdistetty (#9 suljettu) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -23,7 +23,6 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Codespaces ja Quarto-laajennus (#9) | Korjaus PR #10:ssä, testattu codespacessa 21.12.2026: visuaalinen editori aukeaa | Ylläpitäjä: PR #10:n yhdistäminen. |
 
 ## Odottaa ylläpitäjää
 
@@ -40,6 +39,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: PR #10 yhdistetty, #9 suljettu: visuaalinen editori toimii Codespacesissa.
 - 21.12.2026: Codespaces: Quarto-laajennus ei löytänyt pixin Quartoa (vaatii aktivoinnin), korjaus: `QUARTO_*`-muuttujat devcontainerin `remoteEnv`:iin (#9; `.bashrc`-hook ja käynnistysskripti eivät riittäneet, koska laajennus ajaa ympäristön `bin/quarto`:a suoraan); julkaisuohjeeseen visuaalinen editori. Testattu: editori aukeaa Rebuild Containerin jälkeen; Pythonin kielipalvelimen aikakatkaisuvaroitus jää (ei estä kirjoittamista).
 - 21.12.2026: `pixi.lock` lisätty (#8), luotu Codespacesin `pixi install` -ajossa (linux-64, win-64, osx-arm64).
 - 21.12.2026: Codespaces testattu: `pixi install` valmistui (ensimmäinen asennus useita minuutteja) ja esikatselu (`pixi run esikatselu`, portti 4200) aukesi.
