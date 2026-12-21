@@ -15,7 +15,10 @@ website:
   site-url: https://markusvalo.github.io/karttajutut
   repo-url: https://github.com/markusvalo/karttajutut
   repo-actions: [source, issue]
-  open-graph: true
+  # Somekortit (LinkedIn, Facebook): og:image on jutun jakokuva 1200×630, otsikko open-graph.title (≤ 70 merkkiä).
+  open-graph:
+    locale: fi_FI
+  twitter-card: true
   navbar:
     right:
       - text: Tietoa
@@ -34,3 +37,5 @@ format:
     css: styles.css
     toc: true
     lightbox: true
+    # Sivusto on jutun alkuperäinen lähde, vaikka teksti julkaistaan myös LinkedIn-artikkelina.
+    canonical-url: true

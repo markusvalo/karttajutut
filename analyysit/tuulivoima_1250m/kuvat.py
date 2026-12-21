@@ -2,6 +2,7 @@
 
 Tuottaa kansioon <julkaisu>/kuvat/:
     nostokuva.png     1920×1080, kaksi pienoiskarttaa ja isot luvut (LinkedIn-artikkelin kansi)
+    jakokuva.png      1200×630, sama linkkikorttiin (og:image, LinkedIn ja Facebook)
     kartta.png        maakunnat, luokat ja maakuntakaavojen tuulivoima-alueet
     maakunnittain.png pylväät maakunnittain, muunnelmat A ja B
     ita-uusimaa.png   Uudenmaan tuulivoima-alueet lähempää
@@ -57,6 +58,8 @@ ITA_UUSIMAA_LONLAT = {
     "Myrskylä": (25.850, 60.668),
 }
 ITA_UUSIMAA = (395_000, 6_683_000, 500_000, 6_738_000)
+NOSTOKUVA_PX = (1920, 1080)  # LinkedInin oman artikkelin kansi
+JAKOKUVA_PX = (1200, 630)  # linkkikortti (og:image), LinkedIn ja Facebook, 1,91:1
 
 
 def tm35(paikat: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
@@ -84,8 +87,10 @@ def taustat(ax, naapurit: gpd.GeoDataFrame, luokat, ext) -> None:
     )
 
 
-def nostokuva(t: dict, p: dict, maa: gpd.GeoDataFrame) -> None:
-    fig = plt.figure(figsize=(19.2, 10.8), dpi=100, facecolor="white")
+def kansikuva(t: dict, p: dict, maa: gpd.GeoDataFrame, koko_px: tuple[int, int], tiedosto: str) -> None:
+    """Kaksi pienoiskarttaa ja isot luvut. Fontit skaalautuvat kuvan korkeuden mukaan (1080 px = 1)."""
+    s = koko_px[1] / 1080
+    fig = plt.figure(figsize=(koko_px[0] / 100, koko_px[1] / 100), dpi=100, facecolor="white")
     minx, miny, maxx, maxy = maa.total_bounds
     vari = ListedColormap([(0, 0, 0, 0), "#d3d0cb", k.ORANSSI, k.ORANSSI])
     for i, (nimi, otsake, c) in enumerate(
@@ -103,24 +108,24 @@ def nostokuva(t: dict, p: dict, maa: gpd.GeoDataFrame) -> None:
             x0 + 0.185,
             0.80,
             k.prosentti(t[nimi]["vapaa_pct"]),
-            fontsize=96,
+            fontsize=96 * s,
             fontweight="bold",
             color=c,
             ha="center",
             va="bottom",
         )
-        fig.text(x0 + 0.185, 0.055, otsake, fontsize=34, color="#333", ha="center", va="center")
+        fig.text(x0 + 0.185, 0.055, otsake, fontsize=34 * s, color="#333", ha="center", va="center")
     fig.text(
         0.5,
         0.012,
         "Maa-ala yli 1 250 m:n päässä (alueidenkäyttölaki 68 §), Uusimaa, Varsinais-Suomi, Kanta-Häme ja "
         "Pirkanmaa. Aineistot: Ryhti/RYTJ (SYKE, CC BY 4.0), Tilastokeskus (CC BY 4.0), maakuntaliitot. ETRS-TM35FIN.",
-        fontsize=10,
+        fontsize=max(10 * s, 7),
         color="#888",
         ha="center",
         va="bottom",
     )
-    fig.savefig(p["kuvat"] / "nostokuva.png", dpi=100, facecolor="white")
+    fig.savefig(p["kuvat"] / tiedosto, dpi=100, facecolor="white")
     plt.close(fig)
 
 
@@ -272,7 +277,8 @@ def aja() -> int:
     naapurit = kaikki_mk[~kaikki_mk["maakunta"].isin(a["maakunnat"])]
     haettu = json.loads((p["raw"] / "tk_maakunnat" / "metatiedot.json").read_text(encoding="utf-8"))["haettu"][:10]
     rivi = LAHDERIVI.format(haettu=haettu, ruutu=a["ruutu_m"])
-    nostokuva(t, p, maa)
+    kansikuva(t, p, maa, NOSTOKUVA_PX, "nostokuva.png")
+    kansikuva(t, p, maa, JAKOKUVA_PX, "jakokuva.png")
     yleiskartta(p, maa, naapurit, tv, valitut, kaikki_mk, rivi)
     maakunnittain(t, p, rivi)
     ita_uusimaa(p, maa, naapurit, tv, kunnat, rivi)

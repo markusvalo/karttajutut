@@ -87,3 +87,17 @@ def test_jutulla_on_pakolliset_osiot() -> None:
 
 def test_yhteinen_juuri() -> None:
     assert (JUURI / "_quarto.yml").exists() and isinstance(JUURI, Path)
+
+
+def test_somekortti() -> None:
+    import yaml
+    from PIL import Image
+
+    p = polut(asetukset())
+    teksti = (p["julkaisu"] / "index.qmd").read_text(encoding="utf-8")
+    meta = yaml.safe_load(teksti.split("---")[1])
+    assert len(meta["open-graph"]["title"]) <= 70
+    assert len(meta["description"]) <= 160
+    assert meta["open-graph"]["image"] == meta["twitter-card"]["image"] == "kuvat/jakokuva.png"
+    assert Image.open(p["julkaisu"] / meta["open-graph"]["image"]).size == (1200, 630)
+    assert Image.open(p["julkaisu"] / meta["image"]).size == (1920, 1080)

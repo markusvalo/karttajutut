@@ -1,9 +1,16 @@
 ---
 title: "7 vai 3 prosenttia? Tuulivoiman uusi etäisyyssääntö ja kysymys mökeistä"
-description: "Alueidenkäyttölain 1 250 metrin sääntö jättää kasvukolmion maakunnissa tuulivoimalle 3–7 % maa-alasta – riippuen siitä, lasketaanko vapaa-ajan asunnot asuinrakennuksiksi."
+description: "Alueidenkäyttölain 1 250 metrin sääntö jättää kasvukolmiossa tuulivoimalle 3–7 % maa-alasta – sen mukaan, lasketaanko mökit asuinrakennuksiksi."
 date: 2026-12-21
 categories: [tuulivoima, maankäyttö, alueidenkäyttölaki, Ryhti, avoin data]
 image: kuvat/nostokuva.png
+open-graph:
+  title: "7 vai 3 prosenttia? Tuulivoiman etäisyyssääntö ja mökit"
+  image: kuvat/jakokuva.png
+  image-alt: "Kaksi karttaa: 7,3 % tai 2,9 % maa-alasta jää tuulivoimalle"
+twitter-card:
+  title: "7 vai 3 prosenttia? Tuulivoiman etäisyyssääntö ja mökit"
+  image: kuvat/jakokuva.png
 draft: true
 jupyter: python3
 ---

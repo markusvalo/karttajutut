@@ -53,8 +53,12 @@ Rakenne on kuvattu ADR:ssä [0001](docs/adr/0001-rakenne.md).
   koodisolut lukevat vain `tulokset.json`:n. `freeze: true` (posts/_metadata.yml), joten julkaisu ei aja Pythonia.
 - Keskeneräinen juttu: `draft: true`. Julkaisu: poista `draft`, renderöi paikallisesti (`pixi run renderoi`) ja
   commitoi myös `_freeze/`.
-- Kuvat: nostokuva 1920×1080 (LinkedIn-kansi, isot luvut, vähän tekstiä), muut leveys 1600 px. Jokaisella kuvalla
-  `fig-alt`.
+- Kuvat: `nostokuva.png` 1920×1080 (LinkedIn-artikkelin kansi, isot luvut, vähän tekstiä), `jakokuva.png` 1200×630
+  (linkkikortti LinkedInissä ja Facebookissa), muut leveys 1600 px. Jokaisella kuvalla `fig-alt`.
+- Somekortti jutun alkuun: `image` (nostokuva, listaus), `open-graph` ja `twitter-card` (title ≤ 70 merkkiä ilman
+  sivuston nimeä, image: jakokuva, image-alt) sekä `description` (≤ 160 merkkiä). Sivustotasolla `canonical-url` ja
+  `og:locale fi_FI` (`_quarto.yml`). Julkaisun jälkeen kortti tarkistetaan LinkedInin Post Inspectorilla ja Facebookin
+  Sharing Debuggerilla. LinkedIn-artikkelin loppuun rivi "Alun perin julkaistu: <sivuston osoite>".
 - Skriptit ajetaan repon juuresta moduuleina (`python -m analyysit.<aihe>.<vaihe>`).
 - Jokainen uusi analyysi saa testin. Testit eivät käytä verkkoa.
 - Yhteinen koodi `src/karttajutut`:iin vasta, kun toinen juttu tarvitsee sitä. Yleishyödyllinen ratkaisu viedään
@@ -69,7 +73,10 @@ Rakenne on kuvattu ADR:ssä [0001](docs/adr/0001-rakenne.md).
 
 ## Työnkulku
 
-- Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu`.
+- Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu`
+  (portti 4200).
+- Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen, github.dev pieniin
+  korjauksiin, raskaat haut ylläpitäjän kehityskoneella.
 - Jokainen muutos omaan haaraansa ja PR:ään, jossa `Closes #N`. Commitit Conventional Commits -muodossa
   (`feat(tuulivoima): …`), rungossa *miksi*.
 - Sivusto julkaistaan GitHub Pagesiin työnkululla *Julkaisu* (`julkaisu.yml`) mainiin yhdistämisen jälkeen.

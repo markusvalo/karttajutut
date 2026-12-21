@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, luonnos ennen ensimmäistä committia · **main:** ei vielä (repoa ei ole luotu GitHubiin)
+**Päivitetty:** 21.12.2026, somekortit ja Codespaces (paikallinen luonnos) · **main:** ei vielä (repoa ei ole luotu GitHubiin)
 
 ## Tila yhdellä silmäyksellä
 
@@ -24,6 +24,7 @@
 |---|---|---|
 | `pixi.lock` | Puuttuu | `pixi install` ja lukon commit. |
 | GitHub Pages | Ei käytössä | Repon luonnin jälkeen: *Settings → Pages → Source: GitHub Actions*. |
+| Codespaces | `.devcontainer/` valmis, ei testattu GitHubissa | Repon luonnin jälkeen: avaa codespace, aja `pixi run esikatselu`. |
 | Actions-versiot `julkaisu.yml` | quarto-actions/setup@v2, upload-pages-artifact@v3, deploy-pages@v4 | Tarkista uusimmat; Dependabot päivittää kuukausittain. |
 
 ## Odottaa ylläpitäjää
@@ -32,6 +33,7 @@
 - Koodin lisenssi (esim. MIT). Teksti ja kuvat: CC BY 4.0.
 - Pirkanmaan vaihemaakuntakaava *Elonkirjo ja energia*: lainvoimaisuus tarkistettava (valitettu; voimaan 16.6.2025).
 - EV 247/2026 vp -linkin toimivuus jutun lähteissä.
+- Julkaisun jälkeen somekortin tarkistus: LinkedIn Post Inspector ja Facebook Sharing Debugger.
 
 ## Ympäristö
 
@@ -41,6 +43,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: somekortit (jakokuva 1200×630, open-graph/twitter-card, canonical-url, og:locale fi_FI) ja Codespaces-asetukset; ylläpitäjän päätös: kirjoitus selaimessa Codespacesissa.
 - 21.12.2026: luonnos luotu; tuulivoima-analyysi siirretty `analyysit/tuulivoima_1250m`:iin ja ajettu kokonaan.
 
 ## Tiedossa olevat riskit ja huomiot

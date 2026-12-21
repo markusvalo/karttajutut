@@ -19,7 +19,10 @@ toisin kerrota.
 | Haluan… | Näin |
 |---|---|
 | toistaa jutun luvut | `pixi install` ja jutun tehtävät, esim. `pixi run tuulivoima-hae`, `-laske`, `-kuvat` |
+| kirjoittaa juttua selaimessa | *Code → Codespaces → Create codespace on main*; avautuu VS Code, jossa pixi ja Quarto. Esikatselu: `pixi run esikatselu` (portti 4200 aukeaa automaattisesti) |
+| korjata pikaisesti tekstiä | paina repon sivulla `.` (github.dev), muokkaa ja commitoi |
 | esikatsella sivustoa | `pixi run esikatselu` (näyttää myös luonnokset) |
+| tarkistaa somekortin | julkaisun jälkeen [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) |
 | aloittaa uuden jutun | uusi kansio `posts/<vvvv-kk-pp>-<aihe>/` ja alipaketti `analyysit/<aihe>/` (ks. [CLAUDE.md](CLAUDE.md), *Juttu*) |
 | lisätä lähteen | `config/lahteet.yaml` lisensseineen, tarkistus `pixi run python -m paikka kokoelmat <lähde>` |
 | tietää, mistä luku on peräisin | jutun *Miten laskin* ja *Lähteet* sekä `tulokset.json` jutun kansiossa |
