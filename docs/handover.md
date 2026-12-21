@@ -4,11 +4,11 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, somekortit ja Codespaces (paikallinen luonnos) · **main:** ei vielä (repoa ei ole luotu GitHubiin)
+**Päivitetty:** 21.12.2026, lisenssi MIT ja repon luonti GitHubiin · **main:** ei vielä GitHubissa (push odottaa)
 
 ## Tila yhdellä silmäyksellä
 
-- Repo on paikallinen luonnos. GitHubissa ei vielä ole repoa `markusvalo/karttajutut` eikä Pages-sivustoa.
+- Repo `markusvalo/karttajutut` on luotu julkisena GitHubiin 21.12.2026, mutta se on tyhjä: commitit odottavat pushia.
 - Rakenne päätetty 21.12.2026 (ADR 0001): Quarto-blogi, Cookiecutter Data Science -datakäytäntö, paikka v0.3.3.
 - Ensimmäinen juttu: `posts/2026-12-21-tuulivoima-1250m` (luonnos, `draft: true`).
 
@@ -29,8 +29,8 @@
 
 ## Odottaa ylläpitäjää
 
-- Repon luonti GitHubiin (`markusvalo/karttajutut`, julkinen; päätös 21.12.2026) ja ensimmäinen push.
-- Koodin lisenssi (esim. MIT). Teksti ja kuvat: CC BY 4.0.
+- Ensimmäinen push (`git push -u origin main`). Ajastetun ajon git-välityspalvelin ei saanut tunnuksia uudelle repolle.
+- GitHub Pages päälle: *Settings → Pages → Source: GitHub Actions*, sitten *Actions → Julkaisu → Run workflow*.
 - Pirkanmaan vaihemaakuntakaava *Elonkirjo ja energia*: lainvoimaisuus tarkistettava (valitettu; voimaan 16.6.2025).
 - EV 247/2026 vp -linkin toimivuus jutun lähteissä.
 - Julkaisun jälkeen somekortin tarkistus: LinkedIn Post Inspector ja Facebook Sharing Debugger.
@@ -43,6 +43,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: repo luotu julkisena GitHubiin (tyhjä, push odottaa); koodin lisenssi MIT (ylläpitäjän päätös), tekstit ja kuvat CC BY 4.0.
 - 21.12.2026: somekortit (jakokuva 1200×630, open-graph/twitter-card, canonical-url, og:locale fi_FI) ja Codespaces-asetukset; ylläpitäjän päätös: kirjoitus selaimessa Codespacesissa.
 - 21.12.2026: luonnos luotu; tuulivoima-analyysi siirretty `analyysit/tuulivoima_1250m`:iin ja ajettu kokonaan.
 

@@ -16,5 +16,5 @@ paikkatietoaineistoja: maankäyttöä, kiinteistöjä, kaavoitusta ja joukkoliik
 
 ## Lisenssit
 
-Teksti ja kuvat: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi). Koodi: ks. repon LICENSE.
+Teksti ja kuvat: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi). Koodi: [MIT](https://github.com/markusvalo/karttajutut/blob/main/LICENSE).
 Aineistojen lisenssit on kerrottu kunkin jutun lähteissä.

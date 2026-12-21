@@ -51,5 +51,5 @@ Raskas laskenta ajetaan pixi-tehtävinä, ei renderöinnin aikana. Jutun koodiso
 
 ## Lisenssit ja attribuutio
 
-Teksti ja kuvat: CC BY 4.0. Koodi: <päätetään, ks. docs/handover.md>. Aineistot: lähteiden lisenssit
+Teksti ja kuvat: CC BY 4.0. Koodi: [MIT](LICENSE). Aineistot: lähteiden lisenssit
 `config/lahteet.yaml`:ssa ja jokaisen jutun *Lähteet*-osiossa; jokaisessa kuvassa on lähde- ja lisenssiattribuutio.

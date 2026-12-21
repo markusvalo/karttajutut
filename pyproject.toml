@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Karttajuttujen yhteiset apuvälineet: virtahaku, rasterianalyysi ja karttojen tyyli."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "geopandas>=1.0",
     "rasterio>=1.4",
