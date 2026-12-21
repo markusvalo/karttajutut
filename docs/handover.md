@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 21.12.2026, Dependabotin PR:t #1 ja #2 yhdistetty · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 21.12.2026, Dependabotin PR:t #1 ja #2 yhdistetty, Codespaces testattu · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -23,8 +23,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| `pixi.lock` | Puuttuu | `pixi install` ja lukon commit. |
-| Codespaces | `.devcontainer/` valmis, ei testattu GitHubissa | Avaa codespace, aja `pixi run esikatselu`. |
+| `pixi.lock` | Puuttuu repolta; Codespacesin `pixi install` loi sen (commitoimatta) | Lukko omaan PR:ään. |
 
 ## Odottaa ylläpitäjää
 
@@ -41,6 +40,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 21.12.2026: Codespaces testattu: `pixi install` valmistui (ensimmäinen asennus useita minuutteja) ja esikatselu (`pixi run esikatselu`, portti 4200) aukesi.
 - 21.12.2026: Dependabotin PR #1 (deploy-pages 4→5) yhdistetty; `julkaisu.yml`:n Actions-versiot ajan tasalla.
 - 21.12.2026: Dependabotin PR #2 (upload-pages-artifact 3→5) yhdistetty; #1:n CI vihreä uusintaajossa. Korjattu aiempi kirjaus, jossa #1:n ja #2:n CI-tulokset olivat väärin päin.
 - 21.12.2026: PR #4 (julkaisuohje) yhdistetty, #3 suljettu; GitHub Pages päällä ja *Julkaisu* vihreä ensimmäistä kertaa.
