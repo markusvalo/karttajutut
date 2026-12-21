@@ -4,9 +4,7 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  // shell-hook ~/.bashrc:hen: VS Code lukee ympäristön kirjautumisshellistä, joten laajennukset (Quarto, Python)
-  // näkevät aktivoidun pixi-ympäristön. Conda-forgen Quarto ei toimi ilman aktivointia (#9).
-  "postCreateCommand": "curl -fsSL https://pixi.sh/install.sh | bash && ~/.pixi/bin/pixi install && echo 'eval \"$(~/.pixi/bin/pixi shell-hook --manifest-path /workspaces/karttajutut/pixi.toml)\"' >> ~/.bashrc",
+  "postCreateCommand": "curl -fsSL https://pixi.sh/install.sh | bash && ~/.pixi/bin/pixi install",
   "forwardPorts": [
     4200
   ],
@@ -16,8 +14,19 @@
       "onAutoForward": "openPreview"
     }
   },
+  // Conda-forgen Quarto lukee työkalujen polut aktivointiskriptin QUARTO_*-muuttujista. VS Coden Quarto-laajennus
+  // käynnistää sen aktivoimatta, joten muuttujat annetaan VS Codelle tässä (#9). Pidä samoina kuin
+  // .pixi/envs/default/etc/conda/activate.d/quarto.sh.
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/home/vscode/.pixi/bin",
+    "QUARTO_CONDA_PREFIX": "${containerWorkspaceFolder}/.pixi/envs/default",
+    "QUARTO_SHARE_PATH": "${containerWorkspaceFolder}/.pixi/envs/default/share/quarto",
+    "QUARTO_DENO": "${containerWorkspaceFolder}/.pixi/envs/default/bin/deno",
+    "QUARTO_PANDOC": "${containerWorkspaceFolder}/.pixi/envs/default/bin/pandoc",
+    "QUARTO_ESBUILD": "${containerWorkspaceFolder}/.pixi/envs/default/bin/esbuild",
+    "QUARTO_DART_SASS": "${containerWorkspaceFolder}/.pixi/envs/default/bin/sass",
+    "QUARTO_TYPST": "${containerWorkspaceFolder}/.pixi/envs/default/bin/typst",
+    "QUARTO_TYPST_GATHER": "${containerWorkspaceFolder}/.pixi/envs/default/bin/typst-gather",
     "PYTHONUTF8": "1",
     "LANG": "C.UTF-8"
   },

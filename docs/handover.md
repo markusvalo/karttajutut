@@ -23,7 +23,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Codespaces ja Quarto-laajennus (#9) | Korjaus devcontaineriin, ei testattu uudessa codespacessa | Ylläpitäjä: uusi codespace tai nykyiseen `.bashrc`-rivi ja uudelleenkäynnistys; visuaalisen editorin avaus. |
+| Codespaces ja Quarto-laajennus (#9) | Korjaus PR #10:ssä, ei vielä testattu | Ylläpitäjä: devcontainer.json haarasta, *Rebuild Container*, visuaalisen editorin avaus. |
 
 ## Odottaa ylläpitäjää
 
@@ -40,7 +40,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
-- 21.12.2026: Codespaces: Quarto-laajennus ei löytänyt pixin Quartoa (vaatii aktivoinnin), korjaus `pixi shell-hook` `~/.bashrc`:hen (#9, testaamatta uudessa codespacessa); julkaisuohjeeseen visuaalinen editori.
+- 21.12.2026: Codespaces: Quarto-laajennus ei löytänyt pixin Quartoa (vaatii aktivoinnin), korjaus: `QUARTO_*`-muuttujat devcontainerin `remoteEnv`:iin (#9; `.bashrc`-hook ja käynnistysskripti eivät riittäneet, koska laajennus ajaa ympäristön `bin/quarto`:a suoraan); julkaisuohjeeseen visuaalinen editori.
 - 21.12.2026: `pixi.lock` lisätty (#8), luotu Codespacesin `pixi install` -ajossa (linux-64, win-64, osx-arm64).
 - 21.12.2026: Codespaces testattu: `pixi install` valmistui (ensimmäinen asennus useita minuutteja) ja esikatselu (`pixi run esikatselu`, portti 4200) aukesi.
 - 21.12.2026: Dependabotin PR #1 (deploy-pages 4→5) yhdistetty; `julkaisu.yml`:n Actions-versiot ajan tasalla.
