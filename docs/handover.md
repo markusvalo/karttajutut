@@ -17,17 +17,15 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | Ylläpitäjä: LinkedIn-postaus (linkkikortti toimii, tarkistettu postauksen luonnoksessa). |
+| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Kävijäanalytiikka (#19) | GoatCounter toteutettu PR:ssä #20, ADR 0002 hyväksytty, tunnus luotu | Yhdistäminen, sitten tarkistus oikealla käynnillä |
 
 ## Odottaa ylläpitäjää
 
-- Lupa yhdistää PR #20 (kävijäanalytiikka, #19). GoatCounter-tunnus `karttajutut` luotu 22.12.2026. Yhdistämisen jälkeen: avaa sivusto ja tarkista, että käynti näkyy osoitteessa https://karttajutut.goatcounter.com.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
 ## Ympäristö
@@ -38,6 +36,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 22.12.2026: PR #20 yhdistetty, *Julkaisu* vihreä: GoatCounter-laskuri julkaistulla sivustolla, tunnus `karttajutut` luotu. Laskenta ja kampanjatunniste toimivat oikealla käynnillä (ylläpitäjä testasi). Tuulivoimajutun LinkedIn-postaus julkaistu ennen laskuria, joten tunniste otetaan käyttöön seuraavasta jutusta.
 - 22.12.2026: ylläpitäjän päätös: kävijäanalytiikka GoatCounterilla (`analytiikka.html`, ADR 0002, *Tietoa*, julkaisuohje) (#19); README:n tuulivoima-jutun tila korjattu julkaistuksi.
 - 21.12.2026: PR #18 yhdistetty, #17 suljettu.
 - 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
@@ -47,7 +46,6 @@
 - 21.12.2026: PR #14 yhdistetty, #13 suljettu.
 - 21.12.2026: `pixi run esikatselu` ei näyttänyt luonnosta (Quarton oletus `draft-mode: gone` koskee myös esikatselua). Lisätty profiili `_quarto-luonnos.yml` ja tehtävä `esikatselu-luonnos`; julkaisuohje, README ja CLAUDE.md korjattu (#13). Testattu: luonnoksen sivu tyhjä ilman profiilia, sisältö profiililla.
 - 21.12.2026: PR #11 yhdistetty, #12 suljettu.
-- 21.12.2026: Quarto-editorin oikoluku pois devcontainerissa (`quarto.visualEditor.spelling: false`), koska sanakirjoissa ei ole suomea; ylläpitäjän päätös (#12, PR #11). Visuaalinen editori toimii myös Edgessä.
 
 ## Tiedossa olevat riskit ja huomiot
 
