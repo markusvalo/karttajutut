@@ -23,7 +23,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Kävijäanalytiikka (#19) | GoatCounter toteutettu luonnos-PR:ssä, ADR 0002 hyväksytty | Ylläpitäjän tunnus, sitten yhdistäminen |
+| Kävijäanalytiikka (#19) | GoatCounter toteutettu luonnos-PR:ssä #20, ADR 0002 hyväksytty | Ylläpitäjän tunnus, sitten yhdistäminen |
 
 ## Odottaa ylläpitäjää
 
