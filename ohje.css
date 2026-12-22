@@ -1,0 +1,37 @@
+/* Ylläpitäjän työohje (ohje.qmd). Merkinnän väri ei ole ainoa tieto: osan nimi lukee aina merkinnässä. */
+.osa { display: inline-block; padding: .1rem .5rem; font-size: .75rem; font-weight: 700; border-radius: 3px; white-space: nowrap; }
+.osa.quarto { background: #bcdcf5; color: #10324a; }
+.osa.tekstied { background: #ddd0f0; color: #35204f; }
+.osa.terminaali { background: #263238; color: #fff; }
+.osa.source { background: #f8c68c; color: #4a2a00; }
+.osa.esikatselu { background: #f6e98a; color: #403800; }
+
+.ohje-kehys { overflow-x: auto; margin: 1.5rem 0; }
+table.ohje { width: 100%; min-width: 1180px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .85rem; line-height: 1.45; }
+table.ohje th, table.ohje td { padding: .55rem .6rem; vertical-align: top; text-align: left; border-bottom: 1px solid #d5dade; border-right: 1px solid #e6e9ec; overflow-wrap: anywhere; }
+table.ohje thead th { background: #34495e; color: #fff; }
+table.ohje thead th:nth-child(1) { width: 2.6rem; }
+table.ohje thead th:nth-child(2) { width: 11%; }
+table.ohje thead th:nth-child(4) { width: 17%; }
+table.ohje thead th:nth-child(5) { width: 20%; }
+table.ohje thead th:nth-child(3) { width: 22%; }
+table.ohje .nro { color: #55606a; }
+table.ohje tr.vaihe th { background: #e4e9ed; font-size: 1rem; }
+table.ohje tr.vaihe span { position: sticky; left: .6rem; }
+
+/* Merkintä solun vasempaan yläkulmaan */
+table.ohje td > .osa { display: table; margin: -.55rem 0 .4rem -.6rem; border-radius: 0 0 4px 0; }
+
+table.ohje pre.komento { margin: .35rem 0; padding: .45rem .6rem; background: #263238; border-radius: 4px; white-space: pre-wrap; }
+table.ohje pre.komento code { color: #f1f5f7; background: none; padding: 0; font-size: .8rem; }
+table.ohje .pyynto { margin: 0; padding-left: .6rem; border-left: 3px solid #8a97a3; font-style: italic; }
+
+/* Leveällä näytöllä sarakeotsikot pysyvät näkyvissä */
+@media (min-width: 1250px) {
+  .ohje-kehys { overflow: visible; }
+  table.ohje thead th { position: sticky; top: 0; z-index: 2; }
+}
+
+/* Yksi komento = yksi $-merkki, joten rivittynyt komento ei näytä kahdelta. Merkki ei kopioidu. */
+table.ohje pre.komento code span { color: #f1f5f7; display: inline-block; width: 100%; padding-left: 1.2rem; text-indent: -1.2rem; }
+table.ohje pre.komento code span::before { content: "$ "; color: #9fb3bf; user-select: none; }

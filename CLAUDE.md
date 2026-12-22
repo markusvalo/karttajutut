@@ -48,16 +48,16 @@ Rakenne on kuvattu ADR:ssä [0001](docs/adr/0001-rakenne.md).
 
 ## Juttu
 
-Vaiheet alusta julkaisuun: [docs/julkaisuohje.md](docs/julkaisuohje.md).
+Vaiheet alusta julkaisuun: [ohje.qmd](ohje.qmd) (sivustolla `/ohje.html`, ei valikossa).
 
 - Jokaisessa jutussa on osiot *Mitä tämä ei kerro* (varaukset) ja *Miten laskin* (menetelmä, koodi, toistokomennot)
   sekä *Lähteet*. Viralliset päätökset ja mielipiteet erotellaan.
 - Raskas laskenta ajetaan pixi-tehtävinä (`pixi run <aihe>-hae`, `-laske`, `-kuvat`), ei renderöinnin aikana. Jutun
   koodisolut lukevat vain `tulokset.json`:n. `freeze: true` (posts/_metadata.yml), joten julkaisu ei aja Pythonia.
 - Keskeneräinen juttu: `draft: true`. Luonnos on julkinen GitHubissa, ja sen kuvat ja `tulokset.json` ovat sivustolla
-  suorilla osoitteilla (ylläpitäjän päätös 21.12.2026, ks. julkaisuohje). Luonnokseen ei kirjoiteta mitään, mikä ei
-  saa olla julkista ennen julkaisua. Julkaisu: poista `draft`, renderöi paikallisesti (`pixi run renderoi`) ja
-  commitoi myös `_freeze/`.
+  suorilla osoitteilla (ylläpitäjän päätös 21.12.2026, ks. ohje.qmd). Luonnokseen ei kirjoiteta mitään, mikä ei saa
+  olla julkista ennen julkaisua. Julkaisu: poista `draft`, renderöi (`pixi run renderoi posts/<kansio>/index.qmd`;
+  pelkkä `renderoi` ei päivitä jäädytettyä tekstiä) ja commitoi myös `_freeze/`.
 - Kuvat: `nostokuva.png` 1920×1080 (jutun alku ja listaus, isot luvut, vähän tekstiä), `jakokuva.png` 1200×630
   (linkkikortti LinkedInissä ja Facebookissa), muut leveys 1600 px. Jokaisella kuvalla `fig-alt`.
 - Somekortti jutun alkuun: `image` (nostokuva, listaus), `open-graph` ja `twitter-card` (title ≤ 70 merkkiä ilman
@@ -80,8 +80,8 @@ Vaiheet alusta julkaisuun: [docs/julkaisuohje.md](docs/julkaisuohje.md).
 
 - Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu` (luonnokset: `esikatselu-luonnos`)
   (portti 4200).
-- Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen, github.dev pieniin
-  korjauksiin, raskaat haut ylläpitäjän kehityskoneella.
+- Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen ja jutun korjauksiin
+  (github.dev ei riitä, koska juttu on renderöitävä), raskaat haut ylläpitäjän kehityskoneella.
 - Jokainen muutos omaan haaraansa ja PR:ään, jossa `Closes #N`. Commitit Conventional Commits -muodossa
   (`feat(tuulivoima): …`), rungossa *miksi*.
 - Sivusto julkaistaan GitHub Pagesiin työnkululla *Julkaisu* (`julkaisu.yml`) mainiin yhdistämisen jälkeen.

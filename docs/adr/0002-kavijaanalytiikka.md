@@ -11,7 +11,7 @@ LinkedIn-postauksesta. Rajoitteet: ilmainen taso, ei evästebanneria, ei omaa pa
   Hetznerin palvelimilla Suomessa ja Saksassa.
 - Laskuri on tiedostossa `analytiikka.html` (`include-in-header`, `_quarto.yml`). Skriptin versio on kiinnitetty ja
   tarkistetaan tiivisteellä (SRI). Laskuri latautuu vain osoitteessa markusvalo.github.io.
-- LinkedIn-postauksen linkkiin lisätään `utm_campaign` ja `utm_source` (julkaisuohje).
+- LinkedIn-postauksen linkkiin lisätään `utm_campaign` ja `utm_source` (ohje.qmd).
 - Mittauksesta kerrotaan *Tietoa*-sivulla.
 
 ## Hylätyt vaihtoehdot

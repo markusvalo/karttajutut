@@ -1,0 +1,543 @@
+---
+title: "Jutun elinkaari: ohje alusta loppuun"
+description: "Sivuston ylläpitäjän työohje: jutun vaiheet issuesta LinkedIn-postaukseen."
+page-layout: full
+toc: false
+search: false
+css: ohje.css
+include-in-header:
+  - text: '<meta name="robots" content="noindex">'
+---
+
+<!-- Ylläpitäjän työohje (#22). Ei valikossa eikä haussa. Taulukko on HTML:ää, jotta solujen merkinnät saavat
+     taustavärin. Yksi rivi = yksi toimi; muut sarakkeet jätetään tyhjiksi. -->
+
+Aika kulkee ylhäältä alas. Tee rivit järjestyksessä. Tyhjä sarake tarkoittaa, ettei siellä tehdä mitään.
+
+Korvaa komennoissa ja pyynnöissä:
+
+| Merkintä | Tarkoittaa | Esimerkki |
+|---|---|---|
+| `<aihe>` | jutun lyhyt nimi | `tuulivoima` |
+| `<kansio>` | jutun kansio, päivä ja aihe | `2026-12-21-tuulivoima-1250m` |
+| `#N`, `#M` | issuen ja pull requestin numero | `#16`, `#15` |
+
+Codespaces-solun kulmassa lukee, missä osassa Codespacea toimit:
+[Quarto-editori]{.osa .quarto} [Tekstieditori]{.osa .tekstied} [Terminaali]{.osa .terminaali}
+[Source Control]{.osa .source} [Esikatselu]{.osa .esikatselu}
+
+::: {.column-screen-inset}
+```{=html}
+<div class="ohje-kehys">
+<table class="ohje" data-quarto-disable-processing="true">
+<thead>
+<tr>
+<th scope="col">#</th>
+<th scope="col">Vaihe</th>
+<th scope="col">Codespaces</th>
+<th scope="col">GitHub (repon sivu)</th>
+<th scope="col">Kehityskoneen terminaali</th>
+<th scope="col">Claude (pyyntö)</th>
+<th scope="col">Muu selain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>A. Aloitus</span></th></tr>
+<tr>
+<td class="nro">1</td>
+<th scope="row">Tee issue</th>
+<td></td>
+<td><b>Issues → New issue → Tehtävä</b>. Kirjoita, mitä juttu selvittää, alue, aineistot ja koordinaattijärjestelmä. Paina <b>Create</b> ja ota numero <code>#N</code> talteen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">2</td>
+<th scope="row">Tee haara</th>
+<td></td>
+<td><b>Code</b>-välilehti → haaravalikko (<b>main</b>) → kirjoita <code>juttu/&lt;aihe&gt;</code> → <b>Create branch juttu/&lt;aihe&gt; from main</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">3</td>
+<th scope="row">Pyydä analyysi</th>
+<td></td>
+<td></td>
+<td></td>
+<td><p class="pyynto">Tee jutun &lt;aihe&gt; lähteet, analyysi, testit ja jutun runko (draft: true) haaraan juttu/&lt;aihe&gt;, issue #N. Noudata repon CLAUDE.md:tä ja ohje.qmd:tä. Päivitä handover ja pushaa haaraan.</p></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">4</td>
+<th scope="row">Avaa Codespace</th>
+<td></td>
+<td>Valitse haaravalikosta <code>juttu/&lt;aihe&gt;</code> → <b>Code → Codespaces → Create codespace on juttu/&lt;aihe&gt;</b>. Ensimmäinen käynnistys asentaa ympäristön, odota sen valmistumista.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">5</td>
+<th scope="row">Aseta pull-tapa (kerran uudessa Codespacessa)</th>
+<td><span class="osa terminaali">Terminaali</span>
+Valikko <b>☰ → Terminal → New Terminal</b>.<pre class="komento"><code><span>git config pull.rebase false</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>B. Aineisto ja luvut</span></th></tr>
+<tr>
+<td class="nro">6</td>
+<th scope="row">Hae Clauden muutokset</th>
+<td><span class="osa source">Source Control</span>
+Vasemman reunan haarakuvake → <b>⋯ → Pull</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">7</td>
+<th scope="row">Tarkista lähde (tarvittaessa)</th>
+<td><span class="osa terminaali">Terminaali</span>
+Näyttää lähteen kokoelmat, koordinaattijärjestelmät ja kentät.<pre class="komento"><code><span>pixi run python -m paikka kokoelmat &lt;lähde&gt;</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">8</td>
+<th scope="row">Aja analyysi: kevyt aineisto</th>
+<td><span class="osa terminaali">Terminaali</span>
+Kaikki kolme samalla koneella, koska data ei ole Gitissä.<pre class="komento"><code><span>pixi run &lt;aihe&gt;-hae</span>
+<span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">9</td>
+<th scope="row">TAI aja analyysi: raskas aineisto</th>
+<td></td>
+<td></td>
+<td>Ensimmäisellä kerralla:<pre class="komento"><code><span>git clone https://github.com/markusvalo/karttajutut.git</span></code></pre>Aina, repon kansiossa:<pre class="komento"><code><span>git fetch origin</span>
+<span>git switch juttu/&lt;aihe&gt;</span>
+<span>git pull</span>
+<span>pixi install</span>
+<span>pixi run &lt;aihe&gt;-hae</span>
+<span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre>Vie tulokset haaraan:<pre class="komento"><code><span>git add posts/&lt;kansio&gt;</span>
+<span>git commit -m "feat(&lt;aihe&gt;): add results and figures"</span>
+<span>git push</span></code></pre></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">10</td>
+<th scope="row">Tallenna tai hae tulokset</th>
+<td><span class="osa source">Source Control</span>
+<b>Kevyt:</b> paina <b>+</b> muutosten kohdalla, kirjoita viesti ja valitse <b>Commit ▾ → Commit &amp; Push</b>.<br><b>Raskas:</b> <b>⋯ → Pull</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">11</td>
+<th scope="row">Katso luvut ja kuvat</th>
+<td><span class="osa tekstied">Tekstieditori</span>
+Avaa tiedostopuusta <code>posts/&lt;kansio&gt;/tulokset.json</code> ja <code>kuvat/</code>. Vaatimukset: <a href="#kuvat">Kuvat</a>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>C. Kirjoitus</span></th></tr>
+<tr>
+<td class="nro">12</td>
+<th scope="row">Käynnistä esikatselu</th>
+<td><span class="osa terminaali">Terminaali</span>
+Jätä käyntiin kirjoittamisen ajaksi. Lopetus: <kbd>Ctrl</kbd>+<kbd>C</kbd>.<pre class="komento"><code><span>pixi run esikatselu-luonnos</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">13</td>
+<th scope="row">Avaa esikatselu</th>
+<td><span class="osa esikatselu">Esikatselu</span>
+Aukeaa itsestään. Jos ei: alareunan <b>Ports</b> → portti <b>4200</b> → maapallokuvake. Avaa juttu etusivulta.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">14</td>
+<th scope="row">Täytä otsikkotiedot</th>
+<td><span class="osa tekstied">Tekstieditori</span>
+Avaa <code>posts/&lt;kansio&gt;/index.qmd</code>. Täytä alun <code>---</code>-lohko, ks. <a href="#otsikkotiedot">Otsikkotiedot</a>. Pidä <code>draft: true</code>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">15</td>
+<th scope="row">Kirjoita teksti</th>
+<td><span class="osa quarto">Quarto-editori</span>
+Hiiren oikea tiedoston päällä → <b>Edit in Visual Mode</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>). Takaisin: <b>Edit in Source Mode</b>. Tallenna <kbd>Ctrl</kbd>+<kbd>S</kbd>. Pakolliset osiot: <a href="#teksti">Teksti</a>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">16</td>
+<th scope="row">Tallenna työ GitHubiin (joka kerta, kun lopetat)</th>
+<td><span class="osa source">Source Control</span>
+<b>+</b> kohdassa <b>Changes</b> → viesti, esim. <code>feat(&lt;aihe&gt;): draft text</code> → <b>Commit ▾ → Commit &amp; Push</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">17</td>
+<th scope="row">Jatka toisena päivänä</th>
+<td></td>
+<td><b>Code → Codespaces</b> → valitse sama Codespace. Se pysähtyy 30 minuutin käyttämättömyyden jälkeen ja poistuu oletuksena 30 päivän jälkeen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">18</td>
+<th scope="row">Hae muiden muutokset ennen jatkamista</th>
+<td><span class="osa source">Source Control</span>
+<b>⋯ → Pull</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">19</td>
+<th scope="row">Pyydä tarkistus</th>
+<td></td>
+<td></td>
+<td></td>
+<td><p class="pyynto">Tarkista juttu &lt;aihe&gt; haarassa juttu/&lt;aihe&gt;: luvut vastaavat tulokset.json:ia, linkit, lähteet ja lisenssit, otsikkotietojen pituudet, kieliasu ja henkilötiedot. Ehdota korjauksia, älä muuta tekstiä.</p></td>
+<td></td>
+</tr>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>D. Julkaisu</span></th></tr>
+<tr>
+<td class="nro">20</td>
+<th scope="row">Vaihda kansion päivä (vain, jos julkaisupäivä muuttui)</th>
+<td><span class="osa terminaali">Terminaali</span>
+Lopeta ensin esikatselu.<pre class="komento"><code><span>git mv posts/&lt;vanha&gt; posts/&lt;kansio&gt;</span>
+<span>rm -rf _freeze/posts/&lt;vanha&gt;</span></code></pre>Korjaa sen jälkeen <code>julkaisu:</code> tiedostossa <code>analyysit/&lt;aihe&gt;/asetukset.yaml</code>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">21</td>
+<th scope="row">Poista luonnosmerkintä</th>
+<td><span class="osa tekstied">Tekstieditori</span>
+Poista <code>index.qmd</code>:stä rivi <code>draft: true</code> ja aseta <code>date</code> julkaisupäiväksi. Tallenna.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">22</td>
+<th scope="row">Renderöi ja testaa</th>
+<td><span class="osa terminaali">Terminaali</span>
+Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuutoksen jälkeen, tiedoston polku mukana. Pelkkä <code>pixi run renderoi</code> jättää vanhan tekstin, ja testi kaatuu.<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
+<span>pixi run test</span>
+<span>pixi run lint</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">23</td>
+<th scope="row">Tallenna julkaisuversio</th>
+<td><span class="osa source">Source Control</span>
+<b>+</b> kohdassa <b>Changes</b>. Tarkista, että mukana on myös <code>_freeze/</code>. Viesti <code>feat(&lt;aihe&gt;): publish</code> → <b>Commit ▾ → Commit &amp; Push</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">24</td>
+<th scope="row">Pyydä kirjaukset</th>
+<td></td>
+<td></td>
+<td></td>
+<td><p class="pyynto">Päivitä haaraan juttu/&lt;aihe&gt; README:n Jutut-taulukko (tila: julkaistu) ja docs/handover.md, ja pushaa. Älä yhdistä.</p></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">25</td>
+<th scope="row">Avaa pull request</th>
+<td></td>
+<td><b>Pull requests → New pull request</b> → base <b>main</b>, compare <code>juttu/&lt;aihe&gt;</code> → <b>Create pull request</b>. Kirjoita kuvaukseen <code>Closes #N</code> ja vahvista <b>Create pull request</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">26</td>
+<th scope="row">Odota tarkistukset</th>
+<td></td>
+<td>PR-sivun alareuna: <b>CI</b> ja <b>Handover</b> vihreinä.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">27</td>
+<th scope="row">Jos tarkistus on punainen</th>
+<td></td>
+<td></td>
+<td></td>
+<td><p class="pyynto">PR #M: tarkistus kaatuu. Selvitä syy ja korjaa haaraan.</p></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">28</td>
+<th scope="row">Yhdistä</th>
+<td></td>
+<td><b>Merge pull request → Confirm merge</b>, sitten <b>Delete branch</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">29</td>
+<th scope="row">Seuraa julkaisua</th>
+<td></td>
+<td><b>Actions → Julkaisu</b>: vihreä muutamassa minuutissa. Uusi yritys: <b>Run workflow</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>E. Julkaisun jälkeen</span></th></tr>
+<tr>
+<td class="nro">30</td>
+<th scope="row">Tarkista sivusto</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Avaa <code>https://markusvalo.github.io/karttajutut/posts/&lt;kansio&gt;/</code>. Katso teksti, kuvat, taulukot ja etusivun listaus.</td>
+</tr>
+<tr>
+<td class="nro">31</td>
+<th scope="row">Poista omat käynnit laskurista (kerran per selain)</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Avaa <code>https://markusvalo.github.io/karttajutut/#toggle-goatcounter</code>.</td>
+</tr>
+<tr>
+<td class="nro">32</td>
+<th scope="row">Julkaise LinkedInissä</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Uusi postaus, liitä osoite:<br><code>https://markusvalo.github.io/karttajutut/posts/&lt;kansio&gt;/?utm_campaign=&lt;aihe&gt;&amp;utm_source=linkedin</code><br>Odota linkkikorttia. Sen jälkeen osoitteen voi poistaa tekstistä ja kirjoittaa saatteen.</td>
+</tr>
+<tr>
+<td class="nro">33</td>
+<th scope="row">Jos linkkikortti on väärä</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Hae uudelleen: <a href="https://www.linkedin.com/post-inspector/">LinkedIn Post Inspector</a> tai <a href="https://developers.facebook.com/tools/debug/">Facebook Sharing Debugger</a> (<b>Scrape Again</b>).</td>
+</tr>
+<tr>
+<td class="nro">34</td>
+<th scope="row">Kirjaa julkaisu</th>
+<td></td>
+<td></td>
+<td></td>
+<td><p class="pyynto">Juttu &lt;aihe&gt; on julkaistu sivustolla ja LinkedInissä. Kirjaa handoveriin ja avaa PR.</p></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">35</td>
+<th scope="row">Yhdistä kirjaus</th>
+<td></td>
+<td>Avaa Clauden PR → <b>Merge pull request → Confirm merge</b>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">36</td>
+<th scope="row">Poista Codespace</th>
+<td></td>
+<td><b>Code → Codespaces</b> → Codespacen <b>⋯ → Delete</b>. Tarkista ensin, että kaikki on pushattu.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">37</td>
+<th scope="row">Seuraa lukijoita</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="https://karttajutut.goatcounter.com">GoatCounter</a> → <b>Campaigns</b>: LinkedInistä tulleet.</td>
+</tr>
+<tr class="vaihe"><th colspan="7" scope="rowgroup"><span>F. Julkaistun jutun korjaus</span></th></tr>
+<tr>
+<td class="nro">38</td>
+<th scope="row">Tee haara ja Codespace</th>
+<td></td>
+<td>Kuten kohdissa 2 ja 4, haaran nimi <code>korjaus/&lt;aihe&gt;</code>. Tee ensin issue.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">39</td>
+<th scope="row">Korjaa teksti</th>
+<td><span class="osa quarto">Quarto-editori</span>
+Korjaa ja lisää jutun loppuun päivitysmerkintä: päivä ja mitä muuttui.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">40</td>
+<th scope="row">Jos luvut muuttuvat</th>
+<td><span class="osa terminaali">Terminaali</span>
+<pre class="komento"><code><span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre>Data puuttuu uudesta Codespacesta: aja ensin <code>-hae</code>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">41</td>
+<th scope="row">Renderöi</th>
+<td><span class="osa terminaali">Terminaali</span>
+<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
+<span>pixi run test</span></code></pre></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="nro">42</td>
+<th scope="row">Tallenna ja julkaise</th>
+<td><span class="osa source">Source Control</span>
+<b>+ → viesti → Commit ▾ → Commit &amp; Push</b>. Jatka riviltä <i>Pyydä kirjaukset</i> riville <i>Tarkista sivusto</i>.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+```
+:::
+
+## Luonnoksen voi viedä mainiin kesken {#luonnos-mainiin}
+
+Pitkään kesken olevan jutun voi yhdistää mainiin, jotta haara ei vanhene. Tee PR kuten taulukossa, mutta pidä
+`draft: true` ja kirjoita kuvaukseen `Refs #N`. Renderöi ja päivitä handover myös silloin. `Closes #N` tulee vasta julkaisun PR:ään.
+
+## Luonnosten näkyvyys {#nakyvyys}
+
+Repo on julkinen, ja luonnosten näkyvyys on hyväksytty (ylläpitäjän päätös 21.12.2026). Älä kirjoita luonnokseen mitään,
+mikä ei saa olla julkista ennen julkaisua.
+
+| Missä | Mitä luonnoksesta näkyy |
+|---|---|
+| GitHub (repo ja historia) | kaikki: teksti, kuvat, `tulokset.json` ja koodi |
+| Sivusto | sivun osoite on olemassa, mutta sivu on tyhjä, eikä se ole listauksessa, haussa, RSS:ssä eikä sivukartassa |
+| Sivusto, suorat osoitteet | haaran yhdistämisen jälkeen `kuvat/` ja `tulokset.json` |
+
+Jos luonnoksen on pysyttävä piilossa, vaihtoehto on yksityinen luonnosrepo. Siitä tehdään erillinen päätös.
+
+## Kansiot ja lähteet {#kansiot}
+
+```
+posts/<vvvv-kk-pp>-<aihe>/index.qmd    teksti (päivä on suunniteltu julkaisupäivä)
+posts/<vvvv-kk-pp>-<aihe>/kuvat/       kuvat, ja tulokset.json samassa jutun kansiossa
+analyysit/<aihe_alaviivoin>/           __init__.py, asetukset.yaml, hae.py, laske.py, kuvat.py
+tests/test_<aihe_alaviivoin>.py        testi ilman verkkoa
+```
+
+- Malli: `analyysit/tuulivoima_1250m/`. `asetukset.yaml`:n `julkaisu:` osoittaa jutun kansioon, `data:` datakansioon
+  ja `epsg:` kertoo analyysin koordinaattijärjestelmän (EPSG:3067 maakunnat ja koko Suomi, EPSG:3879 pääkaupunkiseutu
+  ja tonttitaso).
+- `pixi.toml`:iin tehtävät `<aihe>-hae`, `<aihe>-laske` ja `<aihe>-kuvat`. Raakadataa (`data/raw/`) ei muokata.
+- Jokainen lähde lisätään `config/lahteet.yaml`:iin lisenssin, attribuution ja ajankohdan kanssa ennen käyttöä.
+  Ei API-avaimia vaativia lähteitä ilman päätöstä, ei henkilötietoja. OpenStreetMap (ODbL) mainitaan aina.
+
+## Kuvat {#kuvat}
+
+| Kuva | Koko | Käyttö |
+|---|---|---|
+| `nostokuva.png` | 1920×1080 | jutun alku ja etusivun listaus, isot luvut, vähän tekstiä |
+| `jakokuva.png` | 1200×630 | linkkikortti |
+| muut | leveys 1600 px | jutun kuvat |
+
+Jokaisessa kartassa on lähde, lisenssi, aineiston ajankohta, koordinaattijärjestelmä, mittakaava ja tarvittaessa
+pohjoisnuoli. Paletit tulevat moduulista `karttajutut.kartta`. Desimaalierotin on pilkku ja tuhaterotin välilyönti.
+
+## Otsikkotiedot {#otsikkotiedot}
+
+```yaml
+---
+title: "..."                      # pääotsikko
+description: "..."                # enintään 160 merkkiä, listaus ja hakukoneet
+date: vvvv-kk-pp
+categories: [...]
+image: kuvat/nostokuva.png        # listaus
+open-graph:
+  title: "..."                    # enintään 70 merkkiä, ilman sivuston nimeä
+  image: kuvat/jakokuva.png
+  image-alt: "..."
+twitter-card:
+  title: "..."
+  image: kuvat/jakokuva.png
+draft: true                       # poistetaan julkaisussa
+jupyter: python3
+---
+```
+
+## Teksti {#teksti}
+
+- Ensin aihe ja tulokset omalla äänellä. Lopussa aina *Mitä tämä ei kerro*, *Miten laskin* (menetelmä, koodi ja
+  toistokomennot) ja *Lähteet*.
+- Viralliset päätökset ja omat tulkinnat erotellaan.
+- Luvut vain `tulokset.json`:sta. Koodisolut lukevat sen eivätkä aja analyysia.
+- Jokaisella kuvalla on `fig-alt`.
+- LinkedIniin tehdään vain postaus linkillä, ei artikkelia (ylläpitäjän päätös 21.12.2026).
