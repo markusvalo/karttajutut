@@ -264,7 +264,7 @@ Poista <code>index.qmd</code>:stä rivi <code>draft: true</code> ja aseta <code>
 <td class="nro">22</td>
 <th scope="row">Renderöi ja testaa</th>
 <td><span class="osa terminaali">Terminaali</span>
-Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuutoksen jälkeen, tiedoston polku mukana. Pelkkä <code>pixi run renderoi</code> jättää vanhan tekstin.<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
+Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuutoksen jälkeen, tiedoston polku mukana. Pelkkä <code>pixi run renderoi</code> jättää vanhan tekstin, ja testi kaatuu.<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
 <span>pixi run test</span>
 <span>pixi run lint</span></code></pre></td>
 <td></td>
