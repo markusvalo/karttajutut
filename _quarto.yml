@@ -3,6 +3,7 @@ project:
   render:
     - index.qmd
     - tietoa.qmd
+    - ohje.qmd
     - posts/**/index.qmd
   resources:
     - posts/**/tulokset.json
@@ -38,5 +39,5 @@ format:
     include-in-header: analytiikka.html
     toc: true
     lightbox: true
-    # Sivusto on jutun alkuperäinen lähde, vaikka teksti julkaistaan myös LinkedIn-artikkelina.
+    # Sivusto on jutun alkuperäinen lähde, ja LinkedIn-postaus linkittää siihen.
     canonical-url: true
