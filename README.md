@@ -12,7 +12,7 @@ toisin kerrota.
 
 | Päivä | Juttu | Analyysi | Tila |
 |---|---|---|---|
-| 2026-12-21 | [7 vai 3 prosenttia? Tuulivoiman uusi etäisyyssääntö ja kysymys mökeistä](posts/2026-12-21-tuulivoima-1250m/index.qmd) | [`analyysit/tuulivoima_1250m`](analyysit/tuulivoima_1250m) | luonnos |
+| 2026-12-21 | [7 vai 3 prosenttia? Tuulivoiman uusi etäisyyssääntö ja kysymys mökeistä](posts/2026-12-21-tuulivoima-1250m/index.qmd) | [`analyysit/tuulivoima_1250m`](analyysit/tuulivoima_1250m) | julkaistu |
 
 ## Haluan…
 
@@ -25,6 +25,7 @@ toisin kerrota.
 | tarkistaa somekortin | näkyy LinkedIn-postauksen luonnoksessa; tarvittaessa [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) |
 | aloittaa uuden jutun tai julkaista sen | [julkaisuohje](docs/julkaisuohje.md): alusta julkaisuun ja LinkedIniin |
 | lisätä lähteen | `config/lahteet.yaml` lisensseineen, tarkistus `pixi run python -m paikka kokoelmat <lähde>` |
+| katsoa kävijämäärät | https://karttajutut.goatcounter.com (GoatCounter, [ADR 0002](docs/adr/0002-kavijaanalytiikka.md)) |
 | tietää, mistä luku on peräisin | jutun *Miten laskin* ja *Lähteet* sekä `tulokset.json` jutun kansiossa |
 
 ## Rakenne

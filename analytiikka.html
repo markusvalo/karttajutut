@@ -1,0 +1,13 @@
+<!-- Kävijämittaus: GoatCounter, ei evästeitä (ADR 0002). Laskee vain julkaistun sivuston: ei localhostia,
+     Codespacesin esikatselua eikä kopioita. Versio on kiinnitetty, ja selain tarkistaa sen tiivisteen (SRI). -->
+<script>
+  if (location.hostname === "markusvalo.github.io") {
+    const laskuri = document.createElement("script");
+    laskuri.async = true;
+    laskuri.src = "https://gc.zgo.at/count.v5.js";
+    laskuri.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+    laskuri.crossOrigin = "anonymous";
+    laskuri.dataset.goatcounter = "https://karttajutut.goatcounter.com/count";
+    document.head.appendChild(laskuri);
+  }
+</script>
