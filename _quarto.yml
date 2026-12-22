@@ -35,6 +35,7 @@ format:
   html:
     theme: cosmo
     css: styles.css
+    include-in-header: analytiikka.html
     toc: true
     lightbox: true
     # Sivusto on jutun alkuperäinen lähde, vaikka teksti julkaistaan myös LinkedIn-artikkelina.

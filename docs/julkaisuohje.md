@@ -106,12 +106,16 @@ Keskeneräisen jutun voi yhdistää mainiin, jotta haara ei vanhene: PR, jossa `
 ## 7. Julkaisun jälkeen
 
 1. Avaa juttu osoitteessa `https://markusvalo.github.io/karttajutut/posts/<kansio>/` ja tarkista kuvat ja taulukot.
-2. LinkedIn-postaus: liitä jutun osoite, jolloin linkkikortti (otsikko ja `jakokuva.png`) tulee metatiedoista. Kortti
+2. LinkedIn-postaus: liitä jutun osoite tunnisteella
+   `https://markusvalo.github.io/karttajutut/posts/<kansio>/?utm_campaign=<aihe>&utm_source=linkedin`, jotta postauksen
+   lukijat näkyvät GoatCounterissa kohdassa *Campaigns* (LinkedInin sovellus ei aina välitä viittaajaa). Tällöin linkkikortti (otsikko ja `jakokuva.png`) tulee metatiedoista. Kortti
    säilyy, vaikka osoitteen poistaa tekstistä, joten tilalle voi kirjoittaa saatteen. LinkedIn-artikkelia ei tehdä:
    teksti on vain sivustolla (ylläpitäjän päätös 21.12.2026).
 3. Jos kortti näyttää väärältä tai vanhalta: [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) ja
    [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/), uusi haku (*Scrape Again*).
-4. Kirjaa handoveriin julkaisu (sivusto ja LinkedIn) omana committinaan.
+4. Omat käynnit pois luvuista: avaa sivusto kerran jokaisella selaimellasi osoitteessa
+   `https://markusvalo.github.io/karttajutut/#toggle-goatcounter`.
+5. Kirjaa handoveriin julkaisu (sivusto ja LinkedIn) omana committinaan.
 
 ## Jutun päivittäminen
 
