@@ -80,8 +80,8 @@ Vaiheet alusta julkaisuun: [ohje.qmd](ohje.qmd) (sivustolla `/ohje.html`, ei val
 
 - Ympäristö `pixi install`, testit `pixi run test`, linttaus `pixi run lint`, esikatselu `pixi run esikatselu` (luonnokset: `esikatselu-luonnos`)
   (portti 4200).
-- Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen, github.dev pieniin
-  korjauksiin, raskaat haut ylläpitäjän kehityskoneella.
+- Editori: GitHub Codespaces (`.devcontainer/`: pixi ja Quarto-laajennus) kirjoittamiseen ja jutun korjauksiin
+  (github.dev ei riitä, koska juttu on renderöitävä), raskaat haut ylläpitäjän kehityskoneella.
 - Jokainen muutos omaan haaraansa ja PR:ään, jossa `Closes #N`. Commitit Conventional Commits -muodossa
   (`feat(tuulivoima): …`), rungossa *miksi*.
 - Sivusto julkaistaan GitHub Pagesiin työnkululla *Julkaisu* (`julkaisu.yml`) mainiin yhdistämisen jälkeen.

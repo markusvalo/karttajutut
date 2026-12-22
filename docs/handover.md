@@ -23,10 +23,10 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Rautalankaohje `ohje.qmd` (#22) | PR #23 avattu | Ylläpitäjä lukee ja yhdistää. |
 
 ## Odottaa ylläpitäjää
 
+- `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
 ## Ympäristö
@@ -37,6 +37,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
 - 22.12.2026: `tests/test_freeze.py` kaataa CI:n, jos julkaistun jutun `_freeze/` ei vastaa `index.qmd`:tä (ylläpitäjän päätös, #22). Luonnokset ohitetaan.
 - 22.12.2026: `ohje.qmd` (sivustolla `/ohje.html`, ei valikossa, haussa eikä hakukoneissa) korvaa `docs/julkaisuohje.md`:n (ylläpitäjän päätökset, #22). Elinkaari on taulukko, jossa on sarake Codespacesille, GitHubille, kehityskoneelle, Claudelle ja muulle selaimelle.
 - 22.12.2026: havainto (testattu): `pixi run renderoi` ilman polkua ei päivitä muutettua tekstiä, kun `_freeze/` on olemassa. Oikea komento on `pixi run renderoi posts/<kansio>/index.qmd`. CLAUDE.md, README ja ohje korjattu.
@@ -46,7 +47,6 @@
 - 21.12.2026: PR #18 yhdistetty, #17 suljettu.
 - 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
 - 21.12.2026: ylläpitäjän päätökset (#17): Pirkanmaan vaihemaakuntakaavan tila jätetään jutussa nykyiselleen, eikä sen lainvoimaisuuteen oteta kantaa; EV 247/2026 vp mainitaan tekstinä ilman linkkiä. Lakiviittausten koodimuotoilu on tarkoituksellinen.
-- 21.12.2026: PR #15 yhdistetty, #16 suljettu: tuulivoima-1250m julkaistu, *Julkaisu* vihreä. Commitoitu `_freeze/` oli vanhentunut (renderöitävä aina tekstimuutoksen jälkeen).
 
 ## Tiedossa olevat riskit ja huomiot
 
