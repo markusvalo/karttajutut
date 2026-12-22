@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | Ylläpitäjä: LinkedIn-postaus (linkkikortti toimii, tarkistettu postauksen luonnoksessa). |
+| tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
 
@@ -37,7 +37,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
-- 22.12.2026: PR #20 yhdistetty, *Julkaisu* vihreä: GoatCounter-laskuri julkaistulla sivustolla, tunnus `karttajutut` luotu.
+- 22.12.2026: PR #20 yhdistetty, *Julkaisu* vihreä: GoatCounter-laskuri julkaistulla sivustolla, tunnus `karttajutut` luotu. Tuulivoimajutun LinkedIn-postaus julkaistu ennen laskuria, joten tunniste otetaan käyttöön seuraavasta jutusta.
 - 22.12.2026: ylläpitäjän päätös: kävijäanalytiikka GoatCounterilla (`analytiikka.html`, ADR 0002, *Tietoa*, julkaisuohje) (#19); README:n tuulivoima-jutun tila korjattu julkaistuksi.
 - 21.12.2026: PR #18 yhdistetty, #17 suljettu.
 - 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
