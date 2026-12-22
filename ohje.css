@@ -31,3 +31,7 @@ table.ohje .pyynto { margin: 0; padding-left: .6rem; border-left: 3px solid #8a9
   .ohje-kehys { overflow: visible; }
   table.ohje thead th { position: sticky; top: 0; z-index: 2; }
 }
+
+/* Yksi komento = yksi $-merkki, joten rivittynyt komento ei näytä kahdelta. Merkki ei kopioidu. */
+table.ohje pre.komento code span { display: inline-block; width: 100%; padding-left: 1.2rem; text-indent: -1.2rem; }
+table.ohje pre.komento code span::before { content: "$ "; color: #9fb3bf; user-select: none; }

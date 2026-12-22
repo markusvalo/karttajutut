@@ -83,7 +83,7 @@ Codespaces-solun kulmassa lukee, missä osassa Codespacea toimit:
 <td class="nro">5</td>
 <th scope="row">Aseta pull-tapa (kerran uudessa Codespacessa)</th>
 <td><span class="osa terminaali">Terminaali</span>
-Valikko <b>☰ → Terminal → New Terminal</b>.<pre class="komento"><code>git config pull.rebase false</code></pre></td>
+Valikko <b>☰ → Terminal → New Terminal</b>.<pre class="komento"><code><span>git config pull.rebase false</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
@@ -104,7 +104,7 @@ Vasemman reunan haarakuvake → <b>⋯ → Pull</b>.</td>
 <td class="nro">7</td>
 <th scope="row">Tarkista lähde (tarvittaessa)</th>
 <td><span class="osa terminaali">Terminaali</span>
-Näyttää lähteen kokoelmat, koordinaattijärjestelmät ja kentät.<pre class="komento"><code>pixi run python -m paikka kokoelmat &lt;lähde&gt;</code></pre></td>
+Näyttää lähteen kokoelmat, koordinaattijärjestelmät ja kentät.<pre class="komento"><code><span>pixi run python -m paikka kokoelmat &lt;lähde&gt;</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
@@ -114,9 +114,9 @@ Näyttää lähteen kokoelmat, koordinaattijärjestelmät ja kentät.<pre class=
 <td class="nro">8</td>
 <th scope="row">Aja analyysi: kevyt aineisto</th>
 <td><span class="osa terminaali">Terminaali</span>
-Kaikki kolme samalla koneella, koska data ei ole Gitissä.<pre class="komento"><code>pixi run &lt;aihe&gt;-hae
-pixi run &lt;aihe&gt;-laske
-pixi run &lt;aihe&gt;-kuvat</code></pre></td>
+Kaikki kolme samalla koneella, koska data ei ole Gitissä.<pre class="komento"><code><span>pixi run &lt;aihe&gt;-hae</span>
+<span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
@@ -127,15 +127,15 @@ pixi run &lt;aihe&gt;-kuvat</code></pre></td>
 <th scope="row">TAI aja analyysi: raskas aineisto</th>
 <td></td>
 <td></td>
-<td>Ensimmäisellä kerralla:<pre class="komento"><code>git clone https://github.com/markusvalo/karttajutut.git</code></pre>Aina, repon kansiossa:<pre class="komento"><code>git fetch origin
-git switch juttu/&lt;aihe&gt;
-git pull
-pixi install
-pixi run &lt;aihe&gt;-hae
-pixi run &lt;aihe&gt;-laske
-pixi run &lt;aihe&gt;-kuvat</code></pre>Vie tulokset haaraan:<pre class="komento"><code>git add posts/&lt;kansio&gt;
-git commit -m "feat(&lt;aihe&gt;): add results and figures"
-git push</code></pre></td>
+<td>Ensimmäisellä kerralla:<pre class="komento"><code><span>git clone https://github.com/markusvalo/karttajutut.git</span></code></pre>Aina, repon kansiossa:<pre class="komento"><code><span>git fetch origin</span>
+<span>git switch juttu/&lt;aihe&gt;</span>
+<span>git pull</span>
+<span>pixi install</span>
+<span>pixi run &lt;aihe&gt;-hae</span>
+<span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre>Vie tulokset haaraan:<pre class="komento"><code><span>git add posts/&lt;kansio&gt;</span>
+<span>git commit -m "feat(&lt;aihe&gt;): add results and figures"</span>
+<span>git push</span></code></pre></td>
 <td></td>
 <td></td>
 </tr>
@@ -164,7 +164,7 @@ Avaa tiedostopuusta <code>posts/&lt;kansio&gt;/tulokset.json</code> ja <code>kuv
 <td class="nro">12</td>
 <th scope="row">Käynnistä esikatselu</th>
 <td><span class="osa terminaali">Terminaali</span>
-Jätä käyntiin kirjoittamisen ajaksi. Lopetus: <kbd>Ctrl</kbd>+<kbd>C</kbd>.<pre class="komento"><code>pixi run esikatselu-luonnos</code></pre></td>
+Jätä käyntiin kirjoittamisen ajaksi. Lopetus: <kbd>Ctrl</kbd>+<kbd>C</kbd>.<pre class="komento"><code><span>pixi run esikatselu-luonnos</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
@@ -243,8 +243,8 @@ Hiiren oikea tiedoston päällä → <b>Edit in Visual Mode</b> (<kbd>Ctrl</kbd>
 <td class="nro">20</td>
 <th scope="row">Vaihda kansion päivä (vain, jos julkaisupäivä muuttui)</th>
 <td><span class="osa terminaali">Terminaali</span>
-Lopeta ensin esikatselu.<pre class="komento"><code>git mv posts/&lt;vanha&gt; posts/&lt;kansio&gt;
-rm -rf _freeze/posts/&lt;vanha&gt;</code></pre>Korjaa sen jälkeen <code>julkaisu:</code> tiedostoon <code>analyysit/&lt;aihe&gt;/asetukset.yaml</code>.</td>
+Lopeta ensin esikatselu.<pre class="komento"><code><span>git mv posts/&lt;vanha&gt; posts/&lt;kansio&gt;</span>
+<span>rm -rf _freeze/posts/&lt;vanha&gt;</span></code></pre>Korjaa sen jälkeen <code>julkaisu:</code> tiedostossa <code>analyysit/&lt;aihe&gt;/asetukset.yaml</code>.</td>
 <td></td>
 <td></td>
 <td></td>
@@ -264,9 +264,9 @@ Poista <code>index.qmd</code>:stä rivi <code>draft: true</code> ja aseta <code>
 <td class="nro">22</td>
 <th scope="row">Renderöi ja testaa</th>
 <td><span class="osa terminaali">Terminaali</span>
-Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuutoksen jälkeen, tiedoston polku mukana. Pelkkä <code>pixi run renderoi</code> jättää vanhan tekstin.<pre class="komento"><code>pixi run renderoi posts/&lt;kansio&gt;/index.qmd
-pixi run test
-pixi run lint</code></pre></td>
+Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuutoksen jälkeen, tiedoston polku mukana. Pelkkä <code>pixi run renderoi</code> jättää vanhan tekstin.<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
+<span>pixi run test</span>
+<span>pixi run lint</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
@@ -433,8 +433,8 @@ Korjaa ja lisää jutun loppuun päivitysmerkintä: päivä ja mitä muuttui.</t
 <td class="nro">40</td>
 <th scope="row">Jos luvut muuttuvat</th>
 <td><span class="osa terminaali">Terminaali</span>
-<pre class="komento"><code>pixi run &lt;aihe&gt;-laske
-pixi run &lt;aihe&gt;-kuvat</code></pre>Data puuttuu uudesta Codespacesta: aja ensin <code>-hae</code>.</td>
+<pre class="komento"><code><span>pixi run &lt;aihe&gt;-laske</span>
+<span>pixi run &lt;aihe&gt;-kuvat</span></code></pre>Data puuttuu uudesta Codespacesta: aja ensin <code>-hae</code>.</td>
 <td></td>
 <td></td>
 <td></td>
@@ -444,8 +444,8 @@ pixi run &lt;aihe&gt;-kuvat</code></pre>Data puuttuu uudesta Codespacesta: aja e
 <td class="nro">41</td>
 <th scope="row">Renderöi</th>
 <td><span class="osa terminaali">Terminaali</span>
-<pre class="komento"><code>pixi run renderoi posts/&lt;kansio&gt;/index.qmd
-pixi run test</code></pre></td>
+<pre class="komento"><code><span>pixi run renderoi posts/&lt;kansio&gt;/index.qmd</span>
+<span>pixi run test</span></code></pre></td>
 <td></td>
 <td></td>
 <td></td>
