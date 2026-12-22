@@ -23,11 +23,11 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| Kävijäanalytiikka (#19) | GoatCounter toteutettu luonnos-PR:ssä #20, ADR 0002 hyväksytty | Ylläpitäjän tunnus, sitten yhdistäminen |
+| Kävijäanalytiikka (#19) | GoatCounter toteutettu PR:ssä #20, ADR 0002 hyväksytty, tunnus luotu | Yhdistäminen, sitten tarkistus oikealla käynnillä |
 
 ## Odottaa ylläpitäjää
 
-- GoatCounter-tunnus koodilla `karttajutut` (#19). PR:ää ei yhdistetä ennen sitä: koodi voi olla jo jonkun muun. Jos koodi on eri, vaihda se `analytiikka.html`:ään ja README:hen.
+- Lupa yhdistää PR #20 (kävijäanalytiikka, #19). GoatCounter-tunnus `karttajutut` luotu 22.12.2026. Yhdistämisen jälkeen: avaa sivusto ja tarkista, että käynti näkyy osoitteessa https://karttajutut.goatcounter.com.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
 ## Ympäristö
