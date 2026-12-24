@@ -41,3 +41,7 @@ renderoi = "quarto render"
 tuulivoima-hae = "python -m analyysit.tuulivoima_1250m.hae"
 tuulivoima-laske = "python -m analyysit.tuulivoima_1250m.laske"
 tuulivoima-kuvat = "python -m analyysit.tuulivoima_1250m.kuvat"
+# Juttu: Vantaanjoen vanha uoma (hae: anna kansio, johon korkeusmallilehdet on ladattu)
+vantaanjoki-hae = "python -m analyysit.vantaanjoki.hae"
+vantaanjoki-laske = "python -m analyysit.vantaanjoki.laske"
+vantaanjoki-kuvat = "python -m analyysit.vantaanjoki.kuvat"

@@ -107,3 +107,15 @@ lahteet:
     attribuutio: "Pirkanmaan liitto, Lounaistieto"
     paivitys: kaavamuutosten mukaan
     huom: Vaihemaakuntakaava Elonkirjo ja energia (voimaan 16.6.2025, valitettu). Tarkista lainvoimaisuus.
+
+  mml_korkeusmalli_2m:
+    nimi: Maanmittauslaitos – Korkeusmalli 2 m
+    tyyppi: tiedosto
+    url: https://asiointi.maanmittauslaitos.fi/karttapaikka/tiedostopalvelu/korkeusmalli
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Maanmittauslaitos, Korkeusmalli 2 m"
+    paivitys: jatkuva
+    huom: >-
+      Korkeudet N2000. Ladataan käsin karttalehdittäin (GeoTIFF) tiedostopalvelusta, ei API-avainta. Osoite on
+      latauspalvelun sivu, ei tiedosto, joten paikka.lahteet.hae() ei toimi. Tarkistus: analyysit.vantaanjoki.hae.

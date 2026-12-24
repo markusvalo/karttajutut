@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 22.12.2026, rautalankaohje (#22) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 24.12.2026, juttu vantaanjoki luonnoksena (#24) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,15 +17,19 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
+| vantaanjoki-vanha-uoma | Luonnos valmis (`draft: true`), haara `juttu/vantaanjoki` (#24) | Ylläpitäjä tarkistaa tekstin ja päättää julkaisusta. |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
+| #24 Juttu: Vantaanjoen vanha uoma | PR haarasta `juttu/vantaanjoki` | Ylläpitäjän tarkistus ja yhdistäminen; julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
 
+- Juttu vantaanjoki (#24): tekstin ja lähdeviitteiden tarkistus. Vahvistettavat valinnat: analyysi EPSG:3067:ssä
+  (korkeusmallin oma järjestelmä, ei GK25FIN) ja merenpinnan tasot, joista kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
@@ -37,6 +41,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
+  käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
 - 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
 - 22.12.2026: `tests/test_freeze.py` kaataa CI:n, jos julkaistun jutun `_freeze/` ei vastaa `index.qmd`:tä (ylläpitäjän päätös, #22). Luonnokset ohitetaan.
 - 22.12.2026: `ohje.qmd` (sivustolla `/ohje.html`, ei valikossa, haussa eikä hakukoneissa) korvaa `docs/julkaisuohje.md`:n (ylläpitäjän päätökset, #22). Elinkaari on taulukko, jossa on sarake Codespacesille, GitHubille, kehityskoneelle, Claudelle ja muulle selaimelle.
@@ -46,7 +52,6 @@
 - 22.12.2026: ylläpitäjän päätös: kävijäanalytiikka GoatCounterilla (`analytiikka.html`, ADR 0002, *Tietoa*, julkaisuohje) (#19); README:n tuulivoima-jutun tila korjattu julkaistuksi.
 - 21.12.2026: PR #18 yhdistetty, #17 suljettu.
 - 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
-- 21.12.2026: ylläpitäjän päätökset (#17): Pirkanmaan vaihemaakuntakaavan tila jätetään jutussa nykyiselleen, eikä sen lainvoimaisuuteen oteta kantaa; EV 247/2026 vp mainitaan tekstinä ilman linkkiä. Lakiviittausten koodimuotoilu on tarkoituksellinen.
 
 ## Tiedossa olevat riskit ja huomiot
 

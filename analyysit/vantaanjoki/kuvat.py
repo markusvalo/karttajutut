@@ -1,0 +1,236 @@
+"""Vaihe 3: julkaisun kuvat (ei verkkoa). Aja: ``python -m analyysit.vantaanjoki.kuvat``.
+
+Tuottaa kansioon <julkaisu>/kuvat/:
+    nostokuva.png  1920×1080, joen reitti kolmessa vaiheessa
+    jakokuva.png   1200×630, sama linkkikorttiin
+    sarja.png      kuusi vaihetta: meri, joen reitti ja rantaviivat
+    mutka.png      korkeus Vantaanjoen pinnasta mutkassa
+    profiili.png   Vantaanjoen ja Mätäjoen pituusprofiilit
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import sys
+
+import geopandas as gpd
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import rasterio
+from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.ticker import FuncFormatter
+from PIL import Image
+
+from analyysit.vantaanjoki import asetukset, polut
+from karttajutut import kartta as k
+
+logger = logging.getLogger(__name__)
+
+MERI = "#6badd6"
+JOKI = "#08306b"
+MAA = "#ebe6da"
+REM_RAJAT = [-99, 0.5, 2, 4, 6, 10]
+REM_VARIT = ["#253494", "#2c7fb8", "#41b6c4", "#a1dab4", "#ffffcc"]
+REM_NIMET = ["alle 0,5 m", "0,5–2 m", "2–4 m", "4–6 m", "6–10 m"]
+LAATIKKO = {"boxstyle": "round,pad=0.3", "fc": "white", "ec": "none", "alpha": 0.88}
+AINEISTO = "Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0, ladattu {ladattu})"
+
+
+def lahderivi(a: dict) -> str:
+    return (
+        f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · ajoitukset ja merenpinta: Tikkanen & Ruth 2003, "
+        "Miettinen 2011, osin oma arvio\nETRS-TM35FIN (EPSG:3067), N2000 · Markus Valo"
+    )
+
+
+def vuosi(v: int) -> str:
+    return f"{k.luku(v)} vuotta sitten" if v else "Nykyään"
+
+
+def lue(polku) -> tuple[np.ndarray, list[float]]:
+    with rasterio.open(polku) as r:
+        return r.read(1), [r.bounds.left, r.bounds.right, r.bounds.bottom, r.bounds.top]
+
+
+def tallenna(fig, polku) -> None:
+    """Tallenna 256 värin PNG: varjostettu maasto veisi täysvärisenä moninkertaisen tilan repossa."""
+    fig.canvas.draw()
+    kuva = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB")
+    kuva.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE).save(polku, optimize=True)
+    plt.close(fig)
+
+
+def varjo(z: np.ndarray, koko: float, korostus: float) -> np.ndarray:
+    return LightSource(315, 45).hillshade(z, vert_exag=korostus, dx=koko, dy=koko)
+
+
+def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict, leveys: float) -> None:
+    ax.set_facecolor(MAA)
+    ax.imshow(tausta, cmap="gray", extent=ext, vmin=-0.3, vmax=1.05, alpha=0.45, interpolation="antialiased")
+    m = meret[meret["vuotta_sitten"] == vuotta]
+    m[m["tulkinta"] == "ensisijainen"].plot(ax=ax, color=MERI, linewidth=0, zorder=2)
+    for r in joet[joet["vuotta_sitten"] == vuotta].itertuples():
+        x, y = r.geometry.xy
+        if r.nimi == "Mätäjoki":
+            ax.plot(x, y, color=JOKI, lw=leveys * 0.35, zorder=4)
+        else:
+            ax.plot(x, y, color="white", lw=leveys * 1.7, zorder=3, solid_capstyle="round")
+            ax.plot(x, y, color=JOKI, lw=leveys, zorder=4, solid_capstyle="round")
+    ax.plot(*a["kynnys"], "o", mfc=k.ORANSSI, mec="white", ms=leveys * 3, zorder=5)
+    ax.set_xlim(ext[:2])
+    ax.set_ylim(ext[2:])
+    k.siivoa_akselit(ax)
+
+
+def kansikuva(tausta, ext, meret, joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -> None:
+    """Kolme vaihetta rinnakkain. Fontit skaalautuvat kuvan korkeuden mukaan (1080 px = 1)."""
+    s = koko_px[1] / 1080
+    fig = plt.figure(figsize=(koko_px[0] / 100, koko_px[1] / 100), dpi=100, facecolor="white")
+    fig.text(0.5, 0.945, "Vantaanjoki virtasi ennen Mätäjoen laaksossa", fontsize=43 * s, fontweight="bold",
+             color=k.TEKSTI, ha="center", va="top")  # fmt: skip
+    leveys, vali = 0.308, 0.016
+    korkeus = leveys * koko_px[0] / koko_px[1]
+    for i, vuotta in enumerate((4500, 2200, 0)):
+        x0 = 0.5 - 1.5 * leveys - vali + i * (leveys + vali)
+        ax = fig.add_axes([x0, 0.265, leveys, korkeus])
+        vaihekartta(ax, tausta, ext, meret, joet, vuotta, a, 6 * s)
+        fig.text(x0 + leveys / 2, 0.19, vuosi(vuotta), fontsize=36 * s, fontweight="bold", color=k.ORANSSI,
+                 ha="center", va="center")  # fmt: skip
+    rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])}. ETRS-TM35FIN. Ajoitukset: Tikkanen & Ruth 2003. "
+    rivi += "Rannat suuntaa antavia."
+    fig.text(0.5, 0.025, rivi, fontsize=max(12 * s, 7.5), color=k.HUOM, ha="center")
+    tallenna(fig, p["kuvat"] / tiedosto)
+
+
+def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
+    fig, axs = plt.subplots(2, 3, figsize=(16, 13.2), dpi=100, facecolor="white")
+    nykymeri = meret[meret["vuotta_sitten"] == 0]
+    for ax, v in zip(axs.flat, a["vaiheet"], strict=True):
+        vaihekartta(ax, tausta, ext, meret, joet, v["vuotta"], a, 3)
+        if v["vuotta"]:
+            nykymeri.boundary.plot(ax=ax, color="#333", linewidth=0.6, zorder=3)
+        toinen = meret[(meret["vuotta_sitten"] == v["vuotta"]) & (meret["tulkinta"] != "ensisijainen")]
+        if len(toinen):
+            toinen.boundary.plot(ax=ax, color=k.VIOLETTI, linewidth=1.3, zorder=3)
+        k.siivoa_akselit(ax)
+        ax.set_title(vuosi(v["vuotta"]), loc="left", fontsize=17, fontweight="bold")
+        teksti = (f"Meri noin +{v['taso']} m\n" if v["vuotta"] else "") + v["selite"]
+        ax.text(0.025, 0.025, teksti, transform=ax.transAxes, fontsize=12, va="bottom", bbox=LAATIKKO, zorder=6)
+    ax = axs[1, 2]
+    ax.add_patch(plt.Rectangle((386100, 6672250), 5800, 1500, fc="white", alpha=0.88, zorder=7))
+    k.mittakaavapalkki(ax, 386500, 6672600, 4, 220)
+    selite = [
+        Patch(fc=MERI, label="Meri"),
+        Line2D([], [], color=JOKI, lw=3, label="Joen reitti"),
+        Line2D([], [], color="#333", lw=1, label="Nykyinen rantaviiva"),
+        Line2D([], [], color=k.VIOLETTI, lw=1.6, label="Vaihtoehtoinen ranta, +8 m (Tikkanen & Ruth 2003)"),
+        Line2D([], [], marker="o", color="w", mfc=k.ORANSSI, ms=11, label="Kaivokselan kynnys"),
+    ]
+    fig.legend(handles=selite, loc="lower center", ncol=5, fontsize=12.5, frameon=False, bbox_to_anchor=(0.5, 0.04))
+    fig.text(0.5, 0.008, lahderivi(a), fontsize=10, color=k.HUOM, ha="center", va="bottom")
+    fig.subplots_adjust(left=0.012, right=0.988, bottom=0.085, top=0.965, wspace=0.03, hspace=0.08)
+    tallenna(fig, p["kuvat"] / "sarja.png")
+
+
+def mutka(profiilit: pd.DataFrame, a: dict, p: dict) -> None:
+    z, ext = lue(p["interim"] / "mutka_2m.tif")
+    ero, _ = lue(p["processed"] / "mutka_rem_2m.tif")
+    fig = plt.figure(figsize=(16, 19.8), dpi=100, facecolor="white")
+    ax = fig.add_axes([0.01, 0.035, 0.98, 0.955])
+    ax.imshow(varjo(z, 2, 3), cmap="gray", extent=ext, vmin=-0.2, vmax=1.1)
+    ax.imshow(
+        np.ma.masked_greater_equal(ero, REM_RAJAT[-1]),
+        cmap=ListedColormap(REM_VARIT),
+        norm=BoundaryNorm(REM_RAJAT, len(REM_VARIT)),
+        extent=ext,
+        alpha=0.66,
+        interpolation="antialiased",
+        interpolation_stage="rgba",
+    )
+    m = profiilit[profiilit["uoma"] == "Mätäjoki"]
+    ax.plot(m["x"], m["y"], color=k.ORANSSI, lw=3, ls="--")
+    for nimi, kohde, paikka in (
+        ("Vantaankoski", (382070, 6686080), (381500, 6685700)),
+        ("Pitkäkoski", (384000, 6683310), (384150, 6682750)),
+        ("Kaivokselan kynnys, 21 m", a["kynnys"], (381350, 6684350)),
+        ("Mätäjoki", (381725, 6681735), (381050, 6681950)),
+    ):
+        ax.annotate(nimi, kohde, paikka, fontsize=18, ha="center", bbox=LAATIKKO, arrowprops={"arrowstyle": "-"})
+    ax.text(383520, 6684050, "Silvolan\ntekojärvi", fontsize=16, ha="center", va="center", bbox=LAATIKKO)
+    ax.set_xlim(ext[:2])
+    ax.set_ylim(ext[2:])
+    ax.add_patch(plt.Rectangle((383020, 6680560), 2420, 330, fc="white", alpha=0.88, zorder=7))
+    k.mittakaavapalkki(ax, 383130, 6680640, 2, 55, fontsize=14)
+    selite = [Patch(fc=v, label=n) for v, n in zip(REM_VARIT, REM_NIMET, strict=True)]
+    selite.append(Line2D([], [], color=k.ORANSSI, lw=3, ls="--", label="Mätäjoen uoma"))
+    ax.legend(handles=selite, title="Korkeus Vantaanjoen pinnasta\n(harmaa: yli 10 m)", loc="upper right", fontsize=15,
+              title_fontsize=15, framealpha=0.92, edgecolor="none")  # fmt: skip
+    k.siivoa_akselit(ax)
+    rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · ETRS-TM35FIN (EPSG:3067), N2000 · Markus Valo"
+    fig.text(0.5, 0.01, rivi, fontsize=11, color=k.HUOM, ha="center", va="bottom")
+    tallenna(fig, p["kuvat"] / "mutka.png")
+
+
+def profiili(t: dict, profiilit: pd.DataFrame, a: dict, p: dict) -> None:
+    fig = plt.figure(figsize=(16, 8.4), dpi=100, facecolor="white")
+    ax = fig.add_axes([0.06, 0.16, 0.92, 0.8])
+    v, m = (profiilit[profiilit["uoma"] == n] for n in ("Vantaanjoki", "Mätäjoki"))
+    alku = t["haara_km"] + 0.8  # kynnyksen kohdalla uomien väli on noin 0,8 km
+    ax.plot(v["matka_m"] / 1000, v["pinta_m"], color=JOKI, lw=3)
+    ax.plot(alku + m["matka_m"] / 1000, m["pinta_m"], color=k.ORANSSI, lw=3, ls="--")
+    ax.plot([t["haara_km"], t["haara_km"] + 0.3, alku], [t["joki_mutkassa_m"], t["kynnys_m"], t["matajoki_alku_m"]],
+            color="#666", lw=1.5, ls=":")  # fmt: skip
+    kynnys = f"Kaivokselan kynnys, {k.luku(t['kynnys_m'], 0)} m"
+    for x, y, teksti, vari in (
+        (5.2, 22.3, "Vantaankoski", k.TEKSTI),
+        (8.6, 12.8, "Pitkäkoski", k.TEKSTI),
+        (t["haara_km"] + 0.15, 21.5, kynnys, k.TEKSTI),
+        (13.4, 16.3, "Mätäjoki (vanha uoma)", k.ORANSSI),
+        (13.6, 6.1, "Vantaanjoki", JOKI),
+        (17.6, 9.3, "Pitäjänmäen putous", k.TEKSTI),
+    ):
+        ax.text(x, y, teksti, fontsize=17, color=vari)
+    ax.set_xlabel("Etäisyys Vantaanjokea pitkin kartan pohjoisreunasta (km)", fontsize=15)
+    ax.set_ylabel("Korkeus (m, N2000)", fontsize=15)
+    ax.set_ylim(0, 27)
+    ax.set_xlim(0, v["matka_m"].max() / 1000)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: k.luku(x)))
+    ax.set_xticks(range(0, 23, 5))
+    ax.tick_params(labelsize=14)
+    ax.grid(axis="y", color="#e5e5e5")
+    for reuna in ("top", "right"):
+        ax.spines[reuna].set_visible(False)
+    rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · N2000 · Markus Valo"
+    fig.text(0.5, 0.015, rivi, fontsize=10.5, color=k.HUOM, ha="center")
+    tallenna(fig, p["kuvat"] / "profiili.png")
+
+
+def aja() -> int:
+    a = asetukset()
+    p = polut(a)
+    p["kuvat"].mkdir(parents=True, exist_ok=True)
+    t = json.loads((p["julkaisu"] / "tulokset.json").read_text(encoding="utf-8"))
+    meret = gpd.read_file(p["processed"] / "vaiheet.gpkg", layer="meri")
+    joet = gpd.read_file(p["processed"] / "vaiheet.gpkg", layer="joki")
+    profiilit = pd.read_csv(p["processed"] / "profiilit.csv")
+    z, ext = lue(p["interim"] / "keskiarvo_10m.tif")
+    tausta = varjo(z, a["ruutu_m"], 4)
+    kansikuva(tausta, ext, meret, joet, a, p, (1920, 1080), "nostokuva.png")
+    kansikuva(tausta, ext, meret, joet, a, p, (1200, 630), "jakokuva.png")
+    sarja(tausta, ext, meret, joet, a, p)
+    mutka(profiilit, a, p)
+    profiili(t, profiilit, a, p)
+    logger.info("Kuvat: %s", p["kuvat"])
+    return 0
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    sys.exit(aja())

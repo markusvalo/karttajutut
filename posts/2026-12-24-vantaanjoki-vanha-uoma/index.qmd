@@ -1,0 +1,86 @@
+---
+title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
+description: "Korkeusmalli näyttää, missä Vantaanjoki virtasi ennen kuin se noin 2 200 vuotta sitten murtautui itään nykyiseen uomaansa."
+date: 2026-12-24
+categories: [Vantaanjoki, maankohoaminen, korkeusmalli, Helsinki, avoin data]
+draft: true
+image: kuvat/nostokuva.png
+open-graph:
+  title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
+  image: kuvat/jakokuva.png
+  image-alt: "Kolme karttaa: Vantaanjoen reitti 4 500 ja 2 200 vuotta sitten ja nykyään"
+twitter-card:
+  title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
+  image: kuvat/jakokuva.png
+jupyter: python3
+---
+
+![](kuvat/nostokuva.png){fig-alt="Kolme karttaa Helsingin seudulta. 4 500 vuotta sitten Vantaanjoki laski Kaivokselassa kapeaan merenlahteen. 2 200 vuotta sitten joella oli kaksi uomaa, läntinen Mätäjoen laaksossa ja itäinen nykyisellä paikallaan. Nykyään joki virtaa itäistä uomaa ja Mätäjoki on puro."}
+
+## Joki kääntyy, laakso jatkuu
+
+Silvolan tekojärven eteläpuolella Vantaanjoki kääntyy jyrkästi itään. Maastossa näkyy kuitenkin toinenkin laakso, joka jatkuu Kaivokselasta etelään. Sen pohjalla virtaa Mätäjoki, joka on laaksoonsa nähden pieni.
+
+![Korkeus Vantaanjoen pinnasta. Vanha uoma erkani joesta Kaivokselan kynnyksen kohdalla.](kuvat/mutka.png){fig-alt="Kartta Vantaanjoen mutkasta. Joki tulee pohjoisesta Vantaankoskelta ja kääntyy Silvolan tekojärven eteläpuolella itään Pitkäkoskelle. Kaivokselan kynnyksen länsipuolelta alkaa toinen matala laakso, joka jatkuu etelään Mätäjokena."}
+
+- Joen pinta on mutkassa noin 17,1 metrissä ja Mätäjoen laakson pohja kynnyksen takana noin 17,9 metrissä.
+- Uomien välissä on Kaivokselan kynnys, jonka korkeus on noin 21 metriä. Se on enää noin neljä metriä joenpinnan yläpuolella.
+
+Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen ja Olli Ruth ajoittivat sen vaiheet radiohiilinäytteillä vuonna 2003.
+
+## Kuusi vaihetta
+
+![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.png){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen."}
+
+1. **Noin 5 100 vuotta sitten** maa oli kohonnut niin paljon, että kynnys nousi merestä. Joki alkoi virrata sen yli.
+2. **Noin 4 500 vuotta sitten** kapea merenlahti ulottui yhä lähelle kynnystä.
+3. **Noin 3 000 vuotta sitten** joki virtasi koko Mätäjoen laakson läpi ja laski mereen Pitäjänmäessä.
+4. **Noin 2 200 vuotta sitten** joki murtautui matalan harjun läpi itään, tutkijoiden mukaan todennäköisesti suurtulvan aikana. Vanha uoma alkoi täyttyä.
+5. **Noin 1 900 vuotta sitten** yhteys vanhaan uomaan katkesi.
+
+```{python}
+#| echo: false
+#| label: tbl-vaiheet
+#| tbl-cap: "Merenpinta nykyiseen verrattuna ja meren osuus kartan alasta (tulokset.json)."
+import json
+from pathlib import Path
+
+from IPython.display import Markdown
+
+t = json.loads(Path("tulokset.json").read_text(encoding="utf-8"))
+f = lambda v, d=0: f"{v:,.{d}f}".replace(",", "\u00a0").replace(".", ",")
+rivit = ["| Vuotta sitten | Merenpinta | Meren osuus | Tason peruste |", "|--:|--:|--:|---|"]
+for v in t["vaiheet"]:
+    taso = f"+{v['taso_m']} m" if v["taso_m"] else "0 m"
+    rivit.append(f"| {f(v['vuotta'])} | {taso} | {f(100 * v['meri_km2'] / t['ala_km2'])} % | {v['peruste']} |")
+Markdown("\n".join(rivit))
+```
+
+## Jyrkempi reitti voitti
+
+![Vantaanjoen ja Mätäjoen pituusprofiilit. Uomat erkanevat noin 9 kilometrin kohdalla.](kuvat/profiili.png){fig-alt="Kaavio uomien korkeudesta. Vantaanjoki putoaa Vantaankoskessa 24 metristä 17 metriin ja Pitkäkoskessa 17 metristä 11 metriin. Mätäjoki laskee loivasti 18 metristä 13 metriin ja putoaa vasta Pitäjänmäessä."}
+
+- Mutkan jälkeen Vantaanjoki putoaa Pitkäkoskessa noin 6 metriä. Mätäjoki laskee loivasti Pitäjänmäkeen asti.
+- Nykyinen uoma on kulunut kynnystä syvemmälle, joten joki ei enää nouse vanhaan uomaansa.
+
+## Mitä tämä ei kerro
+
+- **Merenpinta on arvio.** Lähteet ovat erimielisiä: Tikkasen ja Ruthin mukaan meri oli 1 900 vuotta sitten noin 8 metriä nykyistä ylempänä, mutta Arto Miettisen (2011) mukaan Kirkkonummella vain noin 4,5 metriä. Kartassa on käytetty 5 metriä, ja 8 metrin ranta näkyy violettina viivana. Merenpinnat 4 500, 2 200 ja 1 900 vuotta sitten ovat omia arvioitani.
+- **Pohjana on nykyinen maanpinta.** Täyttömaita, eroosiota ja maankohoamisen alueellisia eroja ei ole korjattu. Kantakaupungin rannat ovat epävarmimpia.
+- **Joen reitit noudattavat nykyisiä uomia.** Muinaisten mutkien paikkaa ei voi päätellä korkeusmallista.
+- **Pitkäjärven lahti on oma päätelmäni.** Järven pinta on 19,6 metrissä eli alempana kuin meri 5 100 vuotta sitten. Yhteyttä ei ehkä ollut, jos järven laskureittiä on myöhemmin syvennetty.
+- Kartta ei kerro tulvariskistä.
+
+## Miten laskin
+
+- Aineisto on Maanmittauslaitoksen 2 metrin korkeusmalli (yhdeksän karttalehteä, 18 × 18 km), josta laskin 10 metrin ruudut. Analyysi on tehty aineiston omassa järjestelmässä ETRS-TM35FIN (EPSG:3067), korkeudet N2000.
+- Uomat ovat matalinta maastoa pitkin kulkevia reittejä muutaman käsin annetun pisteen kautta.
+- Meri kattaa ruudut, jotka ovat merenpinnan tason alapuolella ja joista on yhteys mereen. Vanhoista vaiheista poistin alle 50 metrin levyiset penkereet ja täytin alle 90 metrin levyiset uomat, jotta nykyiset tiet ja myöhemmin kuluneet uomat eivät vääristä rantoja. Mätäjoen laaksossa käytin laakson todellista pohjaa.
+- Mutkan kartassa maanpinnasta on vähennetty lähimmästä uomasta interpoloitu joenpinta.
+- Koodi: [analyysit/vantaanjoki](https://github.com/markusvalo/karttajutut/tree/main/analyysit/vantaanjoki). Toisto: lataa `asetukset.yaml`-tiedostossa luetellut lehdet ja aja `pixi run vantaanjoki-hae <latauskansio> && pixi run vantaanjoki-laske && pixi run vantaanjoki-kuvat`.
+
+## Lähteet
+
+- [Maanmittauslaitos, Korkeusmalli 2 m](https://asiointi.maanmittauslaitos.fi/karttapaikka/tiedostopalvelu), CC BY 4.0, ladattu 24.12.2026.
+- Tikkanen, Matti ja Ruth, Olli (2003). [Origins and development of the ancient outflow channel of the river Vantaanjoki, southern Finland, as indicated by fluvial sediments](https://fennia.journal.fi/article/view/3757). Fennia 181:1, s. 69–83.
+- Miettinen, Arto (2011). [Shore Displacement in Western Uusimaa 500 BC – AD 1500](https://journal.fi/iskos/article/view/7366). Iskos 19. Sisältää viittauksen Hyvärisen (1999) Helsingin tietoihin.
