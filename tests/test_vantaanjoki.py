@@ -64,6 +64,16 @@ def test_pehmennys_sailyttaa_paat_ja_sijainnin() -> None:
     assert np.abs(silea[:, 0] - silea[:, 1])[20:-20].max() < 10
 
 
+def test_tarkka_ranta_poistaa_penkereen_ja_lammikon() -> None:
+    z = np.full((200, 200), 30.0)
+    z[:, 20:120] = 10
+    z[100:110, 20:120] = 25  # 40 m leveä penger meren poikki
+    z[20:25, 150:155] = 10  # irrallinen lammikko
+    sarja = z < 18
+    m = laske.tarkka_ranta(z, 18, sarja, 4, 80, 60)
+    assert m[105, 70] and not m[22, 152] and not m[50, 180]
+
+
 def test_meri_vaatii_yhteyden() -> None:
     pinta = np.array([[0, 9, 0], [0, 9, 0], [0, 9, 0]])
     siemen = np.zeros((3, 3), bool)
@@ -95,7 +105,7 @@ def test_juttu_ja_somekortti() -> None:
     for osio in ("## Mitä tämä ei kerro", "## Miten laskin", "## Lähteet"):
         assert osio in teksti
     kuvaviitteet = re.findall(r"\]\((kuvat/[\w-]+\.png)\)", teksti)
-    assert teksti.count("fig-alt=") == len(kuvaviitteet) == 4
+    assert teksti.count("fig-alt=") == len(kuvaviitteet) == 5
     for kuva in kuvaviitteet[1:]:
         assert Image.open(p["julkaisu"] / kuva).width == 1600
     meta = yaml.safe_load(teksti.split("---")[1])

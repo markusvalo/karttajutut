@@ -5,6 +5,9 @@ data: vantaanjoki                # data/{raw,interim,processed}/<data>/
 
 lahde: mml_korkeusmalli_2m
 ilmakuva: {lahde: hel_ortoilmakuva_2021, rajat: [380700, 6681900, 386300, 6685050], koko_px: [1920, 1080]}
+ilmakuva_lahti: {lahde: hel_ortoilmakuva_2021, rajat: [379900, 6678500, 386300, 6685000], koko_px: [1600, 1625]}
+# Ilmakuvan päälle piirrettävä ranta: suoraan korkeusmallista, koska sarjan 10 m ruudut ovat tähän liian karkeita.
+lahti: {vuotta: 4500, ruutu_m: 4, penger_max_m: 80, sarjasta_max_m: 60}
 ladattu: 24.12.2026
 epsg: 3067                       # korkeusmallin oma järjestelmä: rasteria ei muunneta uudelleen
 lehdet: [L4131H, L4132G, L4132H, L4133B, L4133D, L4134A, L4134B, L4134C, L4134D]

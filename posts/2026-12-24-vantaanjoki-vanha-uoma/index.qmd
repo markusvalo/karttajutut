@@ -39,6 +39,8 @@ Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen
 4. **Noin 2 200 vuotta sitten** joki murtautui matalan harjun läpi itään, tutkijoiden mukaan todennäköisesti suurtulvan aikana. Vanha uoma alkoi täyttyä.
 5. **Noin 1 900 vuotta sitten** yhteys vanhaan uomaan katkesi.
 
+![Meri noin 4 500 vuotta sitten nykyisen ilmakuvan päällä, kun merenpinta oli arviolta 18 metriä nykyistä ylempänä. Lahti ulottui Pitäjänmäestä lähes Kaivokselaan.](kuvat/lahti.png){fig-alt="Ilmakuva vuodelta 2021, jonka päällä muinainen meri näkyy läpikuultavana sinisenä. Meri peittää Pitäjänmäen, ja siitä jatkuu kapea lahti Mätäjoen laaksoa pohjoiseen. Vantaanjoki laskee Kaivokselan kynnyksen yli lahden perukkaan. Kuvan itäreunassa on toinen merialue."}
+
 ```{python}
 #| echo: false
 #| label: tbl-vaiheet
@@ -78,6 +80,7 @@ Markdown("\n".join(rivit))
 - Aineisto on Maanmittauslaitoksen 2 metrin korkeusmalli (yhdeksän karttalehteä, 18 × 18 km), josta laskin 10 metrin ruudut. Analyysi on tehty aineiston omassa järjestelmässä ETRS-TM35FIN (EPSG:3067), korkeudet N2000.
 - Uomat ovat matalinta maastoa pitkin kulkevia reittejä muutaman käsin annetun pisteen kautta.
 - Meri kattaa ruudut, jotka ovat merenpinnan tason alapuolella ja joista on yhteys mereen. Vanhoista vaiheista poistin alle 50 metrin levyiset penkereet ja täytin alle 90 metrin levyiset uomat, jotta nykyiset tiet ja myöhemmin kuluneet uomat eivät vääristä rantoja. Mätäjoen laaksossa käytin laakson todellista pohjaa.
+- Ilmakuvan päälle piirretty ranta on laskettu tarkemmin, 4 metrin ruuduista. Alle 80 metrin levyiset penkereet on poistettu, joten myös pienimmät saaret puuttuvat. Joki on piirretty noin 40 metriä leveänä, jotta se näkyy.
 - Mutkan kartassa maanpinnasta on vähennetty lähimmästä uomasta interpoloitu joenpinta.
 - Joen vanha pinta on kynnyksen korkeus (21,0 m) ja sen yli virtaavan veden korkeus, kun virtaama on 12 m³/s ja uoma 60 metriä leveä. Virtaama on Vantaanjoen nykyinen keskivirtaama Myllymäen havaintoasemalla vuosina 1966–2009 (Uudenmaan ELY-keskus 2010). Muinaista virtaamaa ei tunneta. Ajoradan korkeus (noin 24 m) on korkeusmallista alikulun molemmin puolin.
 - Karttojen joet on piirretty pehmennettyinä. Laskenta käyttää alkuperäisiä reittejä.
@@ -86,7 +89,7 @@ Markdown("\n".join(rivit))
 ## Lähteet
 
 - [Maanmittauslaitos, Korkeusmalli 2 m](https://asiointi.maanmittauslaitos.fi/karttapaikka/tiedostopalvelu), CC BY 4.0, ladattu 24.12.2026.
-- [Helsingin kaupunki, ortoilmakuva 2021](https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat), kaupunkimittauspalvelut, CC BY 4.0 (kansikuva).
+- [Helsingin kaupunki, ortoilmakuva 2021](https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat), kaupunkimittauspalvelut, CC BY 4.0 (kansikuva ja lahden kuva).
 - Uudenmaan ELY-keskus (2010). [Tulvariskien alustava arviointi, 21. Vantaanjoen vesistöalue](https://wwwi9.ymparisto.fi/i9/fi/tulvariskit_alueella/UUDELY/Turina_su_21Vantaanjoki.pdf). Virtaamat, taulukko 2b.
 - Tikkanen, Matti ja Ruth, Olli (2003). [Origins and development of the ancient outflow channel of the river Vantaanjoki, southern Finland, as indicated by fluvial sediments](https://fennia.journal.fi/article/view/3757). Fennia 181:1, s. 69–83.
 - Miettinen, Arto (2011). [Shore Displacement in Western Uusimaa 500 BC – AD 1500](https://journal.fi/iskos/article/view/7366). Iskos 19. Sisältää viittauksen Hyvärisen (1999) Helsingin tietoihin.

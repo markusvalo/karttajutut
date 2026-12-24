@@ -1,6 +1,6 @@
 """Vaihe 2: uomat, kynnys ja rantaviivat (ei verkkoa). Aja: ``python -m analyysit.vantaanjoki.laske``.
 
-Tuottaa tulokset.json-tiedoston julkaisuun sekä data/processed-kansioon vaiheet.gpkg (tasot meri ja joki),
+Tuottaa tulokset.json-tiedoston julkaisuun sekä data/processed-kansioon vaiheet.gpkg (tasot meri, joki ja lahti),
 profiilit.csv ja mutka_rem_2m.tif (korkeus Vantaanjoen pinnasta).
 """
 
@@ -18,6 +18,8 @@ import numpy as np
 import pandas as pd
 import rasterio
 from rasterio import features
+from rasterio.enums import Resampling
+from rasterio.merge import merge
 from rasterio.transform import from_origin
 from scipy import ndimage
 from scipy.spatial import cKDTree
@@ -127,6 +129,42 @@ def meri(pinta: np.ndarray, taso: float, siemen: np.ndarray) -> np.ndarray:
     return alla & np.isin(tunnus, np.setdiff1d(tunnus[alla & siemen], [0]))
 
 
+def tarkka_ranta(
+    z: np.ndarray, taso: float, sarja: np.ndarray, ruutu: float, penger: float, max_m: float
+) -> np.ndarray:
+    """Tason alapuolinen alue ilman kapeita penkereitä, enintään max_m sarjan merialueen ulkopuolella.
+
+    Etäisyysraja jättää pois uomat, jotka ovat uurtuneet vasta myöhemmin (Vantaanjoen nykyinen itäinen uoma).
+    """
+    r = penger / 2 / ruutu
+    n = int(np.ceil(r)) + 1
+    # Sulkeminen etäisyysmuunnoksilla; reunustus estää reunavaikutuksen.
+    alla = np.pad(z <= taso, n, mode="edge")
+    laaja = ndimage.distance_transform_edt(~alla) <= r
+    suljettu = (ndimage.distance_transform_edt(np.pad(laaja, n, mode="edge"))[n:-n, n:-n] > r)[n:-n, n:-n]
+    lahella = ndimage.distance_transform_edt(~sarja) * ruutu <= max_m
+    pehmea = ndimage.gaussian_filter((suljettu & lahella).astype(float), 8 / ruutu, mode="nearest") > 0.5
+    # Alle 5 hehtaarin irralliset lammikot pois.
+    tunnus, _ = ndimage.label(pehmea, NAAPURUUS)
+    koot = np.bincount(tunnus.ravel()) * ruutu**2
+    koot[0] = 0
+    return meri(np.where(koot[tunnus] >= 5e4, 0.0, 1.0), 0.5, sarja)
+
+
+def lahden_ranta(p: dict, a: dict, meret: list[dict]) -> gpd.GeoDataFrame:
+    """Lahti ilmakuvan alueelta 2 metrin korkeusmallista."""
+    v = a["lahti"]
+    sarja = next(m for m in meret if m["vuotta_sitten"] == v["vuotta"])
+    lehdet = [p["raw"] / f"{lehti}.tif" for lehti in a["lehdet"]]
+    rajat = a["ilmakuva_lahti"]["rajat"]
+    z, muunnos = merge(lehdet, bounds=rajat, res=v["ruutu_m"], resampling=Resampling.average)
+    s = features.rasterize([sarja["geometry"]], out_shape=z[0].shape, transform=muunnos).astype(bool)
+    m = tarkka_ranta(z[0], sarja["taso_m"], s, v["ruutu_m"], v["penger_max_m"], v["sarjasta_max_m"])
+    logger.info("Lahti: %.2f km², sarjassa %.2f km²", *(q.sum() * v["ruutu_m"] ** 2 / 1e6 for q in (m, s)))
+    tieto = {"vuotta_sitten": v["vuotta"], "taso_m": sarja["taso_m"], "geometry": polygoni(m, muunnos)}
+    return gpd.GeoDataFrame([tieto], crs=a["epsg"])
+
+
 def maaosuus(xy: np.ndarray, m: np.ndarray, maasto: Maasto) -> np.ndarray:
     """Reitti alusta ensimmäiseen meriruutuun."""
     osumat = [i for i, q in enumerate(xy) if m[maasto.solu(*q)]]
@@ -217,6 +255,7 @@ def aja() -> int:
     kohde.unlink(missing_ok=True)
     gpd.GeoDataFrame(meret, crs=a["epsg"]).to_file(kohde, layer="meri")
     gpd.GeoDataFrame(joet, crs=a["epsg"]).to_file(kohde, layer="joki")
+    lahden_ranta(p, a, meret).to_file(kohde, layer="lahti")
     osat = (("Vantaanjoki", vantaa, sv, zv), ("Mätäjoki", mata, sm, zm))
     pd.concat(
         pd.DataFrame({"uoma": n, "matka_m": s.round(1), "pinta_m": z.round(2), "x": q[:, 0], "y": q[:, 1]})

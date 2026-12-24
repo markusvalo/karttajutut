@@ -118,7 +118,7 @@ lahteet:
     attribuutio: "Helsingin kaupunki, kaupunkimittauspalvelut"
     paivitys: ei päivity
     huom: >-
-      Kansikuvan tausta. Palvelun oma järjestelmä on EPSG:3879, mutta kuva pyydetään EPSG:3067:ssä. Haku:
+      Kansikuvan ja lahden kuvan tausta. Palvelun oma järjestelmä on EPSG:3879, mutta kuva pyydetään EPSG:3067:ssä. Haku:
       analyysit.vantaanjoki.hae. Lisenssi: hri.fi, Helsingin ortoilmakuvat.
 
   mml_korkeusmalli_2m:

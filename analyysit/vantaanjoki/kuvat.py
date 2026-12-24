@@ -3,6 +3,7 @@
 Tuottaa kansioon <julkaisu>/kuvat/:
     nostokuva.png  1920×1080, vanha ja nykyinen uoma ilmakuvan päällä
     jakokuva.png   1200×630, sama linkkikorttiin
+    lahti.png      1600×1625, meri 4 500 vuotta sitten ilmakuvan päällä
     sarja.png      kuusi vaihetta: meri, joen reitti ja rantaviivat
     mutka.png      korkeus Vantaanjoen pinnasta mutkassa
     profiili.png   Vantaanjoen ja Mätäjoen pituusprofiilit
@@ -23,12 +24,15 @@ import numpy as np
 import pandas as pd
 import rasterio
 from matplotlib import patheffects
-from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap
+from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 from PIL import Image
-from scipy.ndimage import gaussian_filter1d
+from rasterio import features
+from rasterio.transform import from_bounds
+from scipy.ndimage import gaussian_filter, gaussian_filter1d
+from shapely.geometry import LineString
 
 from analyysit.vantaanjoki import asetukset, polut
 from karttajutut import kartta as k
@@ -143,6 +147,44 @@ def kansikuva(joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -
     rivi = "Ilmakuva 2021: Helsingin kaupunki · uomat: Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0) · ETRS-TM35FIN"
     fig.text(0.985, 0.018, rivi, fontsize=max(13 * s, 8.5), color="white", ha="right", path_effects=reunus)
     tallenna(fig, p["kuvat"] / tiedosto, valokuva=True)
+
+
+def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
+    """Meri 4 500 vuotta sitten läpikuultavana nykyisen ilmakuvan päällä."""
+    leveys, korkeus = a["ilmakuva_lahti"]["koko_px"]
+    minx, miny, maxx, maxy = a["ilmakuva_lahti"]["rajat"]
+    fig = plt.figure(figsize=(leveys / 100, korkeus / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(Image.open(p["raw"] / "ilmakuva_lahti.jpg").convert("RGB"), extent=[minx, maxx, miny, maxy])
+    # Joki kynnyksen yli lahden perukkaan: myöhemmän vaiheen reitti ensimmäiseen meripisteeseen asti.
+    viiva = joen_viivat(joet, 3000)[0]
+    meressa = gpd.GeoSeries(gpd.points_from_xy(*viiva.T)).within(ranta.geometry.iloc[0]).to_numpy()
+    joki = LineString(viiva[: int(meressa.argmax()) + 1]).buffer(20)
+    # Meri ja joki ovat samaa vesipintaa. Ranta häivytetään ilman reunaviivaa, koska sen paikka on arvio.
+    muunnos = from_bounds(minx, miny, maxx, maxy, leveys, korkeus)
+    peitto = np.zeros((korkeus, leveys))
+    for muoto, sumennus in ((ranta.geometry.iloc[0], 5), (joki, 1.5)):
+        maski = features.rasterize([muoto], out_shape=peitto.shape, transform=muunnos).astype(float)
+        peitto = np.maximum(peitto, gaussian_filter(maski, sumennus, mode="nearest"))
+    vesi = np.empty((korkeus, leveys, 4))
+    vesi[..., :3] = to_rgb("#1e90ff")
+    vesi[..., 3] = 0.55 * peitto
+    ax.imshow(vesi, extent=[minx, maxx, miny, maxy], zorder=2)
+    ax.plot(*a["kynnys"], "o", color="#ff8a3d", ms=15, mec="white", mew=2, zorder=6)
+    k.siivoa_akselit(ax)
+    ax.set_xlim(minx, maxx)
+    ax.set_ylim(miny, maxy)
+    reunus = [patheffects.withStroke(linewidth=6, foreground="black", alpha=0.75)]
+    teksti = {"color": "white", "fontsize": 22, "fontweight": "bold", "path_effects": reunus, "zorder": 7}
+    ax.text(382400, 6683930, "Kaivokselan kynnys", ha="right", **teksti)
+    ax.text(383200, 6684780, "Vantaanjoki", **teksti)
+    ax.text(381950, 6682500, "Kapea lahti", **teksti)
+    ax.text(381350, 6679870, "Pitäjänmäki", ha="center", **teksti)
+    ax.plot([385000, 386000], [6678800, 6678800], color="white", lw=5, path_effects=reunus, zorder=7)
+    ax.text(385500, 6678840, "1 km", fontsize=17, color="white", ha="center", path_effects=reunus, zorder=7)
+    rivi = "Ilmakuva 2021: Helsingin kaupunki · meri +18 m ja joki: Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0)"
+    fig.text(0.985, 0.012, f"{rivi} · ETRS-TM35FIN, N2000", fontsize=13, color="white", ha="right", path_effects=reunus)
+    tallenna(fig, p["kuvat"] / "lahti.png", valokuva=True)
 
 
 def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
@@ -260,6 +302,7 @@ def aja() -> int:
     tausta = varjo(z, a["ruutu_m"], 4)
     kansikuva(joet, a, p, (1920, 1080), "nostokuva.png")
     kansikuva(joet, a, p, (1200, 630), "jakokuva.png")
+    lahti(gpd.read_file(p["processed"] / "vaiheet.gpkg", layer="lahti"), joet, a, p)
     sarja(tausta, ext, meret, joet, a, p)
     mutka(profiilit, a, p)
     profiili(t, profiilit, a, p)
