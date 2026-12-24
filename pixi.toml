@@ -41,3 +41,30 @@ renderoi = "quarto render"
 tuulivoima-hae = "python -m analyysit.tuulivoima_1250m.hae"
 tuulivoima-laske = "python -m analyysit.tuulivoima_1250m.laske"
 tuulivoima-kuvat = "python -m analyysit.tuulivoima_1250m.kuvat"
+# Juttu: Vantaanjoen vanha uoma (hae: anna kansio, johon korkeusmallilehdet on ladattu)
+vantaanjoki-hae = "python -m analyysit.vantaanjoki.hae"
+vantaanjoki-laske = "python -m analyysit.vantaanjoki.laske"
+vantaanjoki-pinnat = "python -m analyysit.vantaanjoki.pinnat"
+
+[tasks.vantaanjoki-kuvat]
+cmd = "python -m analyysit.vantaanjoki.kuvat"
+depends-on = [{ task = "vantaanjoki-maasto", environment = "blender" }]
+
+# Blender maastokuviin. Oma ympäristö, koska bpy vaatii Python 3.13:n. Asentuu (noin 430 Mt) vasta, kun tehtävä ajetaan.
+[feature.blender]
+system-requirements = { macos = "13.0" }
+
+[feature.blender.dependencies]
+python = "3.13.*"
+numpy = "*"
+pyyaml = ">=6.0"
+
+[feature.blender.pypi-dependencies]
+bpy = "==5.3.1"
+
+[feature.blender.tasks.vantaanjoki-maasto]
+cmd = "python -m analyysit.vantaanjoki.maasto"
+depends-on = [{ task = "vantaanjoki-pinnat", environment = "default" }]
+
+[environments]
+blender = { features = ["blender"], no-default-feature = true }

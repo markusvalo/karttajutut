@@ -1,0 +1,73 @@
+{
+  "aineisto": {
+    "lahde": "mml_korkeusmalli_2m",
+    "ladattu": "24.12.2026",
+    "lehdet": [
+      "L4131H",
+      "L4132G",
+      "L4132H",
+      "L4133B",
+      "L4133D",
+      "L4134A",
+      "L4134B",
+      "L4134C",
+      "L4134D"
+    ]
+  },
+  "ala_km2": 324.0,
+  "joki_mutkassa_m": 17.1,
+  "kynnys_m": 21.0,
+  "kynnys_joesta_m": 4.0,
+  "vanha_joenpinta_m": 21.3,
+  "ajorata_m": 24.2,
+  "ajorata_joenpinnasta_m": 2.9,
+  "matajoki_alku_m": 17.9,
+  "haara_km": 8.81,
+  "kosket_pudotus_m": {
+    "Vantaankoski": 6.7,
+    "Pitkäkoski": 6.3
+  },
+  "pituus_km": {
+    "Vantaanjoki": 22.5,
+    "Mätäjoki": 9.4
+  },
+  "vaiheet": [
+    {
+      "vuotta": 5100,
+      "taso_m": 21,
+      "peruste": "kynnyksen korkeus ja ajoitus (Tikkanen & Ruth 2003)",
+      "meri_km2": 136.7
+    },
+    {
+      "vuotta": 4500,
+      "taso_m": 18,
+      "peruste": "oma interpolointi",
+      "meri_km2": 114.1
+    },
+    {
+      "vuotta": 3000,
+      "taso_m": 9,
+      "peruste": "Hyvärinen 1999 (Miettinen 2011)",
+      "meri_km2": 56.6
+    },
+    {
+      "vuotta": 2200,
+      "taso_m": 6,
+      "peruste": "oma arvio Kirkkonummen luvuista (Miettinen 2011)",
+      "meri_km2": 48.0
+    },
+    {
+      "vuotta": 1900,
+      "taso_m": 5,
+      "peruste": "oma arvio Kirkkonummen luvuista (Miettinen 2011)",
+      "meri_km2": 44.4,
+      "vaihtoehto_m": 8
+    },
+    {
+      "vuotta": 0,
+      "taso_m": 0,
+      "peruste": "korkeusmalli",
+      "meri_km2": 22.1
+    }
+  ]
+}

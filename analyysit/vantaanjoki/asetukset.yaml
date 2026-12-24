@@ -1,0 +1,59 @@
+# Vantaanjoen vanha uoma Mätäjoen laaksossa. Lähteet: config/lahteet.yaml.
+
+julkaisu: posts/2026-12-24-vantaanjoki-vanha-uoma
+data: vantaanjoki                # data/{raw,interim,processed}/<data>/
+
+lahde: mml_korkeusmalli_2m
+ilmakuva: {lahde: hel_ortoilmakuva_2021, rajat: [380700, 6681900, 386300, 6685050], koko_px: [1920, 1080]}
+ilmakuva_lahti: {lahde: hel_ortoilmakuva_2021, rajat: [379900, 6678500, 386300, 6685000], koko_px: [1600, 1625]}
+# Ilmakuvan päälle piirrettävä ranta: suoraan korkeusmallista, koska sarjan 10 m ruudut ovat tähän liian karkeita.
+lahti: {vuotta: 4500, ruutu_m: 4, penger_max_m: 80, sarjasta_max_m: 60}
+ladattu: 24.12.2026
+epsg: 3067                       # korkeusmallin oma järjestelmä: rasteria ei muunneta uudelleen
+lehdet: [L4131H, L4132G, L4132H, L4133B, L4133D, L4134A, L4134B, L4134C, L4134D]
+rajat: [374000, 6672000, 392000, 6690000]        # minx, miny, maxx, maxy
+mutka: [380500, 6680500, 385500, 6686500]        # 2 m tarkkuuden rajaus
+ruutu_m: 10
+
+# Reittipisteet (itä, pohjoinen). Reitti hakeutuu niiden välillä matalinta maastoa pitkin.
+vantaanjoki: [[383771, 6689900], [382000, 6686100], [383064, 6683121], [387821, 6682607], [388650, 6678850]]
+matajoki: [[381900, 6683900], [381780, 6681750], [382550, 6681000], [381750, 6680000], [382160, 6678950]]
+haara: [382760, 6683650]         # kohta, jossa vanha uoma erosi nykyisestä
+kynnys: [382480, 6683790]        # Kaivokselan kynnys (Djupbäck, Tikkanen & Ruth 2003)
+
+# Joen pinta kynnyksellä: kriittinen virtaus leveän kynnyksen yli. Leveys: Tikkanen & Ruth 2003 (60–70 m).
+# Virtaama: Myllymäen havaintoaseman keskivirtaama 1966–2009, 12,2 m³/s (Uudenmaan ELY-keskus 2010, taulukko 2b).
+kynnysvirtaus: {virtaama_m3s: 12, leveys_m: 60}
+# Hämeenlinnanväylän ajorata alikulun molemmin puolin; alikulun kohdalla korkeusmallissa ei ole siltaa.
+ajorata: [[382330, 6683780], [382345, 6683750]]
+
+tekojarvi: [383520, 6684050]     # piste Silvolan tekojärvellä: vesipinta väritetään siitä
+
+# Blenderin maastokuvat. Aurinko luoteesta, korkeuskulma asteina. Liioittelu koskee vain varjostusta.
+maasto:
+  {naytteet: 24, aurinko: 3.9, taivas: 0.38, korkeuskulma: 31,
+   mutka: {ruutu_m: 2, liioittelu: 3, leveys_px: 1600}, sarja: {ruutu_m: 10, liioittelu: 5, leveys_px: 1020}}
+
+kosket:                          # matkaväli Vantaanjokea pitkin aineiston pohjoisreunasta, km
+  Vantaankoski: [4.0, 5.6]
+  Pitkäkoski: [9.6, 11.4]
+
+nykymeri_max_m: 0.4              # merenpinta on eri lehdillä noin -0,1…0,4 m
+penger_max_m: 50                 # tätä kapeammat penkereet poistetaan muinaispinnasta
+uoma_max_m: 90                   # tätä kapeammat uurtuneet uomat täytetään muinaispinnasta
+# Pitkäjärvi (pinta 19,6 m) laskee länteen kartan ulkopuolelle, joten sitä ylempi meri ulottui järvelle.
+pitkajarvi: {pinta_m: 19.6, pohjoinen: [6679900, 6681200]}
+
+# Merenpinnan taso nykyiseen verrattuna. Ajoitukset: Tikkanen & Ruth 2003.
+vaiheet:
+  - {vuotta: 5100, taso: 21, itainen: false, vanha: true, peruste: kynnyksen korkeus ja ajoitus (Tikkanen & Ruth 2003),
+     selite: "Kynnys nousee merestä,\njoki alkaa virrata sen yli"}
+  - {vuotta: 4500, taso: 18, itainen: false, vanha: true, peruste: oma interpolointi,
+     selite: "Kapea lahti ulottuu\nlähelle kynnystä"}
+  - {vuotta: 3000, taso: 9, itainen: false, vanha: true, peruste: Hyvärinen 1999 (Miettinen 2011),
+     selite: "Joki virtaa Mätäjoen\nlaaksossa"}
+  - {vuotta: 2200, taso: 6, itainen: true, vanha: true, peruste: oma arvio Kirkkonummen luvuista (Miettinen 2011),
+     selite: "Joki murtautuu itään,\nkaksi uomaa"}
+  - {vuotta: 1900, taso: 5, vaihtoehto: 8, itainen: true, vanha: false,
+     peruste: oma arvio Kirkkonummen luvuista (Miettinen 2011), selite: "Yhteys vanhaan\nuomaan katkeaa"}
+  - {vuotta: 0, taso: 0, itainen: true, vanha: false, peruste: korkeusmalli, selite: "Mätäjoki on enää puro"}
