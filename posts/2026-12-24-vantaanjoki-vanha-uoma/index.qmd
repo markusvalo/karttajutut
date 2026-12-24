@@ -17,6 +17,8 @@ jupyter: python3
 
 ![](kuvat/nostokuva.png){fig-alt="Ilmakuva Vantaanjoen mutkasta Silvolan tekojärven kohdalla vuodelta 2021. Nykyinen uoma on piirretty peittävällä sinisellä ja kääntyy itään. Vanha uoma on läpikuultava, erkanee mutkasta länteen, alittaa Hämeenlinnanväylän ja jatkuu etelään."}
 
+Jos Helsinki olisi perustettu Vantaanjoen suulle 2 200 vuotta sitten, se olisi voinut nousta Strömberginpuistoon Pitäjänmäelle. Kun kaupunki vuonna 1550 perustettiin, joki laski mereen jo Vanhankaupunginlahdella.
+
 ## Joki kääntyy, laakso jatkuu
 
 Silvolan tekojärven eteläpuolella Vantaanjoki kääntyy jyrkästi itään. Maastossa näkyy kuitenkin toinenkin laakso, joka jatkuu Kaivokselasta etelään. Sen pohjalla virtaa Mätäjoki, joka on laaksoonsa nähden pieni.
@@ -93,4 +95,5 @@ Markdown("\n".join(rivit))
 - [Helsingin kaupunki, ortoilmakuva 2021](https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat), kaupunkimittauspalvelut, CC BY 4.0 (kansikuva ja lahden kuva).
 - Uudenmaan ELY-keskus (2010). [Tulvariskien alustava arviointi, 21. Vantaanjoen vesistöalue](https://wwwi9.ymparisto.fi/i9/fi/tulvariskit_alueella/UUDELY/Turina_su_21Vantaanjoki.pdf). Virtaamat, taulukko 2b.
 - Tikkanen, Matti ja Ruth, Olli (2003). [Origins and development of the ancient outflow channel of the river Vantaanjoki, southern Finland, as indicated by fluvial sediments](https://fennia.journal.fi/article/view/3757). Fennia 181:1, s. 69–83.
+- Helsingin kaupunki. [1550 – Founding Helsinki](https://historia.hel.fi/en/kaannekohdat/origins-and-16th-century/1550-founding-helsinki). Kaupungin perustamispaikka.
 - Miettinen, Arto (2011). [Shore Displacement in Western Uusimaa 500 BC – AD 1500](https://journal.fi/iskos/article/view/7366). Iskos 19. Sisältää viittauksen Hyvärisen (1999) Helsingin tietoihin.
