@@ -6,7 +6,7 @@ Tuottaa kansioon <julkaisu>/kuvat/:
     lahti.png      1600×1625, meri 4 500 vuotta sitten ilmakuvan päällä
     sarja.png      kuusi vaihetta: meri, joen reitti ja rantaviivat
     mutka.png      korkeus Vantaanjoen pinnasta mutkassa
-    profiili.png   Vantaanjoen ja Mätäjoen pituusprofiilit
+    profiili.png   nykyisen ja vanhan uoman pituusprofiilit
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from matplotlib.ticker import FuncFormatter
 from PIL import Image
 from rasterio import features
 from rasterio.transform import from_bounds
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 from shapely.geometry import LineString
 
@@ -266,24 +267,31 @@ def profiili(t: dict, profiilit: pd.DataFrame, a: dict, p: dict) -> None:
     ax = fig.add_axes([0.06, 0.16, 0.92, 0.8])
     v, m = (profiilit[profiilit["uoma"] == n] for n in ("Vantaanjoki", "Mätäjoki"))
     alku = t["haara_km"] + 0.8  # kynnyksen kohdalla uomien väli on noin 0,8 km
-    ax.plot(v["matka_m"] / 1000, v["pinta_m"], color=JOKI, lw=3)
-    ax.plot(alku + m["matka_m"] / 1000, m["pinta_m"], color=k.ORANSSI, lw=3, ls="--")
-    ax.plot([t["haara_km"], t["haara_km"] + 0.3, alku], [t["joki_mutkassa_m"], t["kynnys_m"], t["matajoki_alku_m"]],
-            color="#666", lw=1.5, ls=":")  # fmt: skip
+    nyky, vanha = "#0b5cad", "#5aaef0"
+    tyyli = {"lw": 4, "solid_capstyle": "round", "solid_joinstyle": "round"}
+    # Kynnys: kolme mitattua korkeutta, välit pehmeällä käyrällä, joka ei ylitä niitä.
+    kx = [t["haara_km"], t["haara_km"] + 0.3, alku]
+    x = np.linspace(kx[0], kx[-1], 100)
+    kz = PchipInterpolator(kx, [t["joki_mutkassa_m"], t["kynnys_m"], t["matajoki_alku_m"]])(x)
+    ax.plot(x, kz, color=vanha, lw=3, ls=(0, (1, 1.6)), dash_capstyle="round")
+    for q, siirto, vari in ((m, alku, vanha), (v, 0, nyky)):
+        xy = pehmenna(q[["matka_m", "pinta_m"]].to_numpy(), 80)
+        ax.plot(siirto + xy[:, 0] / 1000, xy[:, 1], color=vari, **tyyli)
     kynnys = f"Kaivokselan kynnys, {k.luku(t['kynnys_m'], 0)} m"
     for x, y, teksti, vari in (
         (5.2, 22.3, "Vantaankoski", k.TEKSTI),
         (8.6, 12.8, "Pitkäkoski", k.TEKSTI),
         (t["haara_km"] + 0.15, 21.5, kynnys, k.TEKSTI),
-        (13.4, 16.3, "Mätäjoki (vanha uoma)", k.ORANSSI),
-        (13.6, 6.1, "Vantaanjoki", JOKI),
+        (13.4, 16.3, "Vanha uoma (Mätäjoki)", "#2f7fc4"),
+        (13.7, 6.1, "Nykyinen uoma", nyky),
         (17.6, 9.3, "Pitäjänmäen putous", k.TEKSTI),
+        (18.2, 6.1, "Vanhankaupunginkoski", k.TEKSTI),
     ):
         ax.text(x, y, teksti, fontsize=17, color=vari)
     ax.set_xlabel("Etäisyys Vantaanjokea pitkin kartan pohjoisreunasta (km)", fontsize=15)
     ax.set_ylabel("Korkeus (m, N2000)", fontsize=15)
     ax.set_ylim(0, 27)
-    ax.set_xlim(0, v["matka_m"].max() / 1000)
+    ax.set_xlim(0, v["matka_m"].max() / 1000 + 0.3)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: k.luku(x)))
     ax.set_xticks(range(0, 23, 5))
     ax.tick_params(labelsize=14)
