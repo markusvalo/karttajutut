@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, vantaanjoki: kaikki kuvat samaa tyyliä, julkaisu joulun jälkeen (#24, PR #25) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 24.12.2026, vantaanjoki: mutka ja karttasarja Blenderillä (#24, PR #25) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Luonnos valmis (`draft: true`), haara `juttu/vantaanjoki` (#24) | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). PR #25:tä ei yhdistetä ennen sitä. Päivitä julkaisupäivä (`date`). |
+| vantaanjoki-vanha-uoma | Luonnos valmis (`draft: true`), haara `juttu/vantaanjoki` (#24) | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). PR #25:tä ei yhdistetä ennen sitä. Päivitä julkaisupäivä: `date`, kansion nimi, `asetukset.yaml`:n `julkaisu` ja README:n linkki. |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
@@ -28,19 +28,25 @@
 
 ## Odottaa ylläpitäjää
 
-- Juttu vantaanjoki (#24): tekstin ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista kolme on
-  omia arvioita.
+- Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
+  kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
 ## Ympäristö
 
 - Kirjasto `paikka` tagilla v0.3.3 (paikkatieto-pohja), yhteinen koodi `src/karttajutut`.
+- Blender (bpy 5.3.1, Python 3.13) pixi-ympäristössä `blender`: asentuu (noin 430 Mt) vasta `vantaanjoki-kuvat`-ajossa.
 - CI: linttaus ja testit (`ci.yml`), *Handover* (`handover.yml`), *Julkaisu* (`julkaisu.yml`, GitHub Pages).
 - Claude Code: SessionStart-hook tuo tämän tiedoston kontekstiin.
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
+- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
+  pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
+- 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
+  saman `tulokset.json`:n.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
   Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
@@ -51,9 +57,6 @@
 - 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
   käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
 - 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
-- 22.12.2026: `tests/test_freeze.py` kaataa CI:n, jos julkaistun jutun `_freeze/` ei vastaa `index.qmd`:tä (ylläpitäjän päätös, #22). Luonnokset ohitetaan.
-- 22.12.2026: `ohje.qmd` (sivustolla `/ohje.html`, ei valikossa, haussa eikä hakukoneissa) korvaa `docs/julkaisuohje.md`:n (ylläpitäjän päätökset, #22). Elinkaari on taulukko, jossa on sarake Codespacesille, GitHubille, kehityskoneelle, Claudelle ja muulle selaimelle.
-- 22.12.2026: havainto (testattu): `pixi run renderoi` ilman polkua ei päivitä muutettua tekstiä, kun `_freeze/` on olemassa. Oikea komento on `pixi run renderoi posts/<kansio>/index.qmd`. CLAUDE.md, README ja ohje korjattu.
 
 ## Tiedossa olevat riskit ja huomiot
 

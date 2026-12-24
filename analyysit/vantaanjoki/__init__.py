@@ -3,7 +3,7 @@
 Vaiheet (repon juuresta):
     pixi run vantaanjoki-hae <kansio>   # käsin ladatut korkeusmallilehdet → data/raw, 10 m rasterit → data/interim
     pixi run vantaanjoki-laske          # uomat, kynnys ja rantaviivat → tulokset.json ja vaiheet.gpkg
-    pixi run vantaanjoki-kuvat          # julkaisun kuvat
+    pixi run vantaanjoki-kuvat          # maastokuvat Blenderillä (pinnat, maasto) ja julkaisun kuvat
 """
 
 from __future__ import annotations

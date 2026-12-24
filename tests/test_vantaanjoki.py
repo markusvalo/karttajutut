@@ -5,12 +5,15 @@ from __future__ import annotations
 import json
 import re
 
+import geopandas as gpd
 import numpy as np
 import pytest
 import yaml
+from matplotlib.colors import to_rgb
 from PIL import Image
+from shapely.geometry import LineString, box
 
-from analyysit.vantaanjoki import JUURI, asetukset, hae, kuvat, laske, polut
+from analyysit.vantaanjoki import JUURI, asetukset, hae, kuvat, laske, maasto, pinnat, polut
 
 
 def test_asetukset_ja_lahde_rekisterissa() -> None:
@@ -59,7 +62,7 @@ def test_pinta_kynnyksella() -> None:
 def test_pehmennys_sailyttaa_paat_ja_sijainnin() -> None:
     porras = np.repeat(np.arange(0, 1000, 10.0), 2)
     xy = np.c_[porras[1:], porras[:-1]]
-    silea = kuvat.pehmenna(xy)
+    silea = pinnat.pehmenna(xy)
     assert silea[0].tolist() == xy[0].tolist() and silea[-1].tolist() == xy[-1].tolist()
     assert np.abs(silea[:, 0] - silea[:, 1])[20:-20].max() < 10
 
@@ -91,6 +94,34 @@ def test_muinaispinta_poistaa_penkereen_ja_tayttaa_uoman() -> None:
     assert pinta[30, 20] == 10 and pinta[30, 40] == 10
 
 
+def test_maastoverkko_sailyttaa_ilmansuunnat_ja_mittasuhteet() -> None:
+    korkeus = np.array([[0.0, 0, 4], [0, 0, 0]])  # koillisnurkka koholla, 3 × 2 ruutua
+    karjet, nelikulmiot = maasto.verkko(korkeus, 2, 3)
+    huippu = karjet[karjet[:, 2].argmax()]
+    assert huippu[0] == karjet[:, 0].max() and huippu[1] == karjet[:, 1].max()
+    assert huippu[2] == pytest.approx(4 * 3 / 6)  # leveys 6 m = 1, liioittelu 3
+    a, b, c = karjet[nelikulmiot[0][:3]]
+    assert np.cross(b - a, c - b)[2] > 0  # pinta ylöspäin
+
+
+def test_lineaarinen_vari() -> None:
+    assert maasto.lineaarinen(np.array([0, 0.5, 1])) == pytest.approx([0, 0.2140, 1], abs=1e-3)
+
+
+def test_vaihe_tasoittaa_meren_ja_varittaa_joen() -> None:
+    rajat = (0, 0, 6000, 6000)
+    meret = gpd.GeoDataFrame(
+        {"vuotta_sitten": [3000], "taso_m": [9], "tulkinta": ["ensisijainen"]}, geometry=[box(0, 0, 6000, 2000)]
+    )
+    nimet = ["Vantaanjoki", "Vanha uoma"]
+    viivat = [LineString([(3000, 6000), (3000, 4000)]), LineString([(3000, 4000), (3000, 2000)])]
+    joet = gpd.GeoDataFrame({"vuotta_sitten": [3000, 3000], "nimi": nimet}, geometry=viivat)
+    korkeus, vari = pinnat.vaihe(np.full((300, 300), 5.0), rajat, meret, joet, 3000)
+    assert korkeus[250, 50] == 9 and korkeus[50, 50] == 5
+    for solu, savy in (((250, 50), pinnat.MERI), ((50, 150), pinnat.JOKI), ((50, 25), pinnat.MAA)):
+        assert vari[solu] == pytest.approx(to_rgb(savy), abs=0.05)
+
+
 def test_tulokset() -> None:
     t = json.loads((polut(asetukset())["julkaisu"] / "tulokset.json").read_text(encoding="utf-8"))
     assert t["joki_mutkassa_m"] < t["matajoki_alku_m"] < t["kynnys_m"] < t["vanha_joenpinta_m"] < t["ajorata_m"]
@@ -104,7 +135,7 @@ def test_juttu_ja_somekortti() -> None:
     teksti = (p["julkaisu"] / "index.qmd").read_text(encoding="utf-8")
     for osio in ("## Mitä tämä ei kerro", "## Miten laskin", "## Lähteet"):
         assert osio in teksti
-    kuvaviitteet = re.findall(r"\]\((kuvat/[\w-]+\.png)\)", teksti)
+    kuvaviitteet = re.findall(r"\]\((kuvat/[\w-]+\.(?:png|webp))\)", teksti)
     assert teksti.count("fig-alt=") == len(kuvaviitteet) == 5
     for kuva in kuvaviitteet[1:]:
         assert Image.open(p["julkaisu"] / kuva).width == 1600
@@ -114,6 +145,6 @@ def test_juttu_ja_somekortti() -> None:
     assert Image.open(p["julkaisu"] / meta["image"]).size == (1920, 1080)
 
 
-@pytest.mark.parametrize("vaihe", [hae, laske, kuvat])
+@pytest.mark.parametrize("vaihe", [hae, laske, pinnat, maasto, kuvat])
 def test_vaiheilla_on_aja(vaihe) -> None:
     assert callable(vaihe.aja)
