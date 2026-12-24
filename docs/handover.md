@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, vantaanjoki: ilmakuva nostokuvaksi (#24, PR #25) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 24.12.2026, vantaanjoki: EPSG:3067 hyväksytty (#24, PR #25) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -28,8 +28,8 @@
 
 ## Odottaa ylläpitäjää
 
-- Juttu vantaanjoki (#24): tekstin ja lähdeviitteiden tarkistus. Vahvistettavat valinnat: analyysi EPSG:3067:ssä
-  (korkeusmallin oma järjestelmä, ei GK25FIN) ja merenpinnan tasot, joista kolme on omia arvioita.
+- Juttu vantaanjoki (#24): tekstin ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista kolme on
+  omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
@@ -41,6 +41,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun analyysi on EPSG:3067:ssä (korkeusmallin oma järjestelmä), ei GK25FIN:ssä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
   `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
 - 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
@@ -52,7 +53,6 @@
 - 22.12.2026: PR #21 yhdistetty.
 - 22.12.2026: PR #20 yhdistetty, *Julkaisu* vihreä: GoatCounter-laskuri julkaistulla sivustolla, tunnus `karttajutut` luotu. Laskenta ja kampanjatunniste toimivat oikealla käynnillä (ylläpitäjä testasi). Tuulivoimajutun LinkedIn-postaus julkaistu ennen laskuria, joten tunniste otetaan käyttöön seuraavasta jutusta.
 - 22.12.2026: ylläpitäjän päätös: kävijäanalytiikka GoatCounterilla (`analytiikka.html`, ADR 0002, *Tietoa*, julkaisuohje) (#19); README:n tuulivoima-jutun tila korjattu julkaistuksi.
-- 21.12.2026: PR #18 yhdistetty, #17 suljettu.
 
 ## Tiedossa olevat riskit ja huomiot
 
