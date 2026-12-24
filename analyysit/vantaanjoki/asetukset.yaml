@@ -27,6 +27,13 @@ kynnysvirtaus: {virtaama_m3s: 12, leveys_m: 60}
 # Hämeenlinnanväylän ajorata alikulun molemmin puolin; alikulun kohdalla korkeusmallissa ei ole siltaa.
 ajorata: [[382330, 6683780], [382345, 6683750]]
 
+tekojarvi: [383520, 6684050]     # piste Silvolan tekojärvellä: vesipinta väritetään siitä
+
+# Blenderin maastokuvat. Aurinko luoteesta, korkeuskulma asteina. Liioittelu koskee vain varjostusta.
+maasto:
+  {naytteet: 24, aurinko: 3.9, taivas: 0.38, korkeuskulma: 31,
+   mutka: {ruutu_m: 2, liioittelu: 3, leveys_px: 1600}, sarja: {ruutu_m: 10, liioittelu: 5, leveys_px: 1020}}
+
 kosket:                          # matkaväli Vantaanjokea pitkin aineiston pohjoisreunasta, km
   Vantaankoski: [4.0, 5.6]
   Pitkäkoski: [9.6, 11.4]

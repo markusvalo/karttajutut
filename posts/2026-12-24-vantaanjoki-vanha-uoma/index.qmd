@@ -21,7 +21,7 @@ jupyter: python3
 
 Silvolan tekojärven eteläpuolella Vantaanjoki kääntyy jyrkästi itään. Maastossa näkyy kuitenkin toinenkin laakso, joka jatkuu Kaivokselasta etelään. Sen pohjalla virtaa Mätäjoki, joka on laaksoonsa nähden pieni.
 
-![Korkeus Vantaanjoen pinnasta. Vanha uoma erkani joesta Kaivokselan kynnyksen kohdalla.](kuvat/mutka.png){fig-alt="Kartta Vantaanjoen mutkasta. Joki tulee pohjoisesta Vantaankoskelta ja kääntyy Silvolan tekojärven eteläpuolella itään Pitkäkoskelle. Vanha uoma erkanee mutkasta länteen Kaivokselan kynnyksen yli ja jatkuu matalassa laaksossa etelään Mätäjokena."}
+![Korkeus Vantaanjoen pinnasta. Vanha uoma erkani joesta Kaivokselan kynnyksen kohdalla.](kuvat/mutka.webp){fig-alt="Kartta Vantaanjoen mutkasta. Joki tulee pohjoisesta Vantaankoskelta ja kääntyy Silvolan tekojärven eteläpuolella itään Pitkäkoskelle. Vanha uoma erkanee mutkasta länteen Kaivokselan kynnyksen yli ja jatkuu matalassa laaksossa etelään Mätäjokena."}
 
 - Joen pinta on mutkassa noin 17,1 metrissä ja Mätäjoen laakson pohja kynnyksen takana noin 17,9 metrissä.
 - Uomien välissä on Kaivokselan kynnys, jonka korkeus on noin 21 metriä. Se on enää noin neljä metriä joenpinnan yläpuolella.
@@ -31,7 +31,7 @@ Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen
 
 ## Kuusi vaihetta
 
-![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.png){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen, ja kuivunut vanha uoma näkyy haaleana."}
+![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.webp){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen, ja kuivunut vanha uoma näkyy haaleana."}
 
 1. **Noin 5 100 vuotta sitten** maa oli kohonnut niin paljon, että kynnys nousi merestä. Joki alkoi virrata sen yli.
 2. **Noin 4 500 vuotta sitten** kapea merenlahti ulottui yhä lähelle kynnystä.
