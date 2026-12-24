@@ -40,7 +40,7 @@ from karttajutut import kartta as k
 
 logger = logging.getLogger(__name__)
 
-MERI = "#6badd6"
+VESI = "#1e90ff"
 JOKI = "#08306b"
 MAA = "#ebe6da"
 REM_RAJAT = [-99, 0.5, 2, 4, 6, 10]
@@ -103,23 +103,7 @@ def varjo(z: np.ndarray, koko: float, korostus: float) -> np.ndarray:
     return LightSource(315, 45).hillshade(z, vert_exag=korostus, dx=koko, dy=koko)
 
 
-def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict, leveys: float) -> None:
-    ax.set_facecolor(MAA)
-    ax.imshow(tausta, cmap="gray", extent=ext, vmin=-0.3, vmax=1.05, alpha=0.45, interpolation="antialiased")
-    m = meret[meret["vuotta_sitten"] == vuotta]
-    m[m["tulkinta"] == "ensisijainen"].plot(ax=ax, color=MERI, linewidth=0, zorder=2)
-    for puro in joet[(joet["vuotta_sitten"] == vuotta) & (joet["nimi"] == "Mätäjoki")].geometry:
-        ax.plot(*pehmenna(np.array(puro.coords)).T, color=JOKI, lw=leveys * 0.35, zorder=4)
-    for viiva in joen_viivat(joet, vuotta):
-        ax.plot(*viiva.T, color="white", lw=leveys * 1.7, zorder=3, solid_capstyle="round")
-        ax.plot(*viiva.T, color=JOKI, lw=leveys, zorder=4, solid_capstyle="round")
-    ax.plot(*a["kynnys"], "o", mfc=k.ORANSSI, mec="white", ms=leveys * 3, zorder=5)
-    ax.set_xlim(ext[:2])
-    ax.set_ylim(ext[2:])
-    k.siivoa_akselit(ax)
-
-
-def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int], vari: str = "#1e90ff") -> None:
+def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int], vari: str = VESI) -> None:
     """Pehmeäreunainen vesi ilmakuvan päälle. Muodot: (geometria, reunan sumennus pikseleinä, peittävyys 0–1)."""
     leveys, korkeus = koko_px
     peitto = np.zeros((korkeus, leveys))
@@ -176,7 +160,7 @@ def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
     joki = LineString(viiva[: int(meressa.argmax()) + 1]).buffer(20)
     # Meri ja joki ovat samaa vesipintaa. Ranta häivytetään ilman reunaviivaa, koska sen paikka on arvio.
     piirra_vesi(ax, [(ranta.geometry.iloc[0], 5, 0.55), (joki, 1.5, 0.55)], (minx, miny, maxx, maxy), (leveys, korkeus))
-    ax.plot(*a["kynnys"], "o", color="#ff8a3d", ms=15, mec="white", mew=2, zorder=6)
+    ax.plot(*a["kynnys"], "o", mfc="white", mec=JOKI, ms=14, mew=3, zorder=6)
     k.siivoa_akselit(ax)
     ax.set_xlim(minx, maxx)
     ax.set_ylim(miny, maxy)
@@ -193,16 +177,32 @@ def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
     tallenna(fig, p["kuvat"] / "lahti.png", valokuva=True)
 
 
+def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict) -> None:
+    """Vaiheen meri ja joki samana vetenä: virtaava uoma on peittävä, kuivunut uoma ja vaihtoehtoinen meri vaaleita."""
+    ax.set_facecolor(MAA)
+    ax.imshow(tausta, cmap="gray", extent=ext, vmin=-0.3, vmax=1.05, alpha=0.45, interpolation="antialiased")
+    m = meret[meret["vuotta_sitten"] == vuotta]
+    vesi = [(r.geometry, 2, 0.65 if r.tulkinta == "ensisijainen" else 0.3) for r in m.itertuples()]
+    if vuotta < 2200:
+        # Kuivunut uoma nykyiseen mereen asti. Nykyään sen pohjalla virtaa Mätäjoki.
+        matajoki = np.array(joet[joet["nimi"] == "Mätäjoki"].geometry.iloc[0].coords)
+        kuiva = [LineString(q).buffer(80) for q in (joen_viivat(joet, 2200)[1], pehmenna(matajoki))]
+        vesi.append((kuiva[0].union(kuiva[1]), 1.5, 0.4))
+    vesi += [(LineString(viiva).buffer(110), 1.5, 0.95) for viiva in joen_viivat(joet, vuotta)]
+    piirra_vesi(ax, vesi, (ext[0], ext[2], ext[1], ext[3]), (1020, 1020))
+    ax.plot(*a["kynnys"], "o", mfc="white", mec=JOKI, mew=2, ms=9, zorder=5)
+    ax.set_xlim(ext[:2])
+    ax.set_ylim(ext[2:])
+    k.siivoa_akselit(ax)
+
+
 def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
     fig, axs = plt.subplots(2, 3, figsize=(16, 13.2), dpi=100, facecolor="white")
     nykymeri = meret[meret["vuotta_sitten"] == 0]
     for ax, v in zip(axs.flat, a["vaiheet"], strict=True):
-        vaihekartta(ax, tausta, ext, meret, joet, v["vuotta"], a, 3)
+        vaihekartta(ax, tausta, ext, meret, joet, v["vuotta"], a)
         if v["vuotta"]:
-            nykymeri.boundary.plot(ax=ax, color="#333", linewidth=0.6, zorder=3)
-        toinen = meret[(meret["vuotta_sitten"] == v["vuotta"]) & (meret["tulkinta"] != "ensisijainen")]
-        if len(toinen):
-            toinen.boundary.plot(ax=ax, color=k.VIOLETTI, linewidth=1.3, zorder=3)
+            nykymeri.boundary.plot(ax=ax, color=JOKI, linewidth=0.7, alpha=0.45, zorder=3)
         k.siivoa_akselit(ax)
         ax.set_title(vuosi(v["vuotta"]), loc="left", fontsize=17, fontweight="bold")
         teksti = (f"Meri noin +{v['taso']} m\n" if v["vuotta"] else "") + v["selite"]
@@ -211,16 +211,17 @@ def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
     ax.add_patch(plt.Rectangle((386100, 6672250), 5800, 1500, fc="white", alpha=0.88, zorder=7))
     k.mittakaavapalkki(ax, 386500, 6672600, 4, 220)
     selite = [
-        Patch(fc=MERI, label="Meri"),
-        Line2D([], [], color=JOKI, lw=3, label="Joen reitti"),
-        Line2D([], [], color="#333", lw=1, label="Nykyinen rantaviiva"),
-        Line2D([], [], color=k.VIOLETTI, lw=1.6, label="Vaihtoehtoinen ranta, +8 m (Tikkanen & Ruth 2003)"),
-        Line2D([], [], marker="o", color="w", mfc=k.ORANSSI, ms=11, label="Kaivokselan kynnys"),
+        Patch(fc=VESI, alpha=0.65, label="Meri"),
+        Patch(fc=VESI, alpha=0.3, label="Meri, jos +8 m (Tikkanen & Ruth 2003)"),
+        Line2D([], [], color=VESI, lw=4, label="Joki"),
+        Line2D([], [], color=VESI, lw=4, alpha=0.4, label="Kuivunut uoma"),
+        Line2D([], [], color=JOKI, lw=1, alpha=0.6, label="Nykyinen ranta"),
+        Line2D([], [], marker="o", color="none", mfc="white", mec=JOKI, mew=2, ms=9, label="Kaivokselan kynnys"),
     ]
-    fig.legend(handles=selite, loc="lower center", ncol=5, fontsize=12.5, frameon=False, bbox_to_anchor=(0.5, 0.04))
+    fig.legend(handles=selite, loc="lower center", ncol=6, fontsize=12.5, frameon=False, bbox_to_anchor=(0.5, 0.04))
     fig.text(0.5, 0.008, lahderivi(a), fontsize=10, color=k.HUOM, ha="center", va="bottom")
     fig.subplots_adjust(left=0.012, right=0.988, bottom=0.085, top=0.965, wspace=0.03, hspace=0.08)
-    tallenna(fig, p["kuvat"] / "sarja.png")
+    tallenna(fig, p["kuvat"] / "sarja.png", valokuva=True)
 
 
 def pehmeat_luokat(ero: np.ndarray, sumennus: float) -> np.ndarray:

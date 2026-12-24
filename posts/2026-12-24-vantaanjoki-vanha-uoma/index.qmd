@@ -31,7 +31,7 @@ Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen
 
 ## Kuusi vaihetta
 
-![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.png){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen."}
+![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.png){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen, ja kuivunut vanha uoma näkyy haaleana."}
 
 1. **Noin 5 100 vuotta sitten** maa oli kohonnut niin paljon, että kynnys nousi merestä. Joki alkoi virrata sen yli.
 2. **Noin 4 500 vuotta sitten** kapea merenlahti ulottui yhä lähelle kynnystä.
@@ -68,7 +68,7 @@ Markdown("\n".join(rivit))
 
 ## Mitä tämä ei kerro
 
-- **Merenpinta on arvio.** Lähteet ovat erimielisiä: Tikkasen ja Ruthin mukaan meri oli 1 900 vuotta sitten noin 8 metriä nykyistä ylempänä, mutta Arto Miettisen (2011) mukaan Kirkkonummella vain noin 4,5 metriä. Kartassa on käytetty 5 metriä, ja 8 metrin ranta näkyy violettina viivana. Merenpinnat 4 500, 2 200 ja 1 900 vuotta sitten ovat omia arvioitani.
+- **Merenpinta on arvio.** Lähteet ovat erimielisiä: Tikkasen ja Ruthin mukaan meri oli 1 900 vuotta sitten noin 8 metriä nykyistä ylempänä, mutta Arto Miettisen (2011) mukaan Kirkkonummella vain noin 4,5 metriä. Kartassa on käytetty 5 metriä, ja 8 metrin meri näkyy vaaleampana sinisenä. Merenpinnat 4 500, 2 200 ja 1 900 vuotta sitten ovat omia arvioitani.
 - **Pohjana on nykyinen maanpinta.** Täyttömaita, eroosiota ja maankohoamisen alueellisia eroja ei ole korjattu. Kantakaupungin rannat ovat epävarmimpia.
 - **Joen vanha pinta on laskennallinen.** Kynnys on osin teiden alla, ja joki on voinut kuluttaa sitä. Arvio koskee tavallista vedenkorkeutta ja voi heittää noin metrin. Tulvalla vesi oli ylempänä.
 - **Joen reitit noudattavat nykyisiä uomia.** Muinaisten mutkien paikkaa ei voi päätellä korkeusmallista.
