@@ -29,7 +29,7 @@
 ## Odottaa ylläpitäjää
 
 - Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
-  kolme on omia arvioita. Osio *Miten laskin* ei vielä kerro Blenderistä.
+  kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
@@ -42,6 +42,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
 - 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
@@ -56,7 +57,6 @@
 - 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
   käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
 - 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
-- 22.12.2026: `tests/test_freeze.py` kaataa CI:n, jos julkaistun jutun `_freeze/` ei vastaa `index.qmd`:tä (ylläpitäjän päätös, #22). Luonnokset ohitetaan.
 
 ## Tiedossa olevat riskit ja huomiot
 

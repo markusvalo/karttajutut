@@ -83,7 +83,8 @@ Markdown("\n".join(rivit))
 - Ilmakuvan päälle piirretty ranta on laskettu tarkemmin, 4 metrin ruuduista. Alle 80 metrin levyiset penkereet on poistettu, joten myös pienimmät saaret puuttuvat. Joki on piirretty noin 40 metriä leveänä, jotta se näkyy.
 - Mutkan kartassa maanpinnasta on vähennetty lähimmästä uomasta interpoloitu joenpinta.
 - Joen vanha pinta on kynnyksen korkeus (21,0 m) ja sen yli virtaavan veden korkeus, kun virtaama on 12 m³/s ja uoma 60 metriä leveä. Virtaama on Vantaanjoen nykyinen keskivirtaama Myllymäen havaintoasemalla vuosina 1966–2009 (Uudenmaan ELY-keskus 2010). Muinaista virtaamaa ei tunneta. Ajoradan korkeus (noin 24 m) on korkeusmallista alikulun molemmin puolin.
-- Karttojen joet ja pituusprofiilit on piirretty pehmennettyinä. Laskenta käyttää alkuperäisiä reittejä.
+- Mutkan kartan ja karttasarjan maasto on varjostettu Blenderillä samasta korkeusmallista. Varjostuksessa korkeudet on liioiteltu: mutkan kartassa kolminkertaisiksi ja karttasarjassa viisinkertaisiksi.
+- Mutkan kartassa nykyinen joki noudattaa korkeusmallin vesipintaa. Muut karttojen joet ja pituusprofiilit on piirretty pehmennettyinä. Laskenta käyttää alkuperäisiä reittejä.
 - Koodi: [analyysit/vantaanjoki](https://github.com/markusvalo/karttajutut/tree/main/analyysit/vantaanjoki). Toisto: lataa `asetukset.yaml`-tiedostossa luetellut lehdet ja aja `pixi run vantaanjoki-hae <latauskansio> && pixi run vantaanjoki-laske && pixi run vantaanjoki-kuvat`.
 
 ## Lähteet
