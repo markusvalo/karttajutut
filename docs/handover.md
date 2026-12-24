@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, juttu vantaanjoki luonnoksena (#24) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 24.12.2026, vantaanjoki: ilmakuva nostokuvaksi (#24, PR #25) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -24,7 +24,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #24 Juttu: Vantaanjoen vanha uoma | PR haarasta `juttu/vantaanjoki` | Ylläpitäjän tarkistus ja yhdistäminen; julkaisu ohjeen osan D mukaan. |
+| #24 Juttu: Vantaanjoen vanha uoma | PR #25 haarasta `juttu/vantaanjoki` | Ylläpitäjän tarkistus ja yhdistäminen; julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
 
@@ -41,6 +41,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
+  `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
 - 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
   käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
 - 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
@@ -51,7 +53,6 @@
 - 22.12.2026: PR #20 yhdistetty, *Julkaisu* vihreä: GoatCounter-laskuri julkaistulla sivustolla, tunnus `karttajutut` luotu. Laskenta ja kampanjatunniste toimivat oikealla käynnillä (ylläpitäjä testasi). Tuulivoimajutun LinkedIn-postaus julkaistu ennen laskuria, joten tunniste otetaan käyttöön seuraavasta jutusta.
 - 22.12.2026: ylläpitäjän päätös: kävijäanalytiikka GoatCounterilla (`analytiikka.html`, ADR 0002, *Tietoa*, julkaisuohje) (#19); README:n tuulivoima-jutun tila korjattu julkaistuksi.
 - 21.12.2026: PR #18 yhdistetty, #17 suljettu.
-- 21.12.2026: ylläpitäjän päätös: LinkedIn-artikkelia ei tehdä, vaan LinkedIn-postaus linkillä sivustolle; CLAUDE.md, julkaisuohje ja README päivitetty (#17).
 
 ## Tiedossa olevat riskit ja huomiot
 

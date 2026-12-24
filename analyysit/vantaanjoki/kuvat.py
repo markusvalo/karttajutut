@@ -1,7 +1,7 @@
 """Vaihe 3: julkaisun kuvat (ei verkkoa). Aja: ``python -m analyysit.vantaanjoki.kuvat``.
 
 Tuottaa kansioon <julkaisu>/kuvat/:
-    nostokuva.png  1920×1080, joen reitti kolmessa vaiheessa
+    nostokuva.png  1920×1080, vanha ja nykyinen uoma ilmakuvan päällä
     jakokuva.png   1200×630, sama linkkikorttiin
     sarja.png      kuusi vaihetta: meri, joen reitti ja rantaviivat
     mutka.png      korkeus Vantaanjoen pinnasta mutkassa
@@ -22,11 +22,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import rasterio
+from matplotlib import patheffects
 from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 from PIL import Image
+from scipy.ndimage import gaussian_filter1d
 
 from analyysit.vantaanjoki import asetukset, polut
 from karttajutut import kartta as k
@@ -59,12 +61,37 @@ def lue(polku) -> tuple[np.ndarray, list[float]]:
         return r.read(1), [r.bounds.left, r.bounds.right, r.bounds.bottom, r.bounds.top]
 
 
-def tallenna(fig, polku) -> None:
-    """Tallenna 256 värin PNG: varjostettu maasto veisi täysvärisenä moninkertaisen tilan repossa."""
+def tallenna(fig, polku, valokuva: bool = False) -> None:
+    """Tallenna 256 värin PNG: varjostettu maasto tai ilmakuva veisi täysvärisenä moninkertaisen tilan repossa."""
     fig.canvas.draw()
     kuva = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB")
-    kuva.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE).save(polku, optimize=True)
+    paletti = kuva.quantize(256, method=Image.Quantize.MAXCOVERAGE)
+    rasterointi = Image.Dither.FLOYDSTEINBERG if valokuva else Image.Dither.NONE
+    kuva.quantize(palette=paletti, dither=rasterointi).save(polku, optimize=True)
     plt.close(fig)
+
+
+def pehmenna(xy: np.ndarray, sigma_m: float = 40) -> np.ndarray:
+    """Pehmennä 10 metrin ruudukon porrastus viivasta. Vain piirtoon: siirtymä on keskimäärin noin 4 m."""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(xy, axis=0).T))]
+    s, i = np.unique(s, return_index=True)
+    u = np.linspace(0, s[-1], max(int(s[-1] / 5), 2))
+    tasavali = np.c_[np.interp(u, s, xy[i, 0]), np.interp(u, s, xy[i, 1])]
+    silea = gaussian_filter1d(tasavali, sigma_m / 5, axis=0, mode="nearest")
+    silea[0], silea[-1] = tasavali[0], tasavali[-1]
+    return silea
+
+
+def joen_viivat(joet: gpd.GeoDataFrame, vuotta: int) -> list[np.ndarray]:
+    """Vaiheen joen reitit pehmennettyinä. Ensimmäinen on pääuoma pohjoisesta, toinen siitä erkaneva vanha uoma."""
+    osat = {r.nimi: np.array(r.geometry.coords) for r in joet[joet["vuotta_sitten"] == vuotta].itertuples()}
+    jatko = "Itäinen uoma" if "Itäinen uoma" in osat else "Vanha uoma"
+    paauoma = pehmenna(np.vstack([osat["Vantaanjoki"], osat[jatko]]))
+    if jatko == "Vanha uoma" or "Vanha uoma" not in osat:
+        return [paauoma]
+    haara = pehmenna(osat["Vanha uoma"])
+    lahin = np.hypot(*(paauoma - haara[0]).T).argmin()
+    return [paauoma, np.vstack([paauoma[lahin], haara[12:]])]
 
 
 def varjo(z: np.ndarray, koko: float, korostus: float) -> np.ndarray:
@@ -76,37 +103,46 @@ def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict, leveys: floa
     ax.imshow(tausta, cmap="gray", extent=ext, vmin=-0.3, vmax=1.05, alpha=0.45, interpolation="antialiased")
     m = meret[meret["vuotta_sitten"] == vuotta]
     m[m["tulkinta"] == "ensisijainen"].plot(ax=ax, color=MERI, linewidth=0, zorder=2)
-    for r in joet[joet["vuotta_sitten"] == vuotta].itertuples():
-        x, y = r.geometry.xy
-        if r.nimi == "Mätäjoki":
-            ax.plot(x, y, color=JOKI, lw=leveys * 0.35, zorder=4)
-        else:
-            ax.plot(x, y, color="white", lw=leveys * 1.7, zorder=3, solid_capstyle="round")
-            ax.plot(x, y, color=JOKI, lw=leveys, zorder=4, solid_capstyle="round")
+    for puro in joet[(joet["vuotta_sitten"] == vuotta) & (joet["nimi"] == "Mätäjoki")].geometry:
+        ax.plot(*pehmenna(np.array(puro.coords)).T, color=JOKI, lw=leveys * 0.35, zorder=4)
+    for viiva in joen_viivat(joet, vuotta):
+        ax.plot(*viiva.T, color="white", lw=leveys * 1.7, zorder=3, solid_capstyle="round")
+        ax.plot(*viiva.T, color=JOKI, lw=leveys, zorder=4, solid_capstyle="round")
     ax.plot(*a["kynnys"], "o", mfc=k.ORANSSI, mec="white", ms=leveys * 3, zorder=5)
     ax.set_xlim(ext[:2])
     ax.set_ylim(ext[2:])
     k.siivoa_akselit(ax)
 
 
-def kansikuva(tausta, ext, meret, joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -> None:
-    """Kolme vaihetta rinnakkain. Fontit skaalautuvat kuvan korkeuden mukaan (1080 px = 1)."""
+def kansikuva(joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -> None:
+    """Uomat ilmakuvan päällä. Fontit ja viivat skaalautuvat kuvan korkeuden mukaan (1080 px = 1)."""
     s = koko_px[1] / 1080
-    fig = plt.figure(figsize=(koko_px[0] / 100, koko_px[1] / 100), dpi=100, facecolor="white")
-    fig.text(0.5, 0.945, "Vantaanjoki virtasi ennen Mätäjoen laaksossa", fontsize=43 * s, fontweight="bold",
-             color=k.TEKSTI, ha="center", va="top")  # fmt: skip
-    leveys, vali = 0.308, 0.016
-    korkeus = leveys * koko_px[0] / koko_px[1]
-    for i, vuotta in enumerate((4500, 2200, 0)):
-        x0 = 0.5 - 1.5 * leveys - vali + i * (leveys + vali)
-        ax = fig.add_axes([x0, 0.265, leveys, korkeus])
-        vaihekartta(ax, tausta, ext, meret, joet, vuotta, a, 6 * s)
-        fig.text(x0 + leveys / 2, 0.19, vuosi(vuotta), fontsize=36 * s, fontweight="bold", color=k.ORANSSI,
-                 ha="center", va="center")  # fmt: skip
-    rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])}. ETRS-TM35FIN. Ajoitukset: Tikkanen & Ruth 2003. "
-    rivi += "Rannat suuntaa antavia."
-    fig.text(0.5, 0.025, rivi, fontsize=max(12 * s, 7.5), color=k.HUOM, ha="center")
-    tallenna(fig, p["kuvat"] / tiedosto)
+    minx, miny, maxx, maxy = a["ilmakuva"]["rajat"]
+    fig = plt.figure(figsize=(koko_px[0] / 100, koko_px[1] / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(Image.open(p["raw"] / "ilmakuva.jpg").convert("RGB"), extent=[minx, maxx, miny, maxy], alpha=0.92)
+    ax.set_facecolor("black")
+    nyky, vanha = joen_viivat(joet, 2200)
+    for viiva, vari, tyyli in ((vanha, "#ff8a3d", (0, (2.4, 1.3))), (nyky, "#5cc8ff", "-")):
+        ax.plot(*viiva.T, color="black", lw=10.5 * s, alpha=0.4, solid_capstyle="round")
+        ax.plot(*viiva.T, color=vari, lw=6 * s, ls=tyyli, solid_capstyle="round")
+    k.siivoa_akselit(ax)
+    # Rajaus kuvasuhteen mukaan: leveys säilyy, korkeus tasataan keskeltä.
+    puolikas = (maxx - minx) * koko_px[1] / koko_px[0] / 2
+    ax.set_xlim(minx, maxx)
+    ax.set_ylim((miny + maxy) / 2 - puolikas, (miny + maxy) / 2 + puolikas)
+    reunus = [patheffects.withStroke(linewidth=7 * s, foreground="black", alpha=0.75)]
+    otsikko = {"fontweight": "bold", "path_effects": reunus}
+    fig.text(0.03, 0.95, "Vantaanjoki virtasi\nennen Mätäjoen\nlaaksossa", fontsize=44 * s, color="white", va="top",
+             **otsikko)  # fmt: skip
+    ax.text(381950, 6682380, "Vanha uoma\nkuivui noin 1 900 vuotta sitten", fontsize=27 * s, color="#ffb27a",
+            va="center", **otsikko)  # fmt: skip
+    ax.text(384300, 6682950, "Nykyinen uoma", fontsize=27 * s, color="#a5e2ff", **otsikko)
+    ax.plot([385000, 386000], [6682190, 6682190], color="white", lw=5 * s, path_effects=reunus)
+    ax.text(385500, 6682225, "1 km", fontsize=17 * s, color="white", ha="center", path_effects=reunus)
+    rivi = "Ilmakuva 2021: Helsingin kaupunki · uomat: Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0) · ETRS-TM35FIN"
+    fig.text(0.985, 0.018, rivi, fontsize=max(13 * s, 8.5), color="white", ha="right", path_effects=reunus)
+    tallenna(fig, p["kuvat"] / tiedosto, valokuva=True)
 
 
 def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
@@ -155,7 +191,7 @@ def mutka(profiilit: pd.DataFrame, a: dict, p: dict) -> None:
         interpolation_stage="rgba",
     )
     m = profiilit[profiilit["uoma"] == "Mätäjoki"]
-    ax.plot(m["x"], m["y"], color=k.ORANSSI, lw=3, ls="--")
+    ax.plot(*pehmenna(m[["x", "y"]].to_numpy()).T, color=k.ORANSSI, lw=3, ls="--")
     for nimi, kohde, paikka in (
         ("Vantaankoski", (382070, 6686080), (381500, 6685700)),
         ("Pitkäkoski", (384000, 6683310), (384150, 6682750)),
@@ -222,8 +258,8 @@ def aja() -> int:
     profiilit = pd.read_csv(p["processed"] / "profiilit.csv")
     z, ext = lue(p["interim"] / "keskiarvo_10m.tif")
     tausta = varjo(z, a["ruutu_m"], 4)
-    kansikuva(tausta, ext, meret, joet, a, p, (1920, 1080), "nostokuva.png")
-    kansikuva(tausta, ext, meret, joet, a, p, (1200, 630), "jakokuva.png")
+    kansikuva(joet, a, p, (1920, 1080), "nostokuva.png")
+    kansikuva(joet, a, p, (1200, 630), "jakokuva.png")
     sarja(tausta, ext, meret, joet, a, p)
     mutka(profiilit, a, p)
     profiili(t, profiilit, a, p)

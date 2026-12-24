@@ -4,6 +4,7 @@ julkaisu: posts/2026-12-24-vantaanjoki-vanha-uoma
 data: vantaanjoki                # data/{raw,interim,processed}/<data>/
 
 lahde: mml_korkeusmalli_2m
+ilmakuva: {lahde: hel_ortoilmakuva_2021, rajat: [380700, 6681900, 386300, 6685050], koko_px: [1920, 1080]}
 ladattu: 24.12.2026
 epsg: 3067                       # korkeusmallin oma järjestelmä: rasteria ei muunneta uudelleen
 lehdet: [L4131H, L4132G, L4132H, L4133B, L4133D, L4134A, L4134B, L4134C, L4134D]
@@ -16,6 +17,12 @@ vantaanjoki: [[383771, 6689900], [382000, 6686100], [383064, 6683121], [387821, 
 matajoki: [[381900, 6683900], [381780, 6681750], [382550, 6681000], [381750, 6680000], [382160, 6678950]]
 haara: [382760, 6683650]         # kohta, jossa vanha uoma erosi nykyisestä
 kynnys: [382480, 6683790]        # Kaivokselan kynnys (Djupbäck, Tikkanen & Ruth 2003)
+
+# Joen pinta kynnyksellä: kriittinen virtaus leveän kynnyksen yli. Leveys: Tikkanen & Ruth 2003 (60–70 m).
+# Virtaama: Myllymäen havaintoaseman keskivirtaama 1966–2009, 12,2 m³/s (Uudenmaan ELY-keskus 2010, taulukko 2b).
+kynnysvirtaus: {virtaama_m3s: 12, leveys_m: 60}
+# Hämeenlinnanväylän ajorata alikulun molemmin puolin; alikulun kohdalla korkeusmallissa ei ole siltaa.
+ajorata: [[382330, 6683780], [382345, 6683750]]
 
 kosket:                          # matkaväli Vantaanjokea pitkin aineiston pohjoisreunasta, km
   Vantaankoski: [4.0, 5.6]

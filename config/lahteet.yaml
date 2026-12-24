@@ -108,6 +108,19 @@ lahteet:
     paivitys: kaavamuutosten mukaan
     huom: Vaihemaakuntakaava Elonkirjo ja energia (voimaan 16.6.2025, valitettu). Tarkista lainvoimaisuus.
 
+  hel_ortoilmakuva_2021:
+    nimi: Helsingin kaupunki – ortoilmakuva 2021 (10 cm)
+    tyyppi: wms
+    url: https://kartta.hel.fi/ws/geoserver/avoindata/wms
+    kokoelma: avoindata:Ortoilmakuva_2021_10cm
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Helsingin kaupunki, kaupunkimittauspalvelut"
+    paivitys: ei päivity
+    huom: >-
+      Kansikuvan tausta. Palvelun oma järjestelmä on EPSG:3879, mutta kuva pyydetään EPSG:3067:ssä. Haku:
+      analyysit.vantaanjoki.hae. Lisenssi: hri.fi, Helsingin ortoilmakuvat.
+
   mml_korkeusmalli_2m:
     nimi: Maanmittauslaitos – Korkeusmalli 2 m
     tyyppi: tiedosto

@@ -2,6 +2,7 @@
 
 Lehdet ladataan käsin Maanmittauslaitoksen tiedostopalvelusta (Korkeusmalli 2 m, GeoTIFF). Tämä vaihe kopioi ne
 kansioon data/raw, tarkistaa ne ja kirjoittaa 10 metrin keskiarvo- ja minimirasterit sekä 2 metrin rajauksen mutkasta.
+Kansikuvan ilmakuva haetaan Helsingin kaupungin avoimesta karttakuvapalvelusta.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+from paikka import lahteet
 from rasterio.merge import merge
 from rasterio.transform import from_origin
 
@@ -40,6 +42,24 @@ def kopioi(lehdet: list[str], lahdekansio: Path | None, raw: Path) -> None:
         shutil.copyfile(osumat[0], kohde)
 
 
+def hae_ilmakuva(a: dict, p: dict[str, Path]) -> None:
+    """Kansikuvan tausta WMS-palvelusta analyysin koordinaattijärjestelmässä."""
+    kohde = p["raw"] / "ilmakuva.jpg"
+    if kohde.exists():
+        return
+    lahde = lahteet.lataa_rekisteri(p["rekisteri"])[a["ilmakuva"]["lahde"]]
+    leveys, korkeus = a["ilmakuva"]["koko_px"]
+    # WMS 1.1.1: akselijärjestys on aina x, y.
+    kysely = {"service": "WMS", "version": "1.1.1", "request": "GetMap", "layers": lahde.kokoelma, "styles": ""}
+    kysely |= {"srs": f"EPSG:{a['epsg']}", "bbox": ",".join(map(str, a["ilmakuva"]["rajat"]))}
+    kysely |= {"width": leveys, "height": korkeus, "format": "image/jpeg"}
+    vastaus = lahteet.luo_istunto().get(lahde.url, params=kysely, timeout=120)
+    vastaus.raise_for_status()
+    if not vastaus.headers.get("Content-Type", "").startswith("image/"):
+        raise RuntimeError(f"Ilmakuvapalvelu ei palauttanut kuvaa: {vastaus.text[:200]}")
+    kohde.write_bytes(vastaus.content)
+
+
 def tallenna(polku: Path, z: np.ndarray, minx: float, maxy: float, koko: float, epsg: int) -> None:
     profiili = {"driver": "GTiff", "count": 1, "dtype": "float32", "height": z.shape[0], "width": z.shape[1]}
     with rasterio.open(
@@ -52,6 +72,7 @@ def aja(lahdekansio: Path | None = None) -> int:
     a = asetukset()
     p = polut(a)
     kopioi(a["lehdet"], lahdekansio, p["raw"])
+    hae_ilmakuva(a, p)
     minx, miny, maxx, maxy = a["rajat"]
     koko = a["ruutu_m"]
     ka = np.full(((maxy - miny) // koko, (maxx - minx) // koko), np.nan, "float32")

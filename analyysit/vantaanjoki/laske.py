@@ -100,6 +100,11 @@ def vedenpinta(z: np.ndarray) -> np.ndarray:
     return np.minimum.accumulate(ndimage.median_filter(z, min(21, len(z)), mode="nearest"))
 
 
+def pinta_kynnyksella(kynnys_m: float, virtaama_m3s: float, leveys_m: float) -> float:
+    """Vedenpinta leveän kynnyksen yläpuolella: energiakorkeus on 1,5 × kriittinen syvyys."""
+    return kynnys_m + 1.5 * ((virtaama_m3s / leveys_m) ** 2 / 9.81) ** (1 / 3)
+
+
 def muinaispinta(maasto: Maasto, matajoki: np.ndarray, penger_m: float, uoma_m: float) -> np.ndarray:
     """Nykyinen maanpinta ilman kapeita penkereitä ja myöhemmin uurtuneita uomia.
 
@@ -220,6 +225,8 @@ def aja() -> int:
 
     with rasterio.open(p["interim"] / "mutka_2m.tif") as r:
         kynnys_m = float(next(r.sample([a["kynnys"]]))[0])
+        ajorata_m = float(np.mean([q[0] for q in r.sample(a["ajorata"])]))
+    vanha_pinta_m = pinta_kynnyksella(kynnys_m, *a["kynnysvirtaus"].values())
     joki_m = float(zv[haara])
     tulokset = {
         "aineisto": {"lahde": a["lahde"], "ladattu": a["ladattu"], "lehdet": a["lehdet"]},
@@ -227,6 +234,9 @@ def aja() -> int:
         "joki_mutkassa_m": round(joki_m, 1),
         "kynnys_m": round(kynnys_m, 1),
         "kynnys_joesta_m": round(kynnys_m - joki_m, 1),
+        "vanha_joenpinta_m": round(vanha_pinta_m, 1),
+        "ajorata_m": round(ajorata_m, 1),
+        "ajorata_joenpinnasta_m": round(ajorata_m - vanha_pinta_m, 1),
         "matajoki_alku_m": round(float(zm[0]), 1),
         "haara_km": round(float(sv[haara] / 1000), 2),
         "kosket_pudotus_m": {

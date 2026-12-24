@@ -17,7 +17,9 @@ def test_asetukset_ja_lahde_rekisterissa() -> None:
     from paikka import lahteet
 
     a = asetukset()
-    lahde = lahteet.lataa_rekisteri(JUURI / "config" / "lahteet.yaml")[a["lahde"]]
+    rekisteri = lahteet.lataa_rekisteri(JUURI / "config" / "lahteet.yaml")
+    lahde = rekisteri[a["lahde"]]
+    assert rekisteri[a["ilmakuva"]["lahde"]].lisenssi == "CC BY 4.0"
     assert lahde.epsg == a["epsg"] == 3067 and lahde.lisenssi == "CC BY 4.0"
     minx, miny, maxx, maxy = a["rajat"]
     assert len(a["lehdet"]) * 6000**2 == (maxx - minx) * (maxy - miny)
@@ -49,6 +51,19 @@ def test_vedenpinta_laskee_alavirtaan() -> None:
     assert (np.diff(laske.vedenpinta(z)) <= 0).all()
 
 
+def test_pinta_kynnyksella() -> None:
+    assert laske.pinta_kynnyksella(21, 0, 60) == 21
+    assert 21.2 < laske.pinta_kynnyksella(21, 12, 60) < 21.3
+
+
+def test_pehmennys_sailyttaa_paat_ja_sijainnin() -> None:
+    porras = np.repeat(np.arange(0, 1000, 10.0), 2)
+    xy = np.c_[porras[1:], porras[:-1]]
+    silea = kuvat.pehmenna(xy)
+    assert silea[0].tolist() == xy[0].tolist() and silea[-1].tolist() == xy[-1].tolist()
+    assert np.abs(silea[:, 0] - silea[:, 1])[20:-20].max() < 10
+
+
 def test_meri_vaatii_yhteyden() -> None:
     pinta = np.array([[0, 9, 0], [0, 9, 0], [0, 9, 0]])
     siemen = np.zeros((3, 3), bool)
@@ -68,7 +83,8 @@ def test_muinaispinta_poistaa_penkereen_ja_tayttaa_uoman() -> None:
 
 def test_tulokset() -> None:
     t = json.loads((polut(asetukset())["julkaisu"] / "tulokset.json").read_text(encoding="utf-8"))
-    assert t["joki_mutkassa_m"] < t["matajoki_alku_m"] < t["kynnys_m"]
+    assert t["joki_mutkassa_m"] < t["matajoki_alku_m"] < t["kynnys_m"] < t["vanha_joenpinta_m"] < t["ajorata_m"]
+    assert 2.5 < t["ajorata_joenpinnasta_m"] < 3  # jutussa: vajaat kolme metriä
     alat = [v["meri_km2"] for v in t["vaiheet"]]
     assert alat == sorted(alat, reverse=True) and alat[0] < t["ala_km2"]
 
