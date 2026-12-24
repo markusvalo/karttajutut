@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import rasterio
 from matplotlib import patheffects
-from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap, to_rgb
+from matplotlib.colors import LightSource, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
@@ -119,7 +119,7 @@ def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict, leveys: floa
     k.siivoa_akselit(ax)
 
 
-def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int]) -> None:
+def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int], vari: str = "#1e90ff") -> None:
     """Pehmeäreunainen vesi ilmakuvan päälle. Muodot: (geometria, reunan sumennus pikseleinä, peittävyys 0–1)."""
     leveys, korkeus = koko_px
     peitto = np.zeros((korkeus, leveys))
@@ -127,7 +127,7 @@ def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int])
         maski = features.rasterize([muoto], out_shape=peitto.shape, transform=from_bounds(*rajat, leveys, korkeus))
         peitto = np.maximum(peitto, peittavyys * gaussian_filter(maski.astype(float), sumennus, mode="nearest"))
     vesi = np.empty((korkeus, leveys, 4))
-    vesi[..., :3] = to_rgb("#1e90ff")
+    vesi[..., :3] = to_rgb(vari)
     vesi[..., 3] = peitto
     ax.imshow(vesi, extent=[rajat[0], rajat[2], rajat[1], rajat[3]], zorder=2)
 
@@ -223,28 +223,35 @@ def sarja(tausta, ext, meret, joet, a: dict, p: dict) -> None:
     tallenna(fig, p["kuvat"] / "sarja.png")
 
 
-def mutka(profiilit: pd.DataFrame, a: dict, p: dict) -> None:
+def pehmeat_luokat(ero: np.ndarray, sumennus: float) -> np.ndarray:
+    """Korkeusluokat RGBA-kuvana, jossa luokkien rajat häivytetään. Yli 10 metrin alue on läpinäkyvä."""
+    luokka = np.digitize(ero, REM_RAJAT[1:])
+    kuva = np.zeros((*ero.shape, 4))
+    for i, vari in enumerate(REM_VARIT):
+        osuus = gaussian_filter((luokka == i).astype("float32"), sumennus)
+        kuva[..., :3] += osuus[..., None] * np.array(to_rgb(vari))
+        kuva[..., 3] += osuus
+    kuva[..., :3] /= np.maximum(kuva[..., 3:], 1e-6)
+    kuva[..., 3] *= 0.66
+    return np.clip(kuva, 0, 1)
+
+
+def mutka(joet: gpd.GeoDataFrame, a: dict, p: dict) -> None:
     z, ext = lue(p["interim"] / "mutka_2m.tif")
     ero, _ = lue(p["processed"] / "mutka_rem_2m.tif")
     fig = plt.figure(figsize=(16, 19.8), dpi=100, facecolor="white")
     ax = fig.add_axes([0.01, 0.035, 0.98, 0.955])
     ax.imshow(varjo(z, 2, 3), cmap="gray", extent=ext, vmin=-0.2, vmax=1.1)
-    ax.imshow(
-        np.ma.masked_greater_equal(ero, REM_RAJAT[-1]),
-        cmap=ListedColormap(REM_VARIT),
-        norm=BoundaryNorm(REM_RAJAT, len(REM_VARIT)),
-        extent=ext,
-        alpha=0.66,
-        interpolation="antialiased",
-        interpolation_stage="rgba",
-    )
-    m = profiilit[profiilit["uoma"] == "Mätäjoki"]
-    ax.plot(*pehmenna(m[["x", "y"]].to_numpy()).T, color=k.ORANSSI, lw=3, ls="--")
+    ax.imshow(pehmeat_luokat(ero, 5), extent=ext)
+    nyky, vanha = (LineString(viiva).buffer(20) for viiva in joen_viivat(joet, 2200))
+    rajat = (ext[0], ext[2], ext[1], ext[3])
+    piirra_vesi(ax, [(vanha, 3, 0.5), (nyky, 2, 0.95)], rajat, (1600, 1920), JOKI)
     for nimi, kohde, paikka in (
         ("Vantaankoski", (382070, 6686080), (381500, 6685700)),
         ("Pitkäkoski", (384000, 6683310), (384150, 6682750)),
         ("Kaivokselan kynnys, 21 m", a["kynnys"], (381350, 6684350)),
-        ("Mätäjoki", (381725, 6681735), (381050, 6681950)),
+        ("Vanha uoma\n(Mätäjoki)", (381725, 6681735), (381050, 6681950)),
+        ("Nykyinen uoma", (382960, 6684400), (382330, 6684800)),
     ):
         ax.annotate(nimi, kohde, paikka, fontsize=18, ha="center", bbox=LAATIKKO, arrowprops={"arrowstyle": "-"})
     ax.text(383520, 6684050, "Silvolan\ntekojärvi", fontsize=16, ha="center", va="center", bbox=LAATIKKO)
@@ -253,13 +260,13 @@ def mutka(profiilit: pd.DataFrame, a: dict, p: dict) -> None:
     ax.add_patch(plt.Rectangle((383020, 6680560), 2420, 330, fc="white", alpha=0.88, zorder=7))
     k.mittakaavapalkki(ax, 383130, 6680640, 2, 55, fontsize=14)
     selite = [Patch(fc=v, label=n) for v, n in zip(REM_VARIT, REM_NIMET, strict=True)]
-    selite.append(Line2D([], [], color=k.ORANSSI, lw=3, ls="--", label="Mätäjoen uoma"))
+    selite += [Patch(fc=JOKI, label="Nykyinen uoma"), Patch(fc=JOKI, alpha=0.5, label="Vanha uoma")]
     ax.legend(handles=selite, title="Korkeus Vantaanjoen pinnasta\n(harmaa: yli 10 m)", loc="upper right", fontsize=15,
               title_fontsize=15, framealpha=0.92, edgecolor="none")  # fmt: skip
     k.siivoa_akselit(ax)
     rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · ETRS-TM35FIN (EPSG:3067), N2000 · Markus Valo"
     fig.text(0.5, 0.01, rivi, fontsize=11, color=k.HUOM, ha="center", va="bottom")
-    tallenna(fig, p["kuvat"] / "mutka.png")
+    tallenna(fig, p["kuvat"] / "mutka.png", valokuva=True)
 
 
 def profiili(t: dict, profiilit: pd.DataFrame, a: dict, p: dict) -> None:
@@ -317,7 +324,7 @@ def aja() -> int:
     kansikuva(joet, a, p, (1200, 630), "jakokuva.png")
     lahti(gpd.read_file(p["processed"] / "vaiheet.gpkg", layer="lahti"), joet, a, p)
     sarja(tausta, ext, meret, joet, a, p)
-    mutka(profiilit, a, p)
+    mutka(joet, a, p)
     profiili(t, profiilit, a, p)
     logger.info("Kuvat: %s", p["kuvat"])
     return 0

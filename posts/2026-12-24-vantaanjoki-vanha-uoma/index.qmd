@@ -21,7 +21,7 @@ jupyter: python3
 
 Silvolan tekojärven eteläpuolella Vantaanjoki kääntyy jyrkästi itään. Maastossa näkyy kuitenkin toinenkin laakso, joka jatkuu Kaivokselasta etelään. Sen pohjalla virtaa Mätäjoki, joka on laaksoonsa nähden pieni.
 
-![Korkeus Vantaanjoen pinnasta. Vanha uoma erkani joesta Kaivokselan kynnyksen kohdalla.](kuvat/mutka.png){fig-alt="Kartta Vantaanjoen mutkasta. Joki tulee pohjoisesta Vantaankoskelta ja kääntyy Silvolan tekojärven eteläpuolella itään Pitkäkoskelle. Kaivokselan kynnyksen länsipuolelta alkaa toinen matala laakso, joka jatkuu etelään Mätäjokena."}
+![Korkeus Vantaanjoen pinnasta. Vanha uoma erkani joesta Kaivokselan kynnyksen kohdalla.](kuvat/mutka.png){fig-alt="Kartta Vantaanjoen mutkasta. Joki tulee pohjoisesta Vantaankoskelta ja kääntyy Silvolan tekojärven eteläpuolella itään Pitkäkoskelle. Vanha uoma erkanee mutkasta länteen Kaivokselan kynnyksen yli ja jatkuu matalassa laaksossa etelään Mätäjokena."}
 
 - Joen pinta on mutkassa noin 17,1 metrissä ja Mätäjoen laakson pohja kynnyksen takana noin 17,9 metrissä.
 - Uomien välissä on Kaivokselan kynnys, jonka korkeus on noin 21 metriä. Se on enää noin neljä metriä joenpinnan yläpuolella.
