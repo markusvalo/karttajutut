@@ -118,6 +118,19 @@ def vaihekartta(ax, tausta, ext, meret, joet, vuotta: int, a: dict, leveys: floa
     k.siivoa_akselit(ax)
 
 
+def piirra_vesi(ax, muodot: list[tuple], rajat: tuple, koko_px: tuple[int, int]) -> None:
+    """Pehmeäreunainen vesi ilmakuvan päälle. Muodot: (geometria, reunan sumennus pikseleinä, peittävyys 0–1)."""
+    leveys, korkeus = koko_px
+    peitto = np.zeros((korkeus, leveys))
+    for muoto, sumennus, peittavyys in muodot:
+        maski = features.rasterize([muoto], out_shape=peitto.shape, transform=from_bounds(*rajat, leveys, korkeus))
+        peitto = np.maximum(peitto, peittavyys * gaussian_filter(maski.astype(float), sumennus, mode="nearest"))
+    vesi = np.empty((korkeus, leveys, 4))
+    vesi[..., :3] = to_rgb("#1e90ff")
+    vesi[..., 3] = peitto
+    ax.imshow(vesi, extent=[rajat[0], rajat[2], rajat[1], rajat[3]], zorder=2)
+
+
 def kansikuva(joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -> None:
     """Uomat ilmakuvan päällä. Fontit ja viivat skaalautuvat kuvan korkeuden mukaan (1080 px = 1)."""
     s = koko_px[1] / 1080
@@ -126,20 +139,20 @@ def kansikuva(joet, a: dict, p: dict, koko_px: tuple[int, int], tiedosto: str) -
     ax = fig.add_axes([0, 0, 1, 1])
     ax.imshow(Image.open(p["raw"] / "ilmakuva.jpg").convert("RGB"), extent=[minx, maxx, miny, maxy], alpha=0.92)
     ax.set_facecolor("black")
-    nyky, vanha = joen_viivat(joet, 2200)
-    for viiva, vari, tyyli in ((vanha, "#ff8a3d", (0, (2.4, 1.3))), (nyky, "#5cc8ff", "-")):
-        ax.plot(*viiva.T, color="black", lw=10.5 * s, alpha=0.4, solid_capstyle="round")
-        ax.plot(*viiva.T, color=vari, lw=6 * s, ls=tyyli, solid_capstyle="round")
     k.siivoa_akselit(ax)
     # Rajaus kuvasuhteen mukaan: leveys säilyy, korkeus tasataan keskeltä.
     puolikas = (maxx - minx) * koko_px[1] / koko_px[0] / 2
     ax.set_xlim(minx, maxx)
-    ax.set_ylim((miny + maxy) / 2 - puolikas, (miny + maxy) / 2 + puolikas)
+    y0, y1 = (miny + maxy) / 2 - puolikas, (miny + maxy) / 2 + puolikas
+    ax.set_ylim(y0, y1)
+    # Nykyinen uoma on peittävä ja vanha läpikuultava, molemmat samaa vettä.
+    nyky, vanha = (LineString(viiva).buffer(24) for viiva in joen_viivat(joet, 2200))
+    piirra_vesi(ax, [(vanha, 3 * s, 0.55), (nyky, 2 * s, 0.95)], (minx, y0, maxx, y1), koko_px)
     reunus = [patheffects.withStroke(linewidth=7 * s, foreground="black", alpha=0.75)]
     otsikko = {"fontweight": "bold", "path_effects": reunus}
     fig.text(0.03, 0.95, "Vantaanjoki virtasi\nennen Mätäjoen\nlaaksossa", fontsize=44 * s, color="white", va="top",
              **otsikko)  # fmt: skip
-    ax.text(381950, 6682380, "Vanha uoma\nkuivui noin 1 900 vuotta sitten", fontsize=27 * s, color="#ffb27a",
+    ax.text(381950, 6682380, "Vanha uoma\nkuivui noin 1 900 vuotta sitten", fontsize=27 * s, color="#d6efff",
             va="center", **otsikko)  # fmt: skip
     ax.text(384300, 6682950, "Nykyinen uoma", fontsize=27 * s, color="#a5e2ff", **otsikko)
     ax.plot([385000, 386000], [6682190, 6682190], color="white", lw=5 * s, path_effects=reunus)
@@ -161,15 +174,7 @@ def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
     meressa = gpd.GeoSeries(gpd.points_from_xy(*viiva.T)).within(ranta.geometry.iloc[0]).to_numpy()
     joki = LineString(viiva[: int(meressa.argmax()) + 1]).buffer(20)
     # Meri ja joki ovat samaa vesipintaa. Ranta häivytetään ilman reunaviivaa, koska sen paikka on arvio.
-    muunnos = from_bounds(minx, miny, maxx, maxy, leveys, korkeus)
-    peitto = np.zeros((korkeus, leveys))
-    for muoto, sumennus in ((ranta.geometry.iloc[0], 5), (joki, 1.5)):
-        maski = features.rasterize([muoto], out_shape=peitto.shape, transform=muunnos).astype(float)
-        peitto = np.maximum(peitto, gaussian_filter(maski, sumennus, mode="nearest"))
-    vesi = np.empty((korkeus, leveys, 4))
-    vesi[..., :3] = to_rgb("#1e90ff")
-    vesi[..., 3] = 0.55 * peitto
-    ax.imshow(vesi, extent=[minx, maxx, miny, maxy], zorder=2)
+    piirra_vesi(ax, [(ranta.geometry.iloc[0], 5, 0.55), (joki, 1.5, 0.55)], (minx, miny, maxx, maxy), (leveys, korkeus))
     ax.plot(*a["kynnys"], "o", color="#ff8a3d", ms=15, mec="white", mew=2, zorder=6)
     k.siivoa_akselit(ax)
     ax.set_xlim(minx, maxx)

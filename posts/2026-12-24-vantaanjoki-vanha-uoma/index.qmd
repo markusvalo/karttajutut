@@ -15,7 +15,7 @@ twitter-card:
 jupyter: python3
 ---
 
-![](kuvat/nostokuva.png){fig-alt="Ilmakuva Vantaanjoen mutkasta Silvolan tekojärven kohdalla vuodelta 2021. Sininen viiva näyttää nykyisen uoman, joka kääntyy itään. Oranssi katkoviiva näyttää vanhan uoman, joka erkanee mutkasta länteen, alittaa Hämeenlinnanväylän ja jatkuu etelään."}
+![](kuvat/nostokuva.png){fig-alt="Ilmakuva Vantaanjoen mutkasta Silvolan tekojärven kohdalla vuodelta 2021. Nykyinen uoma on piirretty peittävällä sinisellä ja kääntyy itään. Vanha uoma on läpikuultava, erkanee mutkasta länteen, alittaa Hämeenlinnanväylän ja jatkuu etelään."}
 
 ## Joki kääntyy, laakso jatkuu
 
