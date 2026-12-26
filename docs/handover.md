@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, vantaanjoki-juttu julkaistu (#24, PR #29) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, vantaanjoki: aloituslauseen sanamuoto (#24) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -41,6 +41,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: julkaistun vantaanjoki-jutun aloituslauseessa *nousta* → *syntyä* (ylläpitäjän pyyntö).
 - 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
   tarpeettomana, sen sisältö on mukana.
 - 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
@@ -57,7 +58,6 @@
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
 - 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
   saman `tulokset.json`:n.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
 
 ## Tiedossa olevat riskit ja huomiot
 
