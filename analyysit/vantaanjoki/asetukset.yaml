@@ -1,6 +1,6 @@
 # Vantaanjoen vanha uoma Mätäjoen laaksossa. Lähteet: config/lahteet.yaml.
 
-julkaisu: posts/2026-12-24-vantaanjoki-vanha-uoma
+julkaisu: posts/2026-12-26-vantaanjoki-vanha-uoma
 data: vantaanjoki                # data/{raw,interim,processed}/<data>/
 
 lahde: mml_korkeusmalli_2m

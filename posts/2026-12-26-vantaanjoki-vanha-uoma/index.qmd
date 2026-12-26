@@ -1,9 +1,8 @@
 ---
 title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
 description: "Korkeusmalli näyttää, missä Vantaanjoki virtasi ennen kuin se noin 2 200 vuotta sitten murtautui itään nykyiseen uomaansa."
-date: 2026-12-24
+date: 2026-12-26
 categories: [Vantaanjoki, maankohoaminen, korkeusmalli, Helsinki, avoin data]
-draft: true
 image: kuvat/nostokuva.png
 open-graph:
   title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
