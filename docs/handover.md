@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, antipodit-jutun luonnos (#28) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, antipodit-juttu kirjoitettu uusiksi (#28) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| antipodit | Luonnos valmis (`draft: true`), haara `juttu/antipodit` (#28), ei PR:ää | Ylläpitäjän tekstit kolmeen kommenttikohtaan ja kuvien korjaukset (alla), sitten julkaisu ohjeen osan D mukaan. |
+| antipodit | Luonnos uusiksi 26.12.2026 (`draft: true`), haara `juttu/antipodit` (#28), ei PR:ää | Ylläpitäjän tekstit kahteen kommenttikohtaan ja tarkistukset (alla), sitten julkaisu ohjeen osan D mukaan. |
 | vantaanjoki-vanha-uoma | Luonnos mainissa (`draft: true`), PR #25 yhdistetty 24.12.2026 | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). Päivitä julkaisupäivä: `date`, kansion nimi, `asetukset.yaml`:n `julkaisu` ja README:n linkki. |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
@@ -31,14 +31,11 @@
 ## Odottaa ylläpitäjää
 
 - Juttu antipodit (#28), ennen julkaisua:
-  - kolme `[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA]` -kohtaa täytettävä tai poistettava
-  - infografiikat ovat 2000 px leveitä (WebP-liitteistä muunnettuja). 2400 px:n alkuperäiset voi vaihtaa samoilla nimillä
-  - infografiikkojen rakennusskriptit puuttuvat reposta, joten niitä ei voi vielä toistaa
-  - pääkuvan kaari kulkee päiväntasaajan suuntaan, mutta sen luku 20 004 km on navan kautta kulkeva lyhin reitti
-    (kaarta pitkin noin 20 037 km)
-  - pääkuvan kuvateksti puhuu keskusta-alueista, mutta Neivan keskustan antipodi on noin 8 km Palembangin keskustasta
-  - pääkuvan teksti "maapallon mantereisin puolisko" on epätarkka
-  - väite suurimmasta kaupunkiparista ja asukastilastot ovat tehtäväksiannosta, niitä ei ole tarkistettu lähteistä
+  - kaksi `[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA]` -kohtaa täytettävä tai poistettava
+  - Catastron lisenssi (2016, luettu Internet Archivesta): julkinen käyttö vain muokattuna. 3D-kuva on tulkittu muokatuksi,
+    ja pohjakoordinaatit on jätetty pois reposta. Tulkinta odottaa ylläpitäjän hyväksyntää.
+  - pastorin nimike *faifekau* on tongan yleissana, seurakunnan omaa käyttöä ei ole vahvistettu
+  - 15 %:n maaosuus ja Alcalá del Vallen väkiluku ovat toissijaisista lähteistä
 - Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
   kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
@@ -47,12 +44,16 @@
 ## Ympäristö
 
 - Kirjasto `paikka` tagilla v0.3.3 (paikkatieto-pohja), yhteinen koodi `src/karttajutut`.
-- Blender (bpy 5.3.1, Python 3.13) pixi-ympäristössä `blender`: asentuu (noin 430 Mt) vasta `vantaanjoki-kuvat`-ajossa.
+- Blender (bpy 5.3.1, Python 3.13) pixi-ympäristössä `blender`: asentuu (noin 430 Mt) vasta `vantaanjoki-kuvat`- tai
+  `antipodit-kuvat`-ajossa.
 - CI: linttaus ja testit (`ci.yml`), *Handover* (`handover.yml`), *Julkaisu* (`julkaisu.yml`, GitHub Pages).
 - Claude Code: SessionStart-hook tuo tämän tiedoston kontekstiin.
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: ylläpitäjän päätös: antipodit-jutun pari on vanhainkoti Alcalá del Vallessa ja kirkko Aucklandissa (leivän
+  pudotus kerroksen lattialle, Blender-kuva). Neiva–Palembang jäi knoppilaatikkoon. Uusi tehtävä `antipodit-etsi`.
+- 26.12.2026: ylläpitäjän toive: juttuihin knoppilaatikko (`CLAUDE.md`, *Juttu*).
 - 26.12.2026: juttu antipodit luonnoksena (#28): `analyysit/antipodit`, testit, viisi lähdettä ja pixi-tehtävät
   `antipodit-hae`, `-laske` ja `-kuvat`. Laskenta antaa samat luvut kuin valmiit infografiikat.
 - 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui. PR #27 avattu.
@@ -65,9 +66,6 @@
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
   Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
 - 24.12.2026: vantaanjoki-juttuun `lahti.png` ylläpitäjän pyynnöstä: meri +18 m (4 500 v sitten) ilmakuvan 2021 päällä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun analyysi on EPSG:3067:ssä (korkeusmallin oma järjestelmä), ei GK25FIN:ssä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
-  `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
 
 ## Tiedossa olevat riskit ja huomiot
 

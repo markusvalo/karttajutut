@@ -1,32 +1,64 @@
 {
-  "neiva": {
-    "lon": -75.289361,
-    "lat": 2.923335,
-    "geoidi_m": 18.519,
-    "ecef_m": [
-      1617559.55,
-      -6161109.136,
-      323109.179
-    ],
-    "etaisyys_keskipisteesta_m": 6378100.362
+  "koti": {
+    "lon": -5.175777,
+    "lat": 36.906773,
+    "maanpinta_m": 622.0,
+    "geoidi_m": 47.1,
+    "kerros": 2,
+    "lattia_m": 625.0,
+    "etaisyys_keskipisteesta_km": 6371.139
   },
-  "palembang": {
-    "lon": 104.710639,
-    "lat": -2.923335013,
-    "geoidi_m": 14.195,
-    "ecef_m": [
-      -1617558.454,
-      6161104.959,
-      -323108.96
-    ],
-    "etaisyys_keskipisteesta_m": 6378096.037
+  "kirkko": {
+    "lon": 174.824223,
+    "lat": -36.906791,
+    "maanpinta_m": 32.5,
+    "geoidi_m": 33.6,
+    "kerros": 1,
+    "lattia_m": 32.5,
+    "etaisyys_keskipisteesta_km": 6370.533
   },
-  "kulma_astetta": 180.0,
-  "janne_m": 12756196.4,
-  "siirtyma_geoidi_mm": -1.48,
-  "siirtyma_maanpinta_mm": -150.1,
-  "maanpinta_m": {
-    "neiva": 443,
-    "palembang": 10
+  "janne_km": 12741.672,
+  "siirtyma_geoidi_m": -0.044,
+  "siirtyma_m": -1.958,
+  "siirtyma_kerrosta_kohti_mm": 9.7,
+  "pudotus": {
+    "keittaja": {
+      "pituus_m": 1.65,
+      "pudotuskorkeus_m": 1.039,
+      "g": 9.7969,
+      "aika_ms": 460.7
+    },
+    "faifekau": {
+      "pituus_m": 1.85,
+      "pudotuskorkeus_m": 1.165,
+      "g": 9.7988,
+      "aika_ms": 487.7
+    },
+    "ennakko_ms": 27.0,
+    "painovoiman_osuus_ms": 0.045
+  },
+  "viestin_viive_ms": {
+    "suoraan_lapi": 42.5,
+    "valokuitu_pintaa_pitkin": 98.1
+  },
+  "vertailu": {
+    "geoidilta_geoidille_km": 12741.0,
+    "neiva_palembang_km": 12756.2,
+    "paivantasaaja_km": 12756.3,
+    "navat_km": 12713.5
+  },
+  "rakennukset": {
+    "kodin_kerroksia": 3,
+    "yhteinen_ala_m2": 249,
+    "varaa_kotona_m": 7.2,
+    "varaa_kirkossa_m": 7.0,
+    "kirkon_katto_m": 3.2,
+    "kirkon_harja_m": 6.11
+  },
+  "parit": {
+    "rakennuksia_andalusia": 74698,
+    "rakennuksia_auckland": 700969,
+    "pareja": 2589,
+    "pareja_yli_100_m2": 243
   }
 }

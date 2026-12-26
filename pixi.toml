@@ -45,16 +45,20 @@ tuulivoima-kuvat = "python -m analyysit.tuulivoima_1250m.kuvat"
 vantaanjoki-hae = "python -m analyysit.vantaanjoki.hae"
 vantaanjoki-laske = "python -m analyysit.vantaanjoki.laske"
 vantaanjoki-pinnat = "python -m analyysit.vantaanjoki.pinnat"
-# Juttu: antipodit (Neiva ja Palembang)
+# Juttu: antipodit (vanhainkoti ja kirkko). Etsi on valinnainen: lataa noin 600 Mt.
 antipodit-hae = "python -m analyysit.antipodit.hae"
+antipodit-etsi = "python -m analyysit.antipodit.etsi"
 antipodit-laske = "python -m analyysit.antipodit.laske"
-antipodit-kuvat = "python -m analyysit.antipodit.kuvat"
 
 [tasks.vantaanjoki-kuvat]
 cmd = "python -m analyysit.vantaanjoki.kuvat"
 depends-on = [{ task = "vantaanjoki-maasto", environment = "blender" }]
 
-# Blender maastokuviin. Oma ympäristö, koska bpy vaatii Python 3.13:n. Asentuu (noin 430 Mt) vasta, kun tehtävä ajetaan.
+[tasks.antipodit-kuvat]
+cmd = "python -m analyysit.antipodit.kuvat"
+depends-on = [{ task = "antipodit-rakennukset", environment = "blender" }]
+
+# Blender 3D-kuviin. Oma ympäristö, koska bpy vaatii Python 3.13:n. Asentuu (noin 430 Mt) vasta, kun tehtävä ajetaan.
 [feature.blender]
 system-requirements = { macos = "13.0" }
 
@@ -69,6 +73,9 @@ bpy = "==5.3.1"
 [feature.blender.tasks.vantaanjoki-maasto]
 cmd = "python -m analyysit.vantaanjoki.maasto"
 depends-on = [{ task = "vantaanjoki-pinnat", environment = "default" }]
+
+[feature.blender.tasks]
+antipodit-rakennukset = "python -m analyysit.antipodit.rakennukset"
 
 [environments]
 blender = { features = ["blender"], no-default-feature = true }

@@ -52,6 +52,8 @@ Vaiheet alusta julkaisuun: [ohje.qmd](ohje.qmd) (sivustolla `/ohje.html`, ei val
 
 - Jokaisessa jutussa on osiot *Mitä tämä ei kerro* (varaukset) ja *Miten laskin* (menetelmä, koodi, toistokomennot)
   sekä *Lähteet*. Viralliset päätökset ja mielipiteet erotellaan.
+- Juttuun kuuluu mielellään *knoppi*: yksi lyhyt, laskettu yllättävä tieto omassa laatikossaan
+  (`::: {.callout-tip title="Knoppi: …"}`), tarvittaessa pikkukuva. Ylläpitäjän toive 26.12.2026.
 - Raskas laskenta ajetaan pixi-tehtävinä (`pixi run <aihe>-hae`, `-laske`, `-kuvat`), ei renderöinnin aikana. Jutun
   koodisolut lukevat vain `tulokset.json`:n. `freeze: true` (posts/_metadata.yml), joten julkaisu ei aja Pythonia.
 - Keskeneräinen juttu: `draft: true`. Luonnos on julkinen GitHubissa, ja sen kuvat ja `tulokset.json` ovat sivustolla

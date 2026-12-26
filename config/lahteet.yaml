@@ -155,32 +155,91 @@ lahteet:
       Alkuperäinen: https://visibleearth.nasa.gov/view.php?id=57730. Kuva on vuoden 2002 Blue Marble, ei myöhempi
       Next Generation. Wikimedia Commons merkitsee tiedostoon CC BY-SA 3.0:n, vaikka tekijä on NASA.
 
-  osm_karttatiilet:
-    nimi: OpenStreetMap – karttatiilet
+  osm_way_la_pasionaria:
+    nimi: OpenStreetMap – vanhainkodin pohja, Residencia de Mayores "La Pasionaria", Alcalá del Valle
     tyyppi: tiedosto
-    url: https://tile.openstreetmap.org
-    epsg: 3857
+    url: https://api.openstreetmap.org/api/0.6/way/1050815095/full.json
+    epsg: 4326
     lisenssi: ODbL 1.0
     attribuutio: "© OpenStreetMap-tekijät"
     paivitys: jatkuva
-    huom: Vain antipodit-jutun valmiin infografiikan korttelikartoissa (zoom 17). Repon koodi ei hae tiiliä.
 
-  srtm_30m:
-    nimi: SRTM 30 m -korkeusmalli (OpenTopoData)
+  osm_way_tongan_sda:
+    nimi: OpenStreetMap – kirkon pohja, Tongan Seventh-Day Adventist Church, Auckland
     tyyppi: tiedosto
-    url: https://www.opentopodata.org/datasets/srtm/
+    url: https://api.openstreetmap.org/api/0.6/way/317636961/full.json
     epsg: 4326
-    lisenssi: public domain (NASA, USGS)
-    attribuutio: "SRTM 30 m, NASA ja USGS (OpenTopoData)"
-    paivitys: ei päivity
-    huom: Antipodit-jutun kaksi korkeutta on kirjattu käsin asetukset.yaml-tiedostoon. Osoite on kuvaussivu, ei tiedosto.
+    lisenssi: ODbL 1.0
+    attribuutio: "© OpenStreetMap-tekijät"
+    paivitys: jatkuva
 
-  natural_earth_rannikko:
-    nimi: Natural Earth – maa-alueet 1:110 000 000 (world-atlas 2)
+  osm_andalusia:
+    nimi: OpenStreetMap – Andalusia (Geofabrikin ote)
     tyyppi: tiedosto
-    url: https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json
+    url: https://download.geofabrik.de/europe/spain/andalucia-latest.osm.pbf
     epsg: 4326
-    lisenssi: public domain
-    attribuutio: "Natural Earth (world-atlas)"
+    lisenssi: ODbL 1.0
+    attribuutio: "© OpenStreetMap-tekijät (Geofabrik)"
+    paivitys: päivittäin
+    huom: Noin 200 Mt. Vain antipodit-etsi.
+
+  osm_uusi_seelanti:
+    nimi: OpenStreetMap – Uusi-Seelanti (Geofabrikin ote)
+    tyyppi: tiedosto
+    url: https://download.geofabrik.de/australia-oceania/new-zealand-latest.osm.pbf
+    epsg: 4326
+    lisenssi: ODbL 1.0
+    attribuutio: "© OpenStreetMap-tekijät (Geofabrik)"
+    paivitys: päivittäin
+    huom: Noin 410 Mt. Vain antipodit-etsi.
+
+  catastro_rakennuksen_osat:
+    nimi: Espanjan kiinteistörekisteri – rakennuksen osat ja kerrosluvut (INSPIRE BU)
+    tyyppi: tiedosto
+    url: http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx
+    epsg: 4326
+    lisenssi: Dirección General del Catastron INSPIRE-lisenssi 1.0 (2016)
+    attribuutio: "Dirección General del Catastro"
+    paivitys: noin puolivuosittain
+    lisaparametrit:
+      service: wfs
+      version: 2.0.0
+      request: GetFeature
+      STOREDQUERIE_ID: GetBuildingPartByParcel
+      srsname: "EPSG:4326"
+      REFCAT: 6269901UF0866N
+    huom: >-
+      Lisenssi sallii julkisen käytön vain muokattuna, eikä alkuperäistä aineistoa saa jakaa verkossa: pohjakoordinaatteja
+      ei commitoida. Tuotetta ei saa kutsua kiinteistörekisterin kartaksi (cartografía catastral). GML:n akselijärjestys on
+      leveys, pituus. Palvelu vastaa vain http-osoitteessa. Lisenssi:
+      https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf
+
+  ign_mdt05:
+    nimi: Espanjan maanpinnan korkeusmalli MDT05, 5 m (WCS)
+    tyyppi: tiedosto
+    url: https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&format=image/tiff
+    epsg: 25830
+    lisenssi: CC BY 4.0
+    attribuutio: "MDT05 CC BY 4.0 scne.es, Instituto Geográfico Nacional"
+    paivitys: tuntematon
+    huom: Palvelu antaa korkeudet kokonaisina metreinä. Rajaus lisätään subset-parametreilla (analyysit.antipodit.hae).
+
+  linz_auckland_dem_2024:
+    nimi: Auckland Part 1 LiDAR 1m DEM (2024), lehti BA32_10000_0502
+    tyyppi: tiedosto
+    url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dem_1m/2193/BA32_10000_0502.tiff
+    epsg: 2193
+    lisenssi: CC BY 4.0
+    attribuutio: "Toitū Te Whenua LINZ ja Auckland Council, CC BY 4.0"
     paivitys: ei päivity
-    huom: Vain antipodit-jutun valmiin infografiikan geoidikuvan rannikkoviivoissa.
+    huom: Laserkeilattu 29.4.–26.6.2024. Korkeudet NZVD2016. Luetaan vain ikkuna.
+
+  linz_auckland_dsm_2024:
+    nimi: Auckland Part 1 LiDAR 1m DSM (2024), lehti BA32_10000_0502
+    tyyppi: tiedosto
+    url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dsm_1m/2193/BA32_10000_0502.tiff
+    epsg: 2193
+    lisenssi: CC BY 4.0
+    attribuutio: "Toitū Te Whenua LINZ ja Auckland Council, CC BY 4.0"
+    paivitys: ei päivity
+    huom: Laserkeilattu 29.4.–26.6.2024. Korkeudet NZVD2016. Luetaan vain ikkuna.

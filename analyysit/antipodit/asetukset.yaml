@@ -1,18 +1,43 @@
-# Antipodit: Neiva ja Palembang. Lähteet: config/lahteet.yaml.
+# Antipodit: vanhainkoti Alcalá del Vallessa ja kirkko Aucklandissa. Lähteet: config/lahteet.yaml.
 
 julkaisu: posts/2026-12-26-antipodit
-data: antipodit                  # data/raw/<data>/
+data: antipodit                  # data/raw/<data>/ ja data/processed/<data>/
 
 epsg: 4326                       # pisteet WGS 84 -koordinaatteina; etäisyydet lasketaan metrisinä ECEF-koordinaatteina
 ellipsoidi: {a: 6378137.0, f_kaanteinen: 298.257223563}      # WGS 84
 
-geoidi: egm96_geoidi
-satelliittikuva: nasa_blue_marble
+lahteet:
+  geoidi: egm96_geoidi
+  satelliittikuva: nasa_blue_marble
+  osm_koti: osm_way_la_pasionaria
+  osm_kirkko: osm_way_tongan_sda
+  kerrokset: catastro_rakennuksen_osat
+  maa_koti: ign_mdt05
+  maa_kirkko: linz_auckland_dem_2024
+  pinta_kirkko: linz_auckland_dsm_2024
 
-# Lähtöpiste: Calle 4 No. 3-37, Neiva. Vastapiste (Palembang) lasketaan siitä.
-piste: {lon: -75.289361, lat: 2.923335}
-# Maanpinnan korkeus merenpinnasta (SRTM 30 m, OpenTopoData), käsin kirjattu tehtäväksiannosta.
-maanpinta_m: {neiva: 443, palembang: 10}
+# Leivän paikka vanhainkodissa. Vastapiste kirkossa lasketaan siitä.
+piste: {lon: -5.175777, lat: 36.906773}
+# Aineistojen omat metriset järjestelmät (lähteiden dokumentaatio): ETRS89 / UTM 30N ja NZGD2000 / NZTM 2000.
+epsg_koti: 25830
+epsg_kirkko: 2193
+ikkuna_m: 40                     # korkeusmallista haettava ikkuna pisteen ympärillä, puolikas sivu
 
-# Nosto- ja jakokuvan pallo: katselusuunta on kohtisuorassa antipodiakselia vastaan.
-katselu: {lon: 16.07, lat: 25.0}
+# Rakennusten sisäkorkeudet eivät ole avointa tietoa: arvio.
+kerroskorkeus_m: 3.0
+kerros: {koti: 2, kirkko: 1}     # suomalainen laskutapa: 1 = maantasokerros
+
+# Leivänpudottajat ovat kuvitteellisia. Kyynärpään korkeus on noin 0,63 × pituus (Drillis ja Contini 1966).
+pituus_m: {keittaja: 1.65, faifekau: 1.85}
+kyynarpaa: 0.63
+
+# Knoppi: Neiva (Kolumbia) ja Palembang (Indonesia), lähellä päiväntasaajaa.
+vertailu: {lon: -75.289361, lat: 2.923335}
+
+# Parin etsintä (etsi.py): Andalusian rajaus asteina länsi, etelä, itä, pohjoinen. Aucklandin rajaus on sen peilikuva.
+etsinta:
+  lahteet: {koti: osm_andalusia, kirkko: osm_uusi_seelanti}
+  rajaus: [-5.85, 36.2, -4.65, 37.4]
+
+# Blender-kuvat. Leipä piirretään suurennettuna, jotta se erottuu.
+kuva3d: {leveys: 1920, korkeus: 1340, naytteet: 40, leivan_suurennus: 4}
