@@ -1,9 +1,8 @@
 ---
 title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
 description: "Korkeusmalli näyttää, missä Vantaanjoki virtasi ennen kuin se noin 2 200 vuotta sitten murtautui itään nykyiseen uomaansa."
-date: 2026-12-24
+date: 2026-12-26
 categories: [Vantaanjoki, maankohoaminen, korkeusmalli, Helsinki, avoin data]
-draft: true
 image: kuvat/nostokuva.png
 open-graph:
   title: "Vantaanjoki virtasi ennen Mätäjoen laaksossa"
@@ -16,6 +15,10 @@ jupyter: python3
 ---
 
 ![](kuvat/nostokuva.png){fig-alt="Ilmakuva Vantaanjoen mutkasta Silvolan tekojärven kohdalla vuodelta 2021. Nykyinen uoma on piirretty peittävällä sinisellä ja kääntyy itään. Vanha uoma on läpikuultava, erkanee mutkasta länteen, alittaa Hämeenlinnanväylän ja jatkuu etelään."}
+
+Jos Helsinki olisi perustettu Vantaanjoen suulle 2 200 vuotta sitten, se olisi voinut nousta [Strömbergin puistoon](https://yle.fi/a/74-20203131) Pitäjänmäelle, Strömberginkosken äärelle. Kun kaupunki vuonna 1550 perustettiin, joki laski mereen jo Vanhankaupunginlahdella.
+
+![Strömberginkoski, Mätäjoen putous Strömbergin puistossa, lokakuussa 2020. Kuva: [Antti Leppänen, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Str%C3%B6mberginkoski_waterfall.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi), pienennetty.](kuvat/stromberginkoski.webp){fig-alt="Valokuva putouksesta. Vesi syöksyy usean metrin matkan sammaleista kalliota alas tummaan lampareeseen. Ympärillä on puita ja syksyn keltaisia lehtiä."}
 
 ## Joki kääntyy, laakso jatkuu
 
@@ -31,7 +34,7 @@ Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen
 
 ## Kuusi vaihetta
 
-![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia.](kuvat/sarja.webp){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen, ja kuivunut vanha uoma näkyy haaleana."}
+![Meri ja joen reitti kuudessa vaiheessa. Reitit noudattavat nykyisiä uomia. Keltainen vinoneliö on Strömberginkoski.](kuvat/sarja.webp){fig-alt="Kuusi karttaa. 5 100 ja 4 500 vuotta sitten meri peittää suuren osan nykyisestä Helsingistä ja joki laskee Kaivokselan kynnyksen yli lahteen. 3 000 vuotta sitten joki virtaa Mätäjoen laaksossa. 2 200 vuotta sitten uomia on kaksi. 1 900 vuotta sitten ja nykyään joki virtaa itäistä uomaa Vanhankaupunginlahteen, ja kuivunut vanha uoma näkyy haaleana. Strömberginkoski on merkitty kaikkiin karttoihin: 2 200 vuotta sitten vanha uoma laski mereen sen kohdalla."}
 
 1. **Noin 5 100 vuotta sitten** maa oli kohonnut niin paljon, että kynnys nousi merestä. Joki alkoi virrata sen yli.
 2. **Noin 4 500 vuotta sitten** kapea merenlahti ulottui yhä lähelle kynnystä.
@@ -39,7 +42,7 @@ Selitys on tunnettu: Mätäjoen laakso on Vantaanjoen vanha uoma. Matti Tikkanen
 4. **Noin 2 200 vuotta sitten** joki murtautui matalan harjun läpi itään, tutkijoiden mukaan todennäköisesti suurtulvan aikana. Vanha uoma alkoi täyttyä.
 5. **Noin 1 900 vuotta sitten** yhteys vanhaan uomaan katkesi.
 
-![Meri noin 4 500 vuotta sitten nykyisen ilmakuvan päällä, kun merenpinta oli arviolta 18 metriä nykyistä ylempänä. Lahti ulottui Pitäjänmäestä lähes Kaivokselaan.](kuvat/lahti.png){fig-alt="Ilmakuva vuodelta 2021, jonka päällä muinainen meri näkyy läpikuultavana sinisenä. Meri peittää Pitäjänmäen, ja siitä jatkuu kapea lahti Mätäjoen laaksoa pohjoiseen. Vantaanjoki laskee Kaivokselan kynnyksen yli lahden perukkaan. Kuvan itäreunassa on toinen merialue."}
+![Meri noin 4 500 vuotta sitten nykyisen ilmakuvan päällä, kun merenpinta oli arviolta 18 metriä nykyistä ylempänä. Lahti ulottui Pitäjänmäestä lähes Kaivokselaan, ja Strömberginkoski oli veden alla.](kuvat/lahti.png){fig-alt="Ilmakuva vuodelta 2021, jonka päällä muinainen meri näkyy läpikuultavana sinisenä. Meri peittää Pitäjänmäen, ja siitä jatkuu kapea lahti Mätäjoen laaksoa pohjoiseen. Vantaanjoki laskee Kaivokselan kynnyksen yli lahden perukkaan. Strömberginkoski on merkitty kuvan alareunaan, ja se on veden alla. Kuvan itäreunassa on toinen merialue."}
 
 ```{python}
 #| echo: false
@@ -72,13 +75,18 @@ Markdown("\n".join(rivit))
 - **Pohjana on nykyinen maanpinta.** Täyttömaita, eroosiota ja maankohoamisen alueellisia eroja ei ole korjattu. Kantakaupungin rannat ovat epävarmimpia.
 - **Joen vanha pinta on laskennallinen.** Kynnys on osin teiden alla, ja joki on voinut kuluttaa sitä. Arvio koskee tavallista vedenkorkeutta ja voi heittää noin metrin. Tulvalla vesi oli ylempänä.
 - **Joen reitit noudattavat nykyisiä uomia.** Muinaisten mutkien paikkaa ei voi päätellä korkeusmallista.
-- **Pitkäjärven lahti on oma päätelmäni.** Järven pinta on 19,6 metrissä eli alempana kuin meri 5 100 vuotta sitten. Yhteyttä ei ehkä ollut, jos järven laskureittiä on myöhemmin syvennetty.
+- **Pitkäjärven lahti on oma päätelmäni.** Ensimmäisen kartan (5 100 vuotta sitten) vasemmassa reunassa meri ulottuu Espoon Pitkäjärvelle. Järven pinta on nyt 19,6 metrissä eli alempana kuin meri silloin, mutta yhteys mereen jää kartan ulkopuolelle. Yhteyttä ei ehkä ollut, jos järven laskureittiä on myöhemmin syvennetty.
 - Kartta ei kerro tulvariskistä.
 
 ## Miten laskin
 
+::: {.apuvalineet}
+Laskennassa ja kuvien luontiskripteissä käytetty apuna Claude Codea.
+:::
+
 - Aineisto on Maanmittauslaitoksen 2 metrin korkeusmalli (yhdeksän karttalehteä, 18 × 18 km), josta laskin 10 metrin ruudut. Analyysi on tehty aineiston omassa järjestelmässä ETRS-TM35FIN (EPSG:3067), korkeudet N2000.
 - Uomat ovat matalinta maastoa pitkin kulkevia reittejä muutaman käsin annetun pisteen kautta.
+- Strömberginkoski on merkitty Mätäjoen pituusprofiilin jyrkimpään kohtaan.
 - Meri kattaa ruudut, jotka ovat merenpinnan tason alapuolella ja joista on yhteys mereen. Vanhoista vaiheista poistin alle 50 metrin levyiset penkereet ja täytin alle 90 metrin levyiset uomat, jotta nykyiset tiet ja myöhemmin kuluneet uomat eivät vääristä rantoja. Mätäjoen laaksossa käytin laakson todellista pohjaa.
 - Ilmakuvan päälle piirretty ranta on laskettu tarkemmin, 4 metrin ruuduista. Alle 80 metrin levyiset penkereet on poistettu, joten myös pienimmät saaret puuttuvat. Joki on piirretty noin 40 metriä leveänä, jotta se näkyy.
 - Mutkan kartassa maanpinnasta on vähennetty lähimmästä uomasta interpoloitu joenpinta.
@@ -93,4 +101,6 @@ Markdown("\n".join(rivit))
 - [Helsingin kaupunki, ortoilmakuva 2021](https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat), kaupunkimittauspalvelut, CC BY 4.0 (kansikuva ja lahden kuva).
 - Uudenmaan ELY-keskus (2010). [Tulvariskien alustava arviointi, 21. Vantaanjoen vesistöalue](https://wwwi9.ymparisto.fi/i9/fi/tulvariskit_alueella/UUDELY/Turina_su_21Vantaanjoki.pdf). Virtaamat, taulukko 2b.
 - Tikkanen, Matti ja Ruth, Olli (2003). [Origins and development of the ancient outflow channel of the river Vantaanjoki, southern Finland, as indicated by fluvial sediments](https://fennia.journal.fi/article/view/3757). Fennia 181:1, s. 69–83.
+- Helsingin kaupunki. [1550 – Founding Helsinki](https://historia.hel.fi/en/kaannekohdat/origins-and-16th-century/1550-founding-helsinki). Kaupungin perustamispaikka.
+- Yle (8.1.2026). [Strömbergin puiston remontti valmistunut Helsingissä](https://yle.fi/a/74-20203131). Puisto ja sen putous.
 - Miettinen, Arto (2011). [Shore Displacement in Western Uusimaa 500 BC – AD 1500](https://journal.fi/iskos/article/view/7366). Iskos 19. Sisältää viittauksen Hyvärisen (1999) Helsingin tietoihin.

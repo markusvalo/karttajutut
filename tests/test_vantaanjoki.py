@@ -130,13 +130,23 @@ def test_tulokset() -> None:
     assert alat == sorted(alat, reverse=True) and alat[0] < t["ala_km2"]
 
 
+def test_stromberginkoski_nakyy_kartoissa() -> None:
+    a = asetukset()
+    x, y = a["putous"]
+    for minx, miny, maxx, maxy in (a["rajat"], a["ilmakuva_lahti"]["rajat"]):
+        assert minx < x < maxx and miny < y < maxy
+    minx, miny, maxx, maxy = a["ilmakuva_lahti"]["rajat"]
+    leveys, korkeus = a["ilmakuva_lahti"]["koko_px"]
+    assert (maxx - minx) / leveys == (maxy - miny) / korkeus  # ilmakuva ei veny
+
+
 def test_juttu_ja_somekortti() -> None:
     p = polut(asetukset())
     teksti = (p["julkaisu"] / "index.qmd").read_text(encoding="utf-8")
     for osio in ("## Mitä tämä ei kerro", "## Miten laskin", "## Lähteet"):
         assert osio in teksti
     kuvaviitteet = re.findall(r"\]\((kuvat/[\w-]+\.(?:png|webp))\)", teksti)
-    assert teksti.count("fig-alt=") == len(kuvaviitteet) == 5
+    assert teksti.count("fig-alt=") == len(kuvaviitteet) == 6
     for kuva in kuvaviitteet[1:]:
         assert Image.open(p["julkaisu"] / kuva).width == 1600
     meta = yaml.safe_load(teksti.split("---")[1])

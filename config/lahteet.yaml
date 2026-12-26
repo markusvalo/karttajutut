@@ -121,6 +121,29 @@ lahteet:
       Kansikuvan ja lahden kuvan tausta. Palvelun oma järjestelmä on EPSG:3879, mutta kuva pyydetään EPSG:3067:ssä. Haku:
       analyysit.vantaanjoki.hae. Lisenssi: hri.fi, Helsingin ortoilmakuvat.
 
+  hel_ylre_viheralueet:
+    nimi: Helsingin kaupunki – yleisten alueiden rekisteri, viheralueet
+    tyyppi: wfs
+    url: https://kartta.hel.fi/ws/geoserver/avoindata/wfs
+    kokoelma: avoindata:YLRE_Viheralue_alue
+    epsg: 3067
+    lisenssi: CC BY 4.0
+    attribuutio: "Helsingin kaupunki, yleisten alueiden rekisteri"
+    paivitys: jatkuva
+    huom: >-
+      Vantaanjoki-jutun putouksen sijainnin tarkistus (Strömbergin puiston raja, haettu 26.12.2026 EPSG:3067:ssä). Ei
+      käytetä laskennassa. Lisenssi: hri.fi, Helsingin kaupungin yleisten alueiden rekisteri.
+
+  commons_stromberginkoski:
+    nimi: Wikimedia Commons – Strömberginkoski waterfall.jpg (valokuva 3.10.2020)
+    tyyppi: tiedosto
+    url: https://commons.wikimedia.org/wiki/File:Str%C3%B6mberginkoski_waterfall.jpg
+    epsg: 4326
+    lisenssi: CC BY 4.0
+    attribuutio: "Antti Leppänen, Wikimedia Commons"
+    paivitys: ei päivity
+    huom: Vantaanjoki-jutun valokuva, pienennetty 1600 pikselin levyiseksi. EPSG koskee vain kuvauspaikan koordinaatteja.
+
   mml_korkeusmalli_2m:
     nimi: Maanmittauslaitos – Korkeusmalli 2 m
     tyyppi: tiedosto

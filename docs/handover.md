@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, vantaanjoki: mutka ja karttasarja Blenderillä (#24, PR #25) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, vantaanjoki-juttu julkaistu (#24, PR #29) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,19 +17,18 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Luonnos valmis (`draft: true`), haara `juttu/vantaanjoki` (#24) | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). PR #25:tä ei yhdistetä ennen sitä. Päivitä julkaisupäivä: `date`, kansion nimi, `asetukset.yaml`:n `julkaisu` ja README:n linkki. |
+| vantaanjoki-vanha-uoma | Julkaistu 26.12.2026 (PR #29) | LinkedIn-postaus. |
+| antipodit | Luonnos haarassa `juttu/antipodit` (#28), ei PR:ää | Julkaistaan seuraavaksi (ylläpitäjän päätös 26.12.2026). |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #24 Juttu: Vantaanjoen vanha uoma | PR #25 haarasta `juttu/vantaanjoki` | Ylläpitäjän tarkistus ja yhdistäminen; julkaisu ohjeen osan D mukaan. |
+| #28 Juttu: antipodit | Luonnos haarassa `juttu/antipodit` | Ylläpitäjän kommenttikohdat, sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
 
-- Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
-  kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
@@ -42,21 +41,23 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
+  tarpeettomana, sen sisältö on mukana.
+- 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
+  ja profiiliin, valokuva Wikimedia Commonsista (CC BY 4.0). Puiston nimi korjattu: *Strömbergin puisto*. Kaksi uutta lähdettä.
+  Maininta sijainnin tarkistuksesta poistettu tekstistä ylläpitäjän pyynnöstä.
+- 26.12.2026: ylläpitäjän päätös: vantaanjoki-jutun *Miten laskin* -osion alkuun harmaa laatikko Claude Coden käytöstä
+  (luokka `.apuvalineet`, `styles.css`).
+- 26.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan 26.12.2026, antipodit jää luonnokseksi ja julkaistaan
+  seuraavaksi. `draft` poistettu, kansion päivä vaihdettu ja PR #27 (aloituslause) otettu mukaan.
+- 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui.
+- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun aloitukseen lause Helsingin perustamisesta Strömberginpuistoon (#24).
 - 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
 - 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
   saman `tulokset.json`:n.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
-  Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
-- 24.12.2026: vantaanjoki-juttuun `lahti.png` ylläpitäjän pyynnöstä: meri +18 m (4 500 v sitten) ilmakuvan 2021 päällä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun analyysi on EPSG:3067:ssä (korkeusmallin oma järjestelmä), ei GK25FIN:ssä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
-  `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
-- 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
-  käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
-- 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
 
 ## Tiedossa olevat riskit ja huomiot
 

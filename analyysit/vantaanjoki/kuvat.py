@@ -3,7 +3,7 @@
 Tuottaa kansioon <julkaisu>/kuvat/:
     nostokuva.png  1920×1080, vanha ja nykyinen uoma ilmakuvan päällä
     jakokuva.png   1200×630, sama linkkikorttiin
-    lahti.png      1600×1625, meri 4 500 vuotta sitten ilmakuvan päällä
+    lahti.png      1600×1925, meri 4 500 vuotta sitten ilmakuvan päällä
     sarja.webp     kuusi vaihetta: meri, joen reitti ja rantaviivat Blenderin maaston päällä
     mutka.webp     korkeus Vantaanjoen pinnasta mutkassa Blenderin maaston päällä
     profiili.png   nykyisen ja vanhan uoman pituusprofiilit
@@ -42,6 +42,7 @@ logger = logging.getLogger(__name__)
 
 VESI = "#1e90ff"
 JOKI = "#08306b"
+PUTOUS = {"marker": "D", "ls": "none", "mfc": "#ffb000", "mec": "black"}  # erottuu vedestä muodolla ja värillä
 LAATIKKO = {"boxstyle": "round,pad=0.3", "fc": "white", "ec": "none", "alpha": 0.88}
 AINEISTO = "Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0, ladattu {ladattu})"
 
@@ -126,6 +127,7 @@ def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
     # Meri ja joki ovat samaa vesipintaa. Ranta häivytetään ilman reunaviivaa, koska sen paikka on arvio.
     piirra_vesi(ax, [(ranta.geometry.iloc[0], 5, 0.55), (joki, 1.5, 0.55)], (minx, miny, maxx, maxy), (leveys, korkeus))
     ax.plot(*a["kynnys"], "o", mfc="white", mec=JOKI, ms=14, mew=3, zorder=6)
+    ax.plot(*a["putous"], ms=14, mew=2.5, zorder=6, **PUTOUS)
     k.siivoa_akselit(ax)
     ax.set_xlim(minx, maxx)
     ax.set_ylim(miny, maxy)
@@ -135,8 +137,9 @@ def lahti(ranta: gpd.GeoDataFrame, joet, a: dict, p: dict) -> None:
     ax.text(383200, 6684780, "Vantaanjoki", **teksti)
     ax.text(381950, 6682500, "Kapea lahti", **teksti)
     ax.text(381350, 6679870, "Pitäjänmäki", ha="center", **teksti)
-    ax.plot([385000, 386000], [6678800, 6678800], color="white", lw=5, path_effects=reunus, zorder=7)
-    ax.text(385500, 6678840, "1 km", fontsize=17, color="white", ha="center", path_effects=reunus, zorder=7)
+    ax.text(a["putous"][0] + 80, a["putous"][1], "Strömberginkoski", va="center", **teksti)
+    ax.plot([385000, 386000], [6677600, 6677600], color="white", lw=5, path_effects=reunus, zorder=7)
+    ax.text(385500, 6677640, "1 km", fontsize=17, color="white", ha="center", path_effects=reunus, zorder=7)
     rivi = "Ilmakuva 2021: Helsingin kaupunki · meri +18 m ja joki: Maanmittauslaitos, Korkeusmalli 2 m (CC BY 4.0)"
     fig.text(0.985, 0.012, f"{rivi} · ETRS-TM35FIN, N2000", fontsize=13, color="white", ha="right", path_effects=reunus)
     tallenna(fig, p["kuvat"] / "lahti.png", valokuva=True)
@@ -166,6 +169,7 @@ def sarja(meret, a: dict, p: dict) -> None:
             nykymeri.boundary.plot(ax=ax, color=pinnat.JOKI, linewidth=0.7, alpha=0.5, zorder=3)
         maastokuva(ax, p, f"sarja_{v['vuotta']}", a["rajat"])
         ax.plot(*a["kynnys"], "o", mfc="white", mec=pinnat.JOKI, mew=2, ms=9, zorder=5)
+        ax.plot(*a["putous"], ms=8, mew=1.5, zorder=5, **PUTOUS)
         ax.set_title(vuosi(v["vuotta"]), loc="left", fontsize=17, fontweight="bold")
         teksti = (f"Meri noin +{v['taso']} m\n" if v["vuotta"] else "") + v["selite"]
         ax.text(0.025, 0.025, teksti, transform=ax.transAxes, fontsize=12, va="bottom", bbox=LAATIKKO, zorder=6)
@@ -180,8 +184,18 @@ def sarja(meret, a: dict, p: dict) -> None:
         Line2D([], [], lw=4, label="Kuivunut uoma", **vaalea),
         Line2D([], [], color=pinnat.JOKI, lw=1, alpha=0.6, label="Nykyinen ranta"),
         Line2D([], [], marker="o", color="none", mfc="white", mec=pinnat.JOKI, mew=2, ms=9, label="Kaivokselan kynnys"),
+        Line2D([], [], ms=8, mew=1.5, label="Strömberginkoski", **PUTOUS),
     ]
-    fig.legend(handles=selite, loc="lower center", ncol=6, fontsize=12.5, frameon=False, bbox_to_anchor=(0.5, 0.04))
+    fig.legend(
+        handles=selite,
+        loc="lower center",
+        ncol=7,
+        fontsize=11.5,
+        frameon=False,
+        columnspacing=1.4,
+        handletextpad=0.6,
+        bbox_to_anchor=(0.5, 0.04),
+    )
     fig.text(0.5, 0.008, lahderivi(a), fontsize=10, color=k.HUOM, ha="center", va="bottom")
     fig.subplots_adjust(left=0.012, right=0.988, bottom=0.085, top=0.965, wspace=0.03, hspace=0.08)
     tallenna_webp(fig, p["kuvat"] / "sarja.webp")
@@ -245,7 +259,7 @@ def profiili(t: dict, profiilit: pd.DataFrame, a: dict, p: dict) -> None:
         (t["haara_km"] + 0.15, 21.5, kynnys, k.TEKSTI),
         (13.4, 16.3, "Vanha uoma (Mätäjoki)", "#2f7fc4"),
         (13.7, 6.1, "Nykyinen uoma", nyky),
-        (17.6, 9.3, "Pitäjänmäen putous", k.TEKSTI),
+        (17.6, 9.3, "Strömberginkoski", k.TEKSTI),
         (18.2, 6.1, "Vanhankaupunginkoski", k.TEKSTI),
     ):
         ax.text(x, y, teksti, fontsize=17, color=vari)

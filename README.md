@@ -12,7 +12,7 @@ toisin kerrota.
 
 | Päivä | Juttu | Analyysi | Tila |
 |---|---|---|---|
-| 2026-12-24 | [Vantaanjoki virtasi ennen Mätäjoen laaksossa](posts/2026-12-24-vantaanjoki-vanha-uoma/index.qmd) | [`analyysit/vantaanjoki`](analyysit/vantaanjoki) | luonnos |
+| 2026-12-26 | [Vantaanjoki virtasi ennen Mätäjoen laaksossa](posts/2026-12-26-vantaanjoki-vanha-uoma/index.qmd) | [`analyysit/vantaanjoki`](analyysit/vantaanjoki) | julkaistu |
 | 2026-12-21 | [7 vai 3 prosenttia? Tuulivoiman uusi etäisyyssääntö ja kysymys mökeistä](posts/2026-12-21-tuulivoima-1250m/index.qmd) | [`analyysit/tuulivoima_1250m`](analyysit/tuulivoima_1250m) | julkaistu |
 
 ## Haluan…
