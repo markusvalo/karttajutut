@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, antipodit-juttu kirjoitettu uusiksi (#28) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, Catastron lisenssitulkinta hyväksytty (#28) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -32,8 +32,6 @@
 
 - Juttu antipodit (#28), ennen julkaisua:
   - kaksi `[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA]` -kohtaa täytettävä tai poistettava
-  - Catastron lisenssi (2016, luettu Internet Archivesta): julkinen käyttö vain muokattuna. 3D-kuva on tulkittu muokatuksi,
-    ja pohjakoordinaatit on jätetty pois reposta. Tulkinta odottaa ylläpitäjän hyväksyntää.
   - pastorin nimike *faifekau* on tongan yleissana, seurakunnan omaa käyttöä ei ole vahvistettu
   - 15 %:n maaosuus ja Alcalá del Vallen väkiluku ovat toissijaisista lähteistä
 - Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
@@ -51,6 +49,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: ylläpitäjän päätös: antipodit-jutun 3D-kuva on Catastron lisenssin tarkoittama muokattu tuote, joten sen saa
+  julkaista. Alkuperäisiä pohjakoordinaatteja ei viedä repoon.
 - 26.12.2026: ylläpitäjän päätös: antipodit-jutun pari on vanhainkoti Alcalá del Vallessa ja kirkko Aucklandissa (leivän
   pudotus kerroksen lattialle, Blender-kuva). Neiva–Palembang jäi knoppilaatikkoon. Uusi tehtävä `antipodit-etsi`.
 - 26.12.2026: ylläpitäjän toive: juttuihin knoppilaatikko (`CLAUDE.md`, *Juttu*).
@@ -65,7 +65,6 @@
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
   Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
-- 24.12.2026: vantaanjoki-juttuun `lahti.png` ylläpitäjän pyynnöstä: meri +18 m (4 500 v sitten) ilmakuvan 2021 päällä.
 
 ## Tiedossa olevat riskit ja huomiot
 
