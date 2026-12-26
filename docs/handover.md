@@ -43,6 +43,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: ylläpitäjän päätös: vantaanjoki-jutun *Miten laskin* -osion alkuun harmaa laatikko Claude Coden käytöstä
+  (luokka `.apuvalineet`, `styles.css`).
 - 26.12.2026: PR #29 (vantaanjoki-jutun julkaisu) avattu.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan 26.12.2026, antipodit jää luonnokseksi ja julkaistaan
   seuraavaksi. `draft` poistettu, kansion päivä vaihdettu ja PR #27 (aloituslause) otettu mukaan.
@@ -56,7 +58,6 @@
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
   Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
-- 24.12.2026: vantaanjoki-juttuun `lahti.png` ylläpitäjän pyynnöstä: meri +18 m (4 500 v sitten) ilmakuvan 2021 päällä.
 
 ## Tiedossa olevat riskit ja huomiot
 

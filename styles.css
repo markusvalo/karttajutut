@@ -1,1 +1,5 @@
 /* css styles */
+
+/* Maininta käytetyistä apuvälineistä jutun Miten laskin -osion alussa */
+.apuvalineet { margin: 0 0 1rem; padding: .6rem .9rem; background: #eef0f2; color: #343a40; border-radius: 4px; font-size: .9rem; font-style: italic; }
+.apuvalineet p { margin: 0; }
