@@ -5,7 +5,7 @@ data: vantaanjoki                # data/{raw,interim,processed}/<data>/
 
 lahde: mml_korkeusmalli_2m
 ilmakuva: {lahde: hel_ortoilmakuva_2021, rajat: [380700, 6681900, 386300, 6685050], koko_px: [1920, 1080]}
-ilmakuva_lahti: {lahde: hel_ortoilmakuva_2021, rajat: [379900, 6678500, 386300, 6685000], koko_px: [1600, 1625]}
+ilmakuva_lahti: {lahde: hel_ortoilmakuva_2021, rajat: [379900, 6677300, 386300, 6685000], koko_px: [1600, 1925]}
 # Ilmakuvan päälle piirrettävä ranta: suoraan korkeusmallista, koska sarjan 10 m ruudut ovat tähän liian karkeita.
 lahti: {vuotta: 4500, ruutu_m: 4, penger_max_m: 80, sarjasta_max_m: 60}
 ladattu: 24.12.2026
@@ -20,6 +20,10 @@ vantaanjoki: [[383771, 6689900], [382000, 6686100], [383064, 6683121], [387821, 
 matajoki: [[381900, 6683900], [381780, 6681750], [382550, 6681000], [381750, 6680000], [382160, 6678950]]
 haara: [382760, 6683650]         # kohta, jossa vanha uoma erosi nykyisestä
 kynnys: [382480, 6683790]        # Kaivokselan kynnys (Djupbäck, Tikkanen & Ruth 2003)
+
+# Strömberginkoski, Mätäjoen putous Strömbergin puistossa: pituusprofiilin jyrkin kohta (noin 10 → 6 m). Kohta on puiston rajojen
+# sisällä (hel_ylre_viheralueet, tarkistettu 26.12.2026).
+putous: [381755, 6677875]
 
 # Joen pinta kynnyksellä: kriittinen virtaus leveän kynnyksen yli. Leveys: Tikkanen & Ruth 2003 (60–70 m).
 # Virtaama: Myllymäen havaintoaseman keskivirtaama 1966–2009, 12,2 m³/s (Uudenmaan ELY-keskus 2010, taulukko 2b).

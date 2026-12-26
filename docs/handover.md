@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, vantaanjoki-jutun julkaisuversio (#24) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, vantaanjoki: Strömberginkoski kuviin (#24, PR #29) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -43,6 +43,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
+  ja profiiliin, valokuva Wikimedia Commonsista (CC BY 4.0). Puiston nimi korjattu: *Strömbergin puisto*. Kaksi uutta lähdettä.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-jutun *Miten laskin* -osion alkuun harmaa laatikko Claude Coden käytöstä
   (luokka `.apuvalineet`, `styles.css`).
 - 26.12.2026: PR #29 (vantaanjoki-jutun julkaisu) avattu.
@@ -56,8 +58,6 @@
 - 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
   saman `tulokset.json`:n.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan vasta joulun jälkeen.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
-  Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
 
 ## Tiedossa olevat riskit ja huomiot
 
