@@ -41,7 +41,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
-- 26.12.2026: julkaistun vantaanjoki-jutun aloituslauseessa *nousta* → *syntyä* (ylläpitäjän pyyntö).
+- 26.12.2026: julkaistun vantaanjoki-jutun aloituslauseessa *nousta* → *syntyä* ja
+  *Pitäjänmäelle* → *Pitäjänmäkeen* (ylläpitäjän pyyntö; Pitäjänmäki taipuu sisäpaikallissijoissa).
 - 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
   tarpeettomana, sen sisältö on mukana.
 - 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
