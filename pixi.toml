@@ -45,6 +45,10 @@ tuulivoima-kuvat = "python -m analyysit.tuulivoima_1250m.kuvat"
 vantaanjoki-hae = "python -m analyysit.vantaanjoki.hae"
 vantaanjoki-laske = "python -m analyysit.vantaanjoki.laske"
 vantaanjoki-pinnat = "python -m analyysit.vantaanjoki.pinnat"
+# Juttu: antipodit (Neiva ja Palembang)
+antipodit-hae = "python -m analyysit.antipodit.hae"
+antipodit-laske = "python -m analyysit.antipodit.laske"
+antipodit-kuvat = "python -m analyysit.antipodit.kuvat"
 
 [tasks.vantaanjoki-kuvat]
 cmd = "python -m analyysit.vantaanjoki.kuvat"

@@ -132,3 +132,55 @@ lahteet:
     huom: >-
       Korkeudet N2000. Ladataan käsin karttalehdittäin (GeoTIFF) tiedostopalvelusta, ei API-avainta. Osoite on
       latauspalvelun sivu, ei tiedosto, joten paikka.lahteet.hae() ei toimi. Tarkistus: analyysit.vantaanjoki.hae.
+
+  egm96_geoidi:
+    nimi: NGA EGM96 – geoidin korkeus WGS 84 -ellipsoidista, 15 kaariminuutin hila (egm96-universal 1.0.2)
+    tyyppi: tiedosto
+    url: https://cdn.jsdelivr.net/npm/egm96-universal@1.0.2/dist/egm96-universal.cjs.js
+    epsg: 4326
+    lisenssi: public domain (NGA), paketti MIT
+    attribuutio: "NGA EGM96 (egm96-universal)"
+    paivitys: ei päivity
+    huom: Hila on JavaScript-paketin sisällä (base64, int16, cm). Luku analyysit.antipodit.laske.lue_geoidi.
+
+  nasa_blue_marble:
+    nimi: NASA Blue Marble – maanpinta, meren väri ja merijää (2002)
+    tyyppi: tiedosto
+    url: https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg
+    epsg: 4326
+    lisenssi: public domain (NASA)
+    attribuutio: "NASA Blue Marble, NASA Goddard Space Flight Center, Reto Stöckli ja Robert Simmon"
+    paivitys: ei päivity
+    huom: >-
+      Alkuperäinen: https://visibleearth.nasa.gov/view.php?id=57730. Kuva on vuoden 2002 Blue Marble, ei myöhempi
+      Next Generation. Wikimedia Commons merkitsee tiedostoon CC BY-SA 3.0:n, vaikka tekijä on NASA.
+
+  osm_karttatiilet:
+    nimi: OpenStreetMap – karttatiilet
+    tyyppi: tiedosto
+    url: https://tile.openstreetmap.org
+    epsg: 3857
+    lisenssi: ODbL 1.0
+    attribuutio: "© OpenStreetMap-tekijät"
+    paivitys: jatkuva
+    huom: Vain antipodit-jutun valmiin infografiikan korttelikartoissa (zoom 17). Repon koodi ei hae tiiliä.
+
+  srtm_30m:
+    nimi: SRTM 30 m -korkeusmalli (OpenTopoData)
+    tyyppi: tiedosto
+    url: https://www.opentopodata.org/datasets/srtm/
+    epsg: 4326
+    lisenssi: public domain (NASA, USGS)
+    attribuutio: "SRTM 30 m, NASA ja USGS (OpenTopoData)"
+    paivitys: ei päivity
+    huom: Antipodit-jutun kaksi korkeutta on kirjattu käsin asetukset.yaml-tiedostoon. Osoite on kuvaussivu, ei tiedosto.
+
+  natural_earth_rannikko:
+    nimi: Natural Earth – maa-alueet 1:110 000 000 (world-atlas 2)
+    tyyppi: tiedosto
+    url: https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json
+    epsg: 4326
+    lisenssi: public domain
+    attribuutio: "Natural Earth (world-atlas)"
+    paivitys: ei päivity
+    huom: Vain antipodit-jutun valmiin infografiikan geoidikuvan rannikkoviivoissa.

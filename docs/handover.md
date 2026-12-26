@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, vantaanjoki: mutka ja karttasarja Blenderillä (#24, PR #25) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, antipodit-jutun luonnos (#28) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,17 +17,28 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Luonnos valmis (`draft: true`), haara `juttu/vantaanjoki` (#24) | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). PR #25:tä ei yhdistetä ennen sitä. Päivitä julkaisupäivä: `date`, kansion nimi, `asetukset.yaml`:n `julkaisu` ja README:n linkki. |
+| antipodit | Luonnos valmis (`draft: true`), haara `juttu/antipodit` (#28), ei PR:ää | Ylläpitäjän tekstit kolmeen kommenttikohtaan ja kuvien korjaukset (alla), sitten julkaisu ohjeen osan D mukaan. |
+| vantaanjoki-vanha-uoma | Luonnos mainissa (`draft: true`), PR #25 yhdistetty 24.12.2026 | Julkaisu joulun jälkeen (ylläpitäjän päätös 24.12.2026). Päivitä julkaisupäivä: `date`, kansion nimi, `asetukset.yaml`:n `julkaisu` ja README:n linkki. |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
 ## Keskeneräinen työ
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #24 Juttu: Vantaanjoen vanha uoma | PR #25 haarasta `juttu/vantaanjoki` | Ylläpitäjän tarkistus ja yhdistäminen; julkaisu ohjeen osan D mukaan. |
+| #28 Juttu: antipodit | Haara `juttu/antipodit` | Ylläpitäjän viimeistely, sitten PR. |
+| Vantaanjoen vanha uoma | PR #27 auki (aloituslause Helsingin perustamisesta). #24 sulkeutui PR #25:n mukana, vaikka juttua ei ole julkaistu. | PR #27:n yhdistäminen, sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
 
+- Juttu antipodit (#28), ennen julkaisua:
+  - kolme `[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA]` -kohtaa täytettävä tai poistettava
+  - infografiikat ovat 2000 px leveitä (WebP-liitteistä muunnettuja). 2400 px:n alkuperäiset voi vaihtaa samoilla nimillä
+  - infografiikkojen rakennusskriptit puuttuvat reposta, joten niitä ei voi vielä toistaa
+  - pääkuvan kaari kulkee päiväntasaajan suuntaan, mutta sen luku 20 004 km on navan kautta kulkeva lyhin reitti
+    (kaarta pitkin noin 20 037 km)
+  - pääkuvan kuvateksti puhuu keskusta-alueista, mutta Neivan keskustan antipodi on noin 8 km Palembangin keskustasta
+  - pääkuvan teksti "maapallon mantereisin puolisko" on epätarkka
+  - väite suurimmasta kaupunkiparista ja asukastilastot ovat tehtäväksiannosta, niitä ei ole tarkistettu lähteistä
 - Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
   kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
@@ -42,6 +53,9 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: juttu antipodit luonnoksena (#28): `analyysit/antipodit`, testit, viisi lähdettä ja pixi-tehtävät
+  `antipodit-hae`, `-laske` ja `-kuvat`. Laskenta antaa samat luvut kuin valmiit infografiikat.
+- 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui. PR #27 avattu.
 - 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
@@ -54,9 +68,6 @@
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun analyysi on EPSG:3067:ssä (korkeusmallin oma järjestelmä), ei GK25FIN:ssä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
   `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
-- 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
-  käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
-- 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
 
 ## Tiedossa olevat riskit ja huomiot
 

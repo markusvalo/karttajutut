@@ -1,0 +1,147 @@
+---
+title: "Kahviosuuskunnasta pikaruokalaan: 12 756 kilometriä maapallon läpi"
+description: "Lähes jokaisen kaupungin vastapiste on meressä. Neiva Kolumbiassa ja Palembang Indonesiassa osuvat vastakkain katuosoitteen tarkkuudella."
+date: 2026-12-26
+categories: [antipodit, geodesia, geoidi, kartografia, avoin data]
+draft: true
+image: kuvat/nostokuva.png
+open-graph:
+  title: "Kahviosuuskunnasta pikaruokalaan maapallon läpi"
+  image: kuvat/jakokuva.png
+  image-alt: "Maapallo, jonka läpi kulkee viiva Neivasta Palembangiin: 12 756 km"
+twitter-card:
+  title: "Kahviosuuskunnasta pikaruokalaan maapallon läpi"
+  image: kuvat/jakokuva.png
+jupyter: python3
+---
+
+Moni on lapsena miettinyt, minne päätyisi, jos kaivaisi kuopan suoraan maapallon läpi. Vastaus on yleensä tylsä: mereen. Poikkeuksiakin on. Kun kaivaminen aloitetaan kahviosuuskunnan toimipaikasta Neivassa Kolumbiassa, kuoppa päättyy Palembangiin Indonesiaan, liikerakennukseen, jossa on pikaruokala.
+
+![Neiva ja Palembang osuvat maapallon vastakkaisille puolille niin tarkasti, että kaupunkien rakennetut keskusta-alueet leikkaavat toisiaan. Kuvan geoidin korkeusvaihtelu on liioiteltu noin 3 500-kertaiseksi, jotta poikkeamat vertauspallosta erottuvat. Henkilöt ja muotokuvat ovat tekoälyllä luotuja, alueellisiin tilastoihin perustuvia kuvitteellisia esimerkkejä.](kuvat/antipodit_neiva_palembang.png){fig-alt="Kuusiosainen infografiikka maapallon täsmällisistä antipodeista Neiva (Kolumbia) ja Palembang (Indonesia): ylärivissä kuvitteellisten paikallisten asukkaiden Carlos Andrés Rodríguezin ja Sri Wahyunin muotokuvat ja taustatiedot sekä läpikuultava EGM96-geoidimalli akselin kanssa; alarivissä molempien osoitteiden korttelikartat ja NASA Blue Marble -satelliittikuva katselusuunnasta 25,0° N, 16,1° E."}
+
+Kuvan ylärivissä on kaksi kuvitteellista asukasta ja heidän välissään maapallon muoto, jonka läpi vastapisteitä yhdistävä akseli kulkee. Alarivissä ovat osoitteiden korttelikartat ja sama pari satelliittikuvassa. Kuvat saa suuremmiksi napsauttamalla.
+
+::: {.callout-note title="Neljä käsitettä"}
+- **Antipodi** eli vastapiste on paikka täsmälleen maapallon toisella puolella. Kun pisteestä vedetään suora viiva maapallon keskipisteen läpi, viiva tulee ulos antipodissa.
+- **WGS 84** on koordinaattijärjestelmä, jota muun muassa GPS käyttää. Siinä maapalloa kuvaa **vertausellipsoidi**, navoilta hieman litistynyt pallo.
+- **Geoidi** on pinta, johon merenpinta asettuisi pelkän painovoiman ja maapallon pyörimisen vaikutuksesta, myös mantereiden alla. Massa on jakautunut maapallossa epätasaisesti, joten geoidi kumpuilee ellipsoidiin nähden. Tässä jutussa geoidi on malli nimeltä EGM96.
+- **ECEF** (*Earth-Centered, Earth-Fixed*) ilmoittaa sijainnin kolmella metrimitalla X, Y ja Z maapallon massakeskipisteestä. Siinä suora viiva maapallon läpi on helppo laskea.
+:::
+
+## Miksi lähes kaikki kuuluisat antipodit menevät pieleen?
+
+Maapallon pinta-alasta noin 71 % on valtamerta. Maa-alueistakin vain noin 15 prosentilla on maata myös vastakkaisella puolella. Koko maapallon pinta-alasta tällaista on noin 4,4 %. Toinen usein lainattu arvio, Spilhausin, on noin 3 %.
+
+Siksi tunnetut antipodikaupungit ovat oikeastaan läheltä piti -tapauksia:
+
+| Kaupunkipari | Kuinka paljon ohi |
+|---|--:|
+| Taipei – Asunción | noin 80 km |
+| Christchurch – A Coruña | noin 87 km |
+| Madrid – Wellington | noin 150 km |
+| Shanghai – Buenos Aires | noin 380 km |
+
+Madridin todellinen antipodi on maaseudulla Weberissä Uudessa-Seelannissa. Shanghain antipodi taas on lähempänä Saltoa Uruguayssa kuin Buenos Airesia.
+
+Neiva ja Palembang ovat suurin kaupunkipari, joka osuu todella päällekkäin. Neivassa on noin 370 000 asukasta ja Palembangissa noin 1,7 miljoonaa, yhteensä yli kaksi miljoonaa. Molemmat ovat alueensa pääkaupunkeja: Neiva Huilan departementin ja Palembang Etelä-Sumatran provinssin.
+
+::: {.callout-important title="[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA] 1"}
+Miten päädyit aiheeseen? Missä on oma vastapisteesi, esimerkiksi kotisi tai työpaikkasi?
+:::
+
+## Kaksi katuosoitetta, yksi suora linja
+
+Läntinen piste on osoitteessa **Calle 4 No. 3-37**, Neivan Barrio Centrossa. Siinä on CADEFIHUILAn eli Huilan kahvinviljelijöiden osuuskunnan päätoimipaikka. Korttelikartan ruutukaavan reunassa virtaa Río Magdalena.
+
+Itäinen piste on osoitteessa **Jalan Soekarno Hatta No. 1**, Palembangin Alang-Alang Lebarissa. Kadunkulman liikerakennuksessa toimii muun muassa KFC Simpang Bandara. Vieressä kulkevat Jalan Kolonel H. Barlian ja korotettu pikaraitiotie LRT Palembang.
+
+![Valittujen antipodipisteiden tarkat katuosoitteet ja geodeettiset tunnusluvut WGS 84 -koordinaattijärjestelmässä ja NGA:n EGM96-geoidimallissa. Huomaa 1,48 millimetrin leveysastesiirtymä puhtaasta peilikuvasta geoidin epäsymmetrian vuoksi.](kuvat/antipodit_taulukko.png){fig-alt="Tummapohjainen vertailutaulukko pisteiden A (Neiva, Calle 4 No. 3-37) ja B (Palembang, Jalan Soekarno Hatta No. 1) kaupungeista, katuosoitteista, WGS 84 -koordinaateista, EGM96-geoidikorkeuksista, ECEF-koordinaateista sekä etäisyyksistä maapallon massakeskipisteestä."}
+
+Pisteiden välimatkan voi ilmoittaa kahdella tavalla:
+
+- suoraan maapallon läpi 12 756,196 km
+- lyhintä reittiä pintaa pitkin noin 20 004 km.
+
+## Miksi geoidi muuttaa tulosta 1,48 millimetriä ja maanpinta 15 senttiä?
+
+Ellipsoidilla antipodi löytyy päässälaskulla. Leveysasteen etumerkki vaihtuu ja pituusasteeseen lisätään tai siitä vähennetään 180°. Ellipsoidi on symmetrinen, joten sääntö on tarkka: 2,923335° N muuttuu 2,923335 asteeksi eteläistä leveyttä.
+
+Geoidi ei ole symmetrinen. Neivassa se on 18,519 metriä ellipsoidin yläpuolella, Palembangissa 14,195 metriä. Kun suora viiva vedetään geoidin pinnalta massakeskipisteen läpi vastakkaiselle geoidin pinnalle, pituusaste pysyy ennallaan, mutta leveysaste siirtyy 1,48 millimetriä etelään. Palembangin pisteen leveysaste on siksi 2,923335013° S.
+
+Todellinen kaivaja ei tietenkään aloita merenpinnan tasolta. Neiva on noin 443 metriä ja Palembang noin 10 metriä merenpinnan yläpuolella. Kun korkeusero otetaan mukaan, siirtymä on noin 15 senttiä. Kumpikin piste pysyy silti samassa rakennuksessa.
+
+![Geodeettinen tarkistus vahvistaa, että suora linja maapallon massakeskipisteen (0, 0, 0) kautta osuu molemmilla puolilla tarkasti samoihin rakennuksiin — myös silloin, kun EGM96-geoidin epäsymmetria ja maanpinnan korkeusero (443 m vs. 10 m) otetaan huomioon.](kuvat/antipodit_geodeettinen_tarkistus.png){fig-alt="Kolmipalstainen geodeettisen tarkistuksen infokuva, joka esittää kooditekstinä ja kaavoina massakeskipisteen kautta lasketun 180,000000000000° kulman ja 12 756,196 km jänne-etäisyyden, EGM96-geoidin epäsymmetrian aiheuttaman 1,48 mm siirtymän sekä SRTM-korkeusmallin mukaisen noin 15 cm topografisen lisäsiirtymän."}
+
+```{python}
+#| echo: false
+#| label: tbl-tulokset
+#| tbl-cap: "Laskennan tulokset geoidin pinnalla (tulokset.json)."
+import json
+from pathlib import Path
+
+from IPython.display import Markdown
+
+t = json.loads(Path("tulokset.json").read_text(encoding="utf-8"))
+f = lambda v, d: f"{v:,.{d}f}".replace(",", "\u00a0").replace(".", ",").replace("-", "−")
+n, p = t["neiva"], t["palembang"]
+rivit = ["| | Neiva | Palembang |", "|---|--:|--:|",
+         f"| Leveysaste | {f(n['lat'], 6)}° | {f(p['lat'], 9)}° |",
+         f"| Pituusaste | {f(n['lon'], 6)}° | {f(p['lon'], 6)}° |",
+         f"| Geoidin korkeus ellipsoidista | {f(n['geoidi_m'], 3)} m | {f(p['geoidi_m'], 3)} m |"]
+rivit += [f"| ECEF {akseli} | {f(n['ecef_m'][i], 3)} m | {f(p['ecef_m'][i], 3)} m |" for i, akseli in enumerate("XYZ")]
+rivit.append(f"| Etäisyys massakeskipisteestä | {f(n['etaisyys_keskipisteesta_m'], 3)} m "
+             f"| {f(p['etaisyys_keskipisteesta_m'], 3)} m |")
+Markdown("\n".join(rivit))
+```
+
+::: {.callout-important title="[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA] 2"}
+Mitä maanmittari ajattelee millimetreistä? Milloin geoidin ja ellipsoidin erolla on työssäsi oikeasti merkitystä?
+:::
+
+## Kaksi kuvitteellista naapuria
+
+::: {.callout-warning title="Henkilöt eivät ole todellisia"}
+Carlos Andrés Rodríguez ja Sri Wahyuni ovat kuvitteellisia esimerkkejä, ja heidän muotokuvansa on tehty tekoälyllä. He eivät esitä ketään, joka asuu tai työskentelee näissä osoitteissa.
+:::
+
+Koordinaatit eivät kerro, millaista pisteessä on elää. Siksi kumpaankin päähän on kuviteltu asukas alueen tilastojen pohjalta.
+
+**Carlos Andrés Rodríguez**, 38, on Neivassa kahvikaupan ja logistiikan koordinaattori. Rodríguez on Kolumbian yleisin sukunimi, ja Huila on maan johtavia kahvintuotantoalueita. Kauppa ja palvelut muodostavat noin 49 % alueen yrityskannasta.
+
+**Sri Wahyuni**, 34, on Palembangissa kauppias ja myymälänhoitaja. Hänen nimensä on Indonesian yleisimpiä naisten nimiä, ja kauppa ja palvelut ovat kaupungin merkittävimpiä työllistäjiä.
+
+Päiväntasaaja on molempia lähellä, joten vuodenajat eivät juuri erota heitä. Aurinko erottaa: pituusasteiden ero on 180°, joten aurinkoajassa on eroa 12 tuntia. Kun Carlosilla on keskipäivä, Srillä on keskiyö.
+
+## Laskelmasta kadunkulmaan
+
+Antipodi on aluksi pelkkä etumerkin vaihto. Tässä parissa siitä tulee kaksi paikkaa, joilla on katu, talonumero ja naapurusto.
+
+::: {.callout-important title="[KIRJOITTAJAN KOMMENTTI / OMA NÄKÖKULMA] 3"}
+Oma loppupohdinta: mitä tästä parista jää mieleen?
+:::
+
+## Mitä tämä ei kerro
+
+- Suurin kaupunkipari perustuu taustaselvitykseen. En ole laskenut maailman kaikkien kaupunkien antipodeja, ja tulos riippuu siitä, miten kaupunki rajataan.
+- Neivan keskustan antipodi ei ole Palembangin ydinkeskustassa vaan rakennetulla alueella kaupungin luoteisosassa.
+- Millimetrit kuvaavat laskentaa, eivät osoitteiden tarkkuutta. Lähtöpiste on annettu kuuden desimaalin tarkkuudella, ja jo sen pyöristys on suurempi kuin 1,48 millimetriä.
+- 180 asteen kulma ei ole mittaustulos. Palembangin piste on laskettu niin, että kulma on 180°.
+- Pintaa pitkin lyhin reitti (noin 20 004 km) kulkee navan kautta, koska maapallo on litistynyt. Pääkuvassa kaari on piirretty päiväntasaajan suuntaisesti, ja sitä pitkin matka olisi hieman pidempi.
+
+## Miten laskin
+
+- Neivan piste muunnetaan WGS 84 -koordinaateista ECEF-koordinaateiksi. Korkeutena on EGM96-geoidin korkeus. Palembangin leveysaste ratkaistaan iteroimalla niin, että piste on geoidin pinnalla ja samalla suoralla massakeskipisteen kanssa.
+- Etäisyydet on laskettu metrisistä ECEF-koordinaateista. Maanpinnan korkeudet ovat SRTM-mallista (30 m).
+- Kolme infografiikkaa on tehty erillisillä skripteillä, jotka eivät vielä ole tässä repossa. Niiden luvut vastaavat repon laskentaa.
+- Koodi: [analyysit/antipodit](https://github.com/markusvalo/karttajutut/tree/main/analyysit/antipodit). Toisto: `pixi run antipodit-hae && pixi run antipodit-laske && pixi run antipodit-kuvat`.
+
+## Lähteet
+
+- Kartat: [© OpenStreetMap-tekijät](https://www.openstreetmap.org/copyright), ODbL. Korttelikarttojen tiilet, z = 17.
+- Satelliittikuva: [NASA Blue Marble](https://visibleearth.nasa.gov/view.php?id=57730) (2002), public domain.
+- Geoidi: NGA EGM96, [egm96-universal](https://www.npmjs.com/package/egm96-universal). Vertausellipsoidi WGS 84.
+- Korkeusmalli: SRTM 30 m, [OpenTopoData](https://www.opentopodata.org/datasets/srtm/).
+- Rannikkoviivat geoidikuvassa: [Natural Earth](https://www.naturalearthdata.com/) (world-atlas@2), public domain.
+- Väestö, nimet ja elinkeinot, Kolumbia: Registraduría Nacional del Estado Civil, DANE ja Cámara de Comercio del Huila.
+- Väestö, nimet ja elinkeinot, Indonesia: sisäministeriön väestörekisteri Dukcapil ja BPS Kota Palembang.
+- Muotokuvat: tekoälyllä tehtyjä, kuvitteellisia henkilöitä.

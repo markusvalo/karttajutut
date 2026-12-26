@@ -1,0 +1,32 @@
+{
+  "neiva": {
+    "lon": -75.289361,
+    "lat": 2.923335,
+    "geoidi_m": 18.519,
+    "ecef_m": [
+      1617559.55,
+      -6161109.136,
+      323109.179
+    ],
+    "etaisyys_keskipisteesta_m": 6378100.362
+  },
+  "palembang": {
+    "lon": 104.710639,
+    "lat": -2.923335013,
+    "geoidi_m": 14.195,
+    "ecef_m": [
+      -1617558.454,
+      6161104.959,
+      -323108.96
+    ],
+    "etaisyys_keskipisteesta_m": 6378096.037
+  },
+  "kulma_astetta": 180.0,
+  "janne_m": 12756196.4,
+  "siirtyma_geoidi_mm": -1.48,
+  "siirtyma_maanpinta_mm": -150.1,
+  "maanpinta_m": {
+    "neiva": 443,
+    "palembang": 10
+  }
+}

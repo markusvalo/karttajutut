@@ -1,0 +1,18 @@
+# Antipodit: Neiva ja Palembang. Lähteet: config/lahteet.yaml.
+
+julkaisu: posts/2026-12-26-antipodit
+data: antipodit                  # data/raw/<data>/
+
+epsg: 4326                       # pisteet WGS 84 -koordinaatteina; etäisyydet lasketaan metrisinä ECEF-koordinaatteina
+ellipsoidi: {a: 6378137.0, f_kaanteinen: 298.257223563}      # WGS 84
+
+geoidi: egm96_geoidi
+satelliittikuva: nasa_blue_marble
+
+# Lähtöpiste: Calle 4 No. 3-37, Neiva. Vastapiste (Palembang) lasketaan siitä.
+piste: {lon: -75.289361, lat: 2.923335}
+# Maanpinnan korkeus merenpinnasta (SRTM 30 m, OpenTopoData), käsin kirjattu tehtäväksiannosta.
+maanpinta_m: {neiva: 443, palembang: 10}
+
+# Nosto- ja jakokuvan pallo: katselusuunta on kohtisuorassa antipodiakselia vastaan.
+katselu: {lon: 16.07, lat: 25.0}
