@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Julkaisuversio 26.12.2026, haara `juttu/vantaanjoki-julkaisu` (#24) | PR:n yhdistäminen mainiin julkaisee jutun. Sitten LinkedIn-postaus. |
+| vantaanjoki-vanha-uoma | Julkaisuversio 26.12.2026, haara `juttu/vantaanjoki-julkaisu` (#24) | PR #29:n yhdistäminen mainiin julkaisee jutun. Sitten LinkedIn-postaus. |
 | antipodit | Luonnos haarassa `juttu/antipodit` (#28), ei PR:ää | Julkaistaan seuraavaksi (ylläpitäjän päätös 26.12.2026). |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
@@ -25,7 +25,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #24 Juttu: Vantaanjoen vanha uoma | Julkaisuversio haarassa `juttu/vantaanjoki-julkaisu`. Sisältää PR #27:n | Ylläpitäjä yhdistää julkaisun PR:n. PR #27 suljetaan sen jälkeen tarpeettomana. |
+| #24 Juttu: Vantaanjoen vanha uoma | Julkaisuversio haarassa `juttu/vantaanjoki-julkaisu`. Sisältää PR #27:n | Ylläpitäjä yhdistää PR #29:n. PR #27 suljetaan sen jälkeen tarpeettomana. |
 
 ## Odottaa ylläpitäjää
 
@@ -43,6 +43,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: PR #29 (vantaanjoki-jutun julkaisu) avattu.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan 26.12.2026, antipodit jää luonnokseksi ja julkaistaan
   seuraavaksi. `draft` poistettu, kansion päivä vaihdettu ja PR #27 (aloituslause) otettu mukaan.
 - 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui.
@@ -56,9 +57,6 @@
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuvassa molemmat uomat pehmeällä sinisellä, vanha läpikuultavampana.
   Mutkan kartassa ja karttasarjassa sama logiikka. Profiilikuvassa samat värit, pehmennetyt viivat ja nimet *Nykyinen uoma* ja *Vanha uoma (Mätäjoki)*.
 - 24.12.2026: vantaanjoki-juttuun `lahti.png` ylläpitäjän pyynnöstä: meri +18 m (4 500 v sitten) ilmakuvan 2021 päällä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun analyysi on EPSG:3067:ssä (korkeusmallin oma järjestelmä), ei GK25FIN:ssä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun nosto- ja jakokuva on ilmakuva 2021, jonka päällä ovat uomat (lähde
-  `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
 
 ## Tiedossa olevat riskit ja huomiot
 
