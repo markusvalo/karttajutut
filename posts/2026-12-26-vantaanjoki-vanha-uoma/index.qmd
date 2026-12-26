@@ -16,7 +16,7 @@ jupyter: python3
 
 ![](kuvat/nostokuva.png){fig-alt="Ilmakuva Vantaanjoen mutkasta Silvolan tekojärven kohdalla vuodelta 2021. Nykyinen uoma on piirretty peittävällä sinisellä ja kääntyy itään. Vanha uoma on läpikuultava, erkanee mutkasta länteen, alittaa Hämeenlinnanväylän ja jatkuu etelään."}
 
-Jos Helsinki olisi perustettu Vantaanjoen suulle 2 200 vuotta sitten, se olisi voinut nousta [Strömbergin puistoon](https://yle.fi/a/74-20203131) Pitäjänmäelle, Strömberginkosken äärelle. Kun kaupunki vuonna 1550 perustettiin, joki laski mereen jo Vanhankaupunginlahdella.
+Jos Helsinki olisi perustettu Vantaanjoen suulle 2 200 vuotta sitten, se olisi voinut syntyä [Strömbergin puistoon](https://yle.fi/a/74-20203131) Pitäjänmäelle, Strömberginkosken äärelle. Kun kaupunki vuonna 1550 perustettiin, joki laski mereen jo Vanhankaupunginlahdella.
 
 ![Strömberginkoski, Mätäjoen putous Strömbergin puistossa, lokakuussa 2020. Kuva: [Antti Leppänen, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Str%C3%B6mberginkoski_waterfall.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi), pienennetty.](kuvat/stromberginkoski.webp){fig-alt="Valokuva putouksesta. Vesi syöksyy usean metrin matkan sammaleista kalliota alas tummaan lampareeseen. Ympärillä on puita ja syksyn keltaisia lehtiä."}
 
