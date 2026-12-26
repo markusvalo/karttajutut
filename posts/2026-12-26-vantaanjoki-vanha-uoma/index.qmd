@@ -75,7 +75,7 @@ Markdown("\n".join(rivit))
 - **Pohjana on nykyinen maanpinta.** Täyttömaita, eroosiota ja maankohoamisen alueellisia eroja ei ole korjattu. Kantakaupungin rannat ovat epävarmimpia.
 - **Joen vanha pinta on laskennallinen.** Kynnys on osin teiden alla, ja joki on voinut kuluttaa sitä. Arvio koskee tavallista vedenkorkeutta ja voi heittää noin metrin. Tulvalla vesi oli ylempänä.
 - **Joen reitit noudattavat nykyisiä uomia.** Muinaisten mutkien paikkaa ei voi päätellä korkeusmallista.
-- **Pitkäjärven lahti on oma päätelmäni.** Järven pinta on 19,6 metrissä eli alempana kuin meri 5 100 vuotta sitten. Yhteyttä ei ehkä ollut, jos järven laskureittiä on myöhemmin syvennetty.
+- **Pitkäjärven lahti on oma päätelmäni.** Ensimmäisen kartan (5 100 vuotta sitten) vasemmassa reunassa meri ulottuu Espoon Pitkäjärvelle. Järven pinta on nyt 19,6 metrissä eli alempana kuin meri silloin, mutta yhteys mereen jää kartan ulkopuolelle. Yhteyttä ei ehkä ollut, jos järven laskureittiä on myöhemmin syvennetty.
 - Kartta ei kerro tulvariskistä.
 
 ## Miten laskin
@@ -102,6 +102,5 @@ Laskennassa ja kuvien luontiskripteissä käytetty apuna Claude Codea.
 - Uudenmaan ELY-keskus (2010). [Tulvariskien alustava arviointi, 21. Vantaanjoen vesistöalue](https://wwwi9.ymparisto.fi/i9/fi/tulvariskit_alueella/UUDELY/Turina_su_21Vantaanjoki.pdf). Virtaamat, taulukko 2b.
 - Tikkanen, Matti ja Ruth, Olli (2003). [Origins and development of the ancient outflow channel of the river Vantaanjoki, southern Finland, as indicated by fluvial sediments](https://fennia.journal.fi/article/view/3757). Fennia 181:1, s. 69–83.
 - Helsingin kaupunki. [1550 – Founding Helsinki](https://historia.hel.fi/en/kaannekohdat/origins-and-16th-century/1550-founding-helsinki). Kaupungin perustamispaikka.
-- Helsingin kaupunki, yleisten alueiden rekisteri, viheralueet, CC BY 4.0, haettu 26.12.2026. Strömbergin puiston raja.
 - Yle (8.1.2026). [Strömbergin puiston remontti valmistunut Helsingissä](https://yle.fi/a/74-20203131). Puisto ja sen putous.
 - Miettinen, Arto (2011). [Shore Displacement in Western Uusimaa 500 BC – AD 1500](https://journal.fi/iskos/article/view/7366). Iskos 19. Sisältää viittauksen Hyvärisen (1999) Helsingin tietoihin.

@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, vantaanjoki: Strömberginkoski kuviin (#24, PR #29) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 26.12.2026, vantaanjoki-juttu julkaistu (#24, PR #29) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Julkaisuversio 26.12.2026, haara `juttu/vantaanjoki-julkaisu` (#24) | PR #29:n yhdistäminen mainiin julkaisee jutun. Sitten LinkedIn-postaus. |
+| vantaanjoki-vanha-uoma | Julkaistu 26.12.2026 (PR #29) | LinkedIn-postaus. |
 | antipodit | Luonnos haarassa `juttu/antipodit` (#28), ei PR:ää | Julkaistaan seuraavaksi (ylläpitäjän päätös 26.12.2026). |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
@@ -25,12 +25,10 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #24 Juttu: Vantaanjoen vanha uoma | Julkaisuversio haarassa `juttu/vantaanjoki-julkaisu`. Sisältää PR #27:n | Ylläpitäjä yhdistää PR #29:n. PR #27 suljetaan sen jälkeen tarpeettomana. |
+| #28 Juttu: antipodit | Luonnos haarassa `juttu/antipodit` | Ylläpitäjän kommenttikohdat, sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
 
-- Juttu vantaanjoki (#24): tekstin editointi ja lähdeviitteiden tarkistus. Vahvistettavana merenpinnan tasot, joista
-  kolme on omia arvioita.
 - `ohje.qmd`: painikkeiden nimet tarkistamatta käytännössä; ylläpitäjä kertoo, jos jokin on eri.
 - Sivuston tarkistus selaimessa julkaisun jälkeen: juttu etusivulla ja kuvat näkyvät (agentti ei pääse github.io:hon).
 
@@ -43,12 +41,13 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
+  tarpeettomana, sen sisältö on mukana.
 - 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
   ja profiiliin, valokuva Wikimedia Commonsista (CC BY 4.0). Puiston nimi korjattu: *Strömbergin puisto*. Kaksi uutta lähdettä.
   Maininta sijainnin tarkistuksesta poistettu tekstistä ylläpitäjän pyynnöstä.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-jutun *Miten laskin* -osion alkuun harmaa laatikko Claude Coden käytöstä
   (luokka `.apuvalineet`, `styles.css`).
-- 26.12.2026: PR #29 (vantaanjoki-jutun julkaisu) avattu.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-juttu julkaistaan 26.12.2026, antipodit jää luonnokseksi ja julkaistaan
   seuraavaksi. `draft` poistettu, kansion päivä vaihdettu ja PR #27 (aloituslause) otettu mukaan.
 - 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui.
