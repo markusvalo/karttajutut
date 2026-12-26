@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 24.12.2026, vantaanjoki: mutka ja karttasarja Blenderillä (#24, PR #25) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 24.12.2026, vantaanjoki: aloituslause (#24, PR #25) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -42,6 +42,7 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun aloitukseen lause Helsingin perustamisesta Strömberginpuistoon (#24).
 - 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
@@ -56,7 +57,6 @@
   `hel_ortoilmakuva_2021`, haku `vantaanjoki-hae`). Juttuun lisätty joen vanhan pinnan arvio Hämeenlinnanväylään verrattuna.
 - 24.12.2026: juttu vantaanjoki luonnoksena (#24): `analyysit/vantaanjoki`, testit, lähde `mml_korkeusmalli_2m` (ladataan
   käsin lehdittäin, ei API-avainta) ja pixi-tehtävät `vantaanjoki-hae`, `-laske` ja `-kuvat`.
-- 22.12.2026: PR #23 yhdistetty ylläpitäjän pyynnöstä, #22 suljettu.
 
 ## Tiedossa olevat riskit ja huomiot
 
