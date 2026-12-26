@@ -86,7 +86,7 @@ Laskennassa ja kuvien luontiskripteissä käytetty apuna Claude Codea.
 
 - Aineisto on Maanmittauslaitoksen 2 metrin korkeusmalli (yhdeksän karttalehteä, 18 × 18 km), josta laskin 10 metrin ruudut. Analyysi on tehty aineiston omassa järjestelmässä ETRS-TM35FIN (EPSG:3067), korkeudet N2000.
 - Uomat ovat matalinta maastoa pitkin kulkevia reittejä muutaman käsin annetun pisteen kautta.
-- Strömberginkoski on merkitty Mätäjoen pituusprofiilin jyrkimpään kohtaan. Tarkistin kaupungin viheralueiden rajoista, että kohta on Strömbergin puistossa.
+- Strömberginkoski on merkitty Mätäjoen pituusprofiilin jyrkimpään kohtaan.
 - Meri kattaa ruudut, jotka ovat merenpinnan tason alapuolella ja joista on yhteys mereen. Vanhoista vaiheista poistin alle 50 metrin levyiset penkereet ja täytin alle 90 metrin levyiset uomat, jotta nykyiset tiet ja myöhemmin kuluneet uomat eivät vääristä rantoja. Mätäjoen laaksossa käytin laakson todellista pohjaa.
 - Ilmakuvan päälle piirretty ranta on laskettu tarkemmin, 4 metrin ruuduista. Alle 80 metrin levyiset penkereet on poistettu, joten myös pienimmät saaret puuttuvat. Joki on piirretty noin 40 metriä leveänä, jotta se näkyy.
 - Mutkan kartassa maanpinnasta on vähennetty lähimmästä uomasta interpoloitu joenpinta.

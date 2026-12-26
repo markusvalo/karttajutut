@@ -45,6 +45,7 @@
 
 - 26.12.2026: ylläpitäjän pyyntö: Strömberginkoski merkitty vantaanjoki-jutun karttasarjaan, lahden kuvaan (jatkettu etelään)
   ja profiiliin, valokuva Wikimedia Commonsista (CC BY 4.0). Puiston nimi korjattu: *Strömbergin puisto*. Kaksi uutta lähdettä.
+  Maininta sijainnin tarkistuksesta poistettu tekstistä ylläpitäjän pyynnöstä.
 - 26.12.2026: ylläpitäjän päätös: vantaanjoki-jutun *Miten laskin* -osion alkuun harmaa laatikko Claude Coden käytöstä
   (luokka `.apuvalineet`, `styles.css`).
 - 26.12.2026: PR #29 (vantaanjoki-jutun julkaisu) avattu.
