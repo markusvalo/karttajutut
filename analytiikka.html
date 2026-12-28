@@ -10,4 +10,15 @@
     laskuri.dataset.goatcounter = "https://karttajutut.goatcounter.com/count";
     document.head.appendChild(laskuri);
   }
+
+  // Sivupalkin juttulistan linkeissä on ?utm_campaign=juttulista (posts/_juttulista.ejs.md). Tunniste poistetaan
+  // osoiteriviltä laskennan jälkeen, jotta kopioitu linkki ei näytä sivuston sisäiseltä. Taustalle avattu välilehti
+  // lasketaan vasta, kun se tulee näkyviin.
+  if (new URLSearchParams(location.search).get("utm_campaign") === "juttulista") {
+    const siisti = () => history.replaceState(history.state, "", location.pathname + location.hash);
+    addEventListener("load", () => {
+      if (document.visibilityState === "visible") siisti();
+      else document.addEventListener("visibilitychange", siisti, { once: true });
+    });
+  }
 </script>

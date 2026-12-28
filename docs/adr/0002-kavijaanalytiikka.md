@@ -25,3 +25,8 @@ LinkedIn-postauksesta. Rajoitteet: ilmainen taso, ei evästebanneria, ei omaa pa
   näytön leveyden ja oman ohitusmerkintänsä (localStorage). Riski arvioidaan pieneksi, mutta se ei ole nolla.
 - Mainostenestot voivat estää laskurin, joten luvut ovat alarajoja.
 - Uusi skriptiversio otetaan käyttöön vaihtamalla osoite ja tiiviste yhdessä.
+
+## Täydennys 28.12.2026: sivuston sisäiset siirtymät (#32)
+- Juttusivun reunan listan (*Muut jutut*) linkeissä on `utm_campaign=juttulista`, joten GoatCounter näyttää listasta
+  tulleet kohdassa *Campaigns*. `utm_source` jätetään pois, jotta viittaajana säilyy juttu, josta lukija tuli.
+- Tunniste poistetaan osoiteriviltä laskennan jälkeen (`analytiikka.html`), jotta kopioitu linkki ei näytä sisäiseltä.

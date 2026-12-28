@@ -5,3 +5,13 @@
 freeze: true
 title-block-banner: true
 author: "Markus Valo"
+# Muut jutut sivupalkkiin sisällysluettelon alle (#32). Quarto jättää avoinna olevan jutun ja luonnokset pois listalta.
+listing:
+  id: juttulista
+  contents: "../*/index.qmd"
+  sort: "date desc"
+  date-format: "YYYY-MM" # mallipohja ryhmittelee kuukauden mukaan
+  template: _juttulista.ejs.md
+margin-footer: |
+  ::: {#juttulista}
+  :::
