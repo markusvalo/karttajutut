@@ -76,7 +76,8 @@ Yli 80 % kävijöistä lukee puhelimella, joten puhelin on ensisijainen näyttö
 - Suunnittele ja tarkista ensin 390 px:n leveydellä, vasta sitten leveällä näytöllä. Kerro PR:ssä, millä leveyksillä
   tarkistit.
 - Sivu ei vieri sivusuunnassa, ja kaikki olennainen sisältö näkyy myös ilman sivupalkkia.
-- Kuvan olennaiset tekstit ovat luettavissa puhelimella ilman zoomausta.
+- Uusien juttujen kuvien olennaiset tekstit ovat luettavissa puhelimella ilman zoomausta (mitoitus: ohje.qmd, *Kuvat*).
+  Ennen 28.12.2026 julkaistujen juttujen kuvia ei muuteta (ylläpitäjän päätös).
 
 ## Kartografia
 

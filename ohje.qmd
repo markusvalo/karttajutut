@@ -512,6 +512,10 @@ tests/test_<aihe_alaviivoin>.py        testi ilman verkkoa
 Jokaisessa kartassa on lähde, lisenssi, aineiston ajankohta, koordinaattijärjestelmä, mittakaava ja tarvittaessa
 pohjoisnuoli. Paletit tulevat moduulista `karttajutut.kartta`. Desimaalierotin on pilkku ja tuhaterotin välilyönti.
 
+Mobiili ensin: 390 px:n näytöllä kuva on noin 340 px leveä. Kuvan olennaiset tekstit ovat siinä vähintään 11 px, eli
+matplotlibissä (dpi 100) 1600 px:n kuvassa vähintään 37 pt ja 1920 px:n kuvassa 45 pt. Vähennä nimiä mieluummin kuin
+pienennä tekstiä, ja toista pitkä lähderivi kuvatekstissä.
+
 ## Otsikkotiedot {#otsikkotiedot}
 
 ```yaml
