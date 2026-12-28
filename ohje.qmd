@@ -407,7 +407,7 @@ Lopeta esikatselu (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Aja aina viimeisen tekstimuuto
 <td></td>
 <td></td>
 <td></td>
-<td><a href="https://karttajutut.goatcounter.com">GoatCounter</a> → <b>Campaigns</b>: LinkedInistä tulleet.</td>
+<td><a href="https://karttajutut.goatcounter.com">GoatCounter</a> → <b>Campaigns</b>: LinkedInistä tulleet. <code>juttulista</code> = toisen jutun reunalistasta tulleet.</td>
 </tr>
 <tr class="vaihe"><th colspan="7" scope="rowgroup"><span>F. Julkaistun jutun korjaus</span></th></tr>
 <tr>

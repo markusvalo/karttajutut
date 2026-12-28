@@ -4,7 +4,7 @@
 > ennen kuin tekee mitään, ja päivittää sen heti jokaisen muutoksen jälkeen ennen mitään muuta. Pysyvät säännöt ovat
 > `CLAUDE.md`:ssä, historia Gitissä, issueissa ja PR:issä.
 
-**Päivitetty:** 26.12.2026, vantaanjoki: aloituslauseen sanamuoto (#24) · **main:** CI ja Julkaisu vihreät
+**Päivitetty:** 28.12.2026, lista muista jutuista juttusivun reunaan (#32) · **main:** CI ja Julkaisu vihreät
 
 ## Tila yhdellä silmäyksellä
 
@@ -17,7 +17,7 @@
 
 | Juttu | Tila | Seuraava askel |
 |---|---|---|
-| vantaanjoki-vanha-uoma | Julkaistu 26.12.2026 (PR #29) | LinkedIn-postaus. |
+| vantaanjoki-vanha-uoma | Julkaistu 26.12.2026 (PR #29) | Postaus julkaistu LinkedInissä ja Facebookissa (ylläpitäjä vahvisti 27.12.2026). |
 | antipodit | Luonnos haarassa `juttu/antipodit` (#28), ei PR:ää | Julkaistaan seuraavaksi (ylläpitäjän päätös 26.12.2026). |
 | tuulivoima-1250m | Julkaistu sivustolla 21.12.2026 (PR #15, #16) | LinkedIn-postaus julkaistu ilman kampanjatunnistetta (ylläpitäjä vahvisti 22.12.2026). |
 
@@ -25,6 +25,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
+| #32 Muut jutut -lista | Toteutettu haarassa `claude/project-thread-64srzx`, PR avattu | Ylläpitäjän katselmointi ja yhdistäminen. |
 | #28 Juttu: antipodit | Luonnos haarassa `juttu/antipodit` | Ylläpitäjän kommenttikohdat, sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
@@ -41,6 +42,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 28.12.2026: ylläpitäjän pyyntö: juttusivun reunaan *Muut jutut* -lista kuukausittain (#32; `posts/_juttulista.ejs.md`,
+  `posts/_metadata.yml`). Linkeissä `utm_campaign=juttulista` (ADR 0002, täydennys). Lista näkyy vain leveällä näytöllä.
 - 26.12.2026: julkaistun vantaanjoki-jutun aloituslauseessa *nousta* → *syntyä* ja
   *Pitäjänmäelle* → *Pitäjänmäkeen* (ylläpitäjän pyyntö; Pitäjänmäki taipuu sisäpaikallissijoissa).
 - 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
@@ -57,13 +60,12 @@
 - 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
   pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
-- 24.12.2026: ylläpitäjä julkaisi korkeusmallilehdet releasessa `data-vantaanjoki` (zip, 218 Mt). Laskenta antaa niillä
-  saman `tulokset.json`:n.
 
 ## Tiedossa olevat riskit ja huomiot
 
 - Repo on julkinen: ei henkilötietoja, salaisuuksia eikä API-avaimia vaativia lähteitä.
 - Luonnokset (`draft: true`) ovat julkisia GitHubissa, ja niiden `kuvat/` ja `tulokset.json` ovat sivustolla suorilla osoitteilla (sivu itse on tyhjä, `draft-mode: gone`). Hyväksytty 21.12.2026; vaihtoehto myöhemmin yksityinen luonnosrepo.
+- Vantaanjoki-jutun pitkä toistokomento (*Miten laskin*) levittää sivun kännykässä noin 950 px:iin (havaittu 28.12.2026, korjaamatta).
 - Mainissa ei ole haarasuojausta eikä rulesettejä. Issue-pohjien labelit (esim. `tehtävä`) ja milestonet puuttuvat repolta.
 - Ryhdin rakennusdata päivittyy jatkuvasti: uusinta-ajo voi muuttaa lukuja hieman. Jutun luvut ovat `tulokset.json`:ssa.
 - Idea paikkatieto-pohjaan: `karttajutut.virtahaku` (suurten OGC API -pistelähteiden virtahaku) kirjastoon.
