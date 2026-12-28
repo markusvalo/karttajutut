@@ -182,37 +182,30 @@ def yleiskartta(p: dict, maa, naapurit, tv, valitut, kaikki_mk, lahderivi: str) 
 def maakunnittain(t: dict, p: dict, lahderivi: str) -> None:
     mk = t["maakunnat"]
     jarjestys = list(mk)
-    fig = plt.figure(figsize=(16, 9), dpi=100, facecolor="white")
-    bx = fig.add_axes([0.2, 0.19, 0.74, 0.6])
+    koko = k.pt(1600)
+    fig = plt.figure(figsize=(16, 15), dpi=100, facecolor="white")
+    bx = fig.add_axes([0.03, 0.06, 0.94, 0.68])
     y = np.arange(len(jarjestys))[::-1]
     va = [mk[n]["A"]["vapaa_pct"] for n in jarjestys]
     vb = [mk[n]["B"]["vapaa_pct"] for n in jarjestys]
-    bx.barh(y + 0.2, va, height=0.38, color=k.ORANSSI, label="Asuinrakennukset (lakiteksti)")
-    bx.barh(y - 0.2, vb, height=0.38, color="#e8a06a", label="+ vapaa-ajan asunnot")
+    bx.barh(y + 0.08, va, height=0.27, color=k.ORANSSI, label="Asuinrakennukset (lakiteksti)")
+    bx.barh(y - 0.2, vb, height=0.27, color="#e8a06a", label="+ vapaa-ajan asunnot")
     for yy, a_, b_, n in zip(y, va, vb, jarjestys, strict=True):
-        bx.text(
-            a_ + 0.12,
-            yy + 0.2,
-            f"{k.prosentti(a_)}   ({k.luku(mk[n]['A']['vapaa_km2'])} km²)",
-            va="center",
-            fontsize=17,
-        )
-        bx.text(b_ + 0.12, yy - 0.2, k.prosentti(b_), va="center", fontsize=17, color="#666")
-    bx.set_yticks(y, jarjestys, fontsize=20)
-    bx.set_xlim(0, max(va) * 1.35)
+        ala = f"{k.prosentti(a_)}  ({k.luku(mk[n]['A']['vapaa_km2'])} km²)"
+        bx.text(0, yy + 0.25, n, fontsize=koko, fontweight="bold")
+        bx.text(a_ + 0.12, yy + 0.08, ala, va="center", fontsize=koko)
+        bx.text(b_ + 0.12, yy - 0.2, k.prosentti(b_), va="center", fontsize=koko, color="#555")
+    bx.set_ylim(-0.4, len(jarjestys) - 0.4)
+    bx.set_xlim(0, max(va) * 1.5)
     bx.set_xticks([])
+    bx.set_yticks([])
     for s in ("top", "right", "bottom"):
         bx.spines[s].set_visible(False)
-    bx.legend(loc="upper right", fontsize=17, frameon=False, bbox_to_anchor=(1.0, 1.12))
-    fig.text(0.04, 0.9, "Yli 1 250 metrin päässä asutuksesta oleva osuus maa-alasta", fontsize=26, fontweight="bold")
-    fig.text(
-        0.04,
-        0.85,
-        "Maa-ala sisältää järvet. Maakuntakaavojen tuulivoima-alueita ei ole vähennetty.",
-        fontsize=16,
-        color="#555",
-    )
-    fig.text(0.5, 0.02, lahderivi, fontsize=10, color=k.HUOM, ha="center")
+    fig.legend(loc="upper left", fontsize=koko, frameon=False, bbox_to_anchor=(0.015, 0.875), borderpad=0)
+    otsikko = "Osuus maa-alasta yli 1 250 metrin\npäässä asutuksesta"
+    fig.text(0.03, 0.98, otsikko, fontsize=koko * 1.15, fontweight="bold", va="top")
+    huomio = "Maa-ala sisältää järvet. Maakuntakaavojen tuulivoima-alueita ei ole vähennetty."
+    fig.text(0.5, 0.008, f"{huomio}\n{lahderivi}", fontsize=12, color=k.HUOM, ha="center", va="bottom")
     fig.savefig(p["kuvat"] / "maakunnittain.png", dpi=100, facecolor="white")
     plt.close(fig)
 

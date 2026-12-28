@@ -40,6 +40,7 @@ from karttajutut import kartta as k
 
 logger = logging.getLogger(__name__)
 
+TEKSTI_PT = k.pt(1600)  # olennaiset tekstit 1600 px:n kuvissa: luettavissa puhelimella
 VESI = "#1e90ff"
 JOKI = "#08306b"
 PUTOUS = {"marker": "D", "ls": "none", "mfc": "#ffb000", "mec": "black"}  # erottuu vedestä muodolla ja värillä
@@ -162,42 +163,38 @@ def maastokuva(ax, p: dict, nimi: str, rajat: list[float]) -> None:
 
 
 def sarja(meret, a: dict, p: dict) -> None:
-    fig, axs = plt.subplots(2, 3, figsize=(16, 13.2), dpi=100, facecolor="white")
+    """Kaksi karttaa rinnakkain, jotta ne erottuvat puhelimella. Vaiheiden selitykset ovat jutun tekstissä."""
+    fig, axs = plt.subplots(3, 2, figsize=(16, 30.4), dpi=100, facecolor="white")
     nykymeri = meret[meret["vuotta_sitten"] == 0]
     for ax, v in zip(axs.flat, a["vaiheet"], strict=True):
         if v["vuotta"]:
-            nykymeri.boundary.plot(ax=ax, color=pinnat.JOKI, linewidth=0.7, alpha=0.5, zorder=3)
+            nykymeri.boundary.plot(ax=ax, color=pinnat.JOKI, linewidth=0.9, alpha=0.5, zorder=3)
         maastokuva(ax, p, f"sarja_{v['vuotta']}", a["rajat"])
-        ax.plot(*a["kynnys"], "o", mfc="white", mec=pinnat.JOKI, mew=2, ms=9, zorder=5)
-        ax.plot(*a["putous"], ms=8, mew=1.5, zorder=5, **PUTOUS)
-        ax.set_title(vuosi(v["vuotta"]), loc="left", fontsize=17, fontweight="bold")
-        teksti = (f"Meri noin +{v['taso']} m\n" if v["vuotta"] else "") + v["selite"]
-        ax.text(0.025, 0.025, teksti, transform=ax.transAxes, fontsize=12, va="bottom", bbox=LAATIKKO, zorder=6)
-    ax = axs[1, 2]
-    ax.add_patch(plt.Rectangle((386100, 6672250), 5800, 1500, fc="white", alpha=0.88, zorder=7))
-    k.mittakaavapalkki(ax, 386500, 6672600, 4, 220)
-    vaalea = {"color": pinnat.MERI, "alpha": 0.6}
+        ax.plot(*a["kynnys"], "o", mfc="white", mec=pinnat.JOKI, mew=4, ms=20, zorder=5)
+        ax.plot(*a["putous"], ms=18, mew=3, zorder=5, **PUTOUS)
+        ax.set_title(vuosi(v["vuotta"]), loc="left", fontsize=TEKSTI_PT, fontweight="bold", pad=14)
+        if v["vuotta"]:
+            ax.text(0.03, 0.03, f"Meri +{v['taso']} m", transform=ax.transAxes, fontsize=TEKSTI_PT, va="bottom",
+                    bbox=LAATIKKO, zorder=6)  # fmt: skip
+    ax = axs[2, 1]
+    ax.add_patch(plt.Rectangle((383600, 6672300), 8100, 2000, fc="white", alpha=0.88, zorder=7))
+    ax.plot([384100, 388100], [6673300, 6673300], color=k.TEKSTI, lw=8, solid_capstyle="butt", zorder=8)
+    ax.text(388400, 6673300, "4 km", fontsize=TEKSTI_PT, va="center", zorder=8)
     selite = [
         Patch(fc=pinnat.MERI, label="Meri"),
-        Patch(fc=pinnat.MERI, alpha=0.4, label="Meri, jos +8 m (Tikkanen & Ruth 2003)"),
-        Line2D([], [], color=pinnat.JOKI, lw=4, label="Joki"),
-        Line2D([], [], lw=4, label="Kuivunut uoma", **vaalea),
-        Line2D([], [], color=pinnat.JOKI, lw=1, alpha=0.6, label="Nykyinen ranta"),
-        Line2D([], [], marker="o", color="none", mfc="white", mec=pinnat.JOKI, mew=2, ms=9, label="Kaivokselan kynnys"),
-        Line2D([], [], ms=8, mew=1.5, label="Strömberginkoski", **PUTOUS),
+        Patch(fc=pinnat.MERI, alpha=0.4, label="Meri, jos +8 m"),
+        Line2D([], [], color=pinnat.JOKI, lw=1.5, alpha=0.6, label="Nykyinen ranta"),
+        Line2D([], [], ms=18, mew=3, label="Strömberginkoski", **PUTOUS),
+        Line2D([], [], color=pinnat.JOKI, lw=9, label="Joki"),
+        Line2D([], [], color=pinnat.MERI, alpha=0.6, lw=9, label="Kuivunut uoma"),
+        Line2D(
+            [], [], marker="o", color="none", mfc="white", mec=pinnat.JOKI, mew=4, ms=20, label="Kaivokselan kynnys"
+        ),
     ]
-    fig.legend(
-        handles=selite,
-        loc="lower center",
-        ncol=7,
-        fontsize=11.5,
-        frameon=False,
-        columnspacing=1.4,
-        handletextpad=0.6,
-        bbox_to_anchor=(0.5, 0.04),
-    )
-    fig.text(0.5, 0.008, lahderivi(a), fontsize=10, color=k.HUOM, ha="center", va="bottom")
-    fig.subplots_adjust(left=0.012, right=0.988, bottom=0.085, top=0.965, wspace=0.03, hspace=0.08)
+    fig.legend(handles=selite, loc="lower center", ncol=2, fontsize=TEKSTI_PT, frameon=False, columnspacing=1.5,
+               handletextpad=0.6, bbox_to_anchor=(0.5, 0.018))  # fmt: skip
+    fig.text(0.5, 0.004, lahderivi(a), fontsize=14, color=k.HUOM, ha="center", va="bottom")
+    fig.subplots_adjust(left=0.008, right=0.992, bottom=0.142, top=0.976, wspace=0.025, hspace=0.09)
     tallenna_webp(fig, p["kuvat"] / "sarja.webp")
 
 
@@ -205,32 +202,32 @@ def mutka(a: dict, p: dict) -> None:
     fig = plt.figure(figsize=(16, 19.8), dpi=100, facecolor="white")
     ax = fig.add_axes([0, 60 / 1980, 1, 1920 / 1980])
     maastokuva(ax, p, "mutka", a["mutka"])
-    reunus = [patheffects.withStroke(linewidth=5, foreground="white", alpha=0.85)]
-    koski = {"fontsize": 21, "fontstyle": "italic", "color": pinnat.JOKI, "path_effects": reunus}
-    uoma = {"fontsize": 24, "fontweight": "bold", "linespacing": 1.1, "path_effects": reunus}
-    ax.text(382180, 6685960, "Vantaankoski", va="top", **koski)
-    ax.text(384230, 6683130, "Pitkäkoski", **koski)
-    ax.text(383270, 6684960, "Nykyinen uoma", color=pinnat.JOKI, **uoma)
-    ax.text(381870, 6682550, "Vanha uoma\n(Mätäjoki)", color=pinnat.VANHA, **uoma)
-    ax.text(383500, 6684050, "Silvolan\ntekojärvi", color="white", fontsize=19, fontstyle="italic", ha="center",
-            va="center")  # fmt: skip
-    ax.plot(*a["kynnys"], "o", ms=13, mfc="white", mec=pinnat.JOKI, mew=3)
-    ax.text(382440, 6684010, "Kaivokselan kynnys, 21 m", fontsize=21, color=k.TEKSTI, ha="right", path_effects=reunus)
+    reunus = [patheffects.withStroke(linewidth=8, foreground="white", alpha=0.85)]
+    koski = {"fontsize": TEKSTI_PT, "fontstyle": "italic", "color": pinnat.JOKI, "path_effects": reunus}
+    uoma = {"fontsize": TEKSTI_PT * 1.1, "fontweight": "bold", "linespacing": 1.1, "path_effects": reunus}
+    ax.text(382250, 6685930, "Vantaankoski", va="top", **koski)
+    ax.text(385440, 6683020, "Pitkäkoski", ha="right", va="top", **koski)
+    ax.text(383330, 6684900, "Nykyinen\nuoma", color=pinnat.JOKI, **uoma)
+    ax.text(381900, 6682350, "Vanha uoma\n(Mätäjoki)", color=pinnat.VANHA, **uoma)
+    ax.text(383920, 6684050, "Silvolan\ntekojärvi", va="center", **koski)
+    ax.plot(*a["kynnys"], "o", ms=20, mfc="white", mec=pinnat.JOKI, mew=5)
+    ax.text(382380, 6684010, "Kaivokselan\nkynnys, 21 m", fontsize=TEKSTI_PT, color=k.TEKSTI, ha="right",
+            path_effects=reunus)  # fmt: skip
 
     # Selite ja mittakaava omana akselinaan: 1 yksikkö = 1 m kartalla.
-    s = ax.inset_axes([384030, 6680560, 1410, 520], transform=ax.transData, zorder=5)
+    s = ax.inset_axes([383330, 6680560, 2110, 900], transform=ax.transData, zorder=5)
     s.set_facecolor((1, 1, 1, 0.9))
-    s.imshow(np.linspace(0, 1, 256)[None], cmap=pinnat.REM, extent=[100, 1300, 320, 370], aspect="auto")
-    tyyli = {"fontsize": 14, "color": k.TEKSTI}
-    s.text(100, 450, "Korkeus Vantaanjoen pinnasta", va="center", **tyyli)
-    for m in (0, 2, 4, 6):
-        s.text(100 + 120 * m, 300, f"{m}", ha="center", va="top", **tyyli)
-    s.text(1300, 300, "yli 10 m", ha="right", va="top", **tyyli)
-    s.plot([100, 1100], [80, 80], color=k.TEKSTI, lw=4, solid_capstyle="butt")
-    s.text(1130, 80, "1 km", va="center", **tyyli)
+    s.imshow(np.linspace(0, 1, 256)[None], cmap=pinnat.REM, extent=[100, 1900, 480, 570], aspect="auto")
+    tyyli = {"fontsize": TEKSTI_PT, "color": k.TEKSTI}
+    s.text(100, 720, "Korkeus joenpinnasta", va="center", **tyyli)
+    s.text(100, 445, "0", va="top", **tyyli)
+    s.text(1000, 445, "5", ha="center", va="top", **tyyli)
+    s.text(1900, 445, "yli 10 m", ha="right", va="top", **tyyli)
+    s.plot([100, 1100], [130, 130], color=k.TEKSTI, lw=8, solid_capstyle="butt")
+    s.text(1160, 130, "1 km", va="center", **tyyli)
     k.siivoa_akselit(s)
-    s.set_xlim(0, 1410)
-    s.set_ylim(0, 520)
+    s.set_xlim(0, 2110)
+    s.set_ylim(0, 900)
     rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · ETRS-TM35FIN (EPSG:3067), N2000"
     liioittelu = f"varjostuksen korkeudet {a['maasto']['mutka']['liioittelu']}-kertaiset"
     fig.text(0.5, 0.012, f"{rivi} · {liioittelu} · Markus Valo", fontsize=11.5, color=k.HUOM, ha="center")
@@ -238,43 +235,45 @@ def mutka(a: dict, p: dict) -> None:
 
 
 def profiili(t: dict, profiilit: pd.DataFrame, a: dict, p: dict) -> None:
-    fig = plt.figure(figsize=(16, 8.4), dpi=100, facecolor="white")
-    ax = fig.add_axes([0.06, 0.16, 0.92, 0.8])
+    fig = plt.figure(figsize=(16, 14), dpi=100, facecolor="white")
+    ax = fig.add_axes([0.085, 0.14, 0.9, 0.78])
     v, m = (profiilit[profiilit["uoma"] == n] for n in ("Vantaanjoki", "Mätäjoki"))
     alku = t["haara_km"] + 0.8  # kynnyksen kohdalla uomien väli on noin 0,8 km
     nyky, vanha = "#0b5cad", "#5aaef0"
-    tyyli = {"lw": 4, "solid_capstyle": "round", "solid_joinstyle": "round"}
+    tyyli = {"lw": 8, "solid_capstyle": "round", "solid_joinstyle": "round"}
     # Kynnys: kolme mitattua korkeutta, välit pehmeällä käyrällä, joka ei ylitä niitä.
     kx = [t["haara_km"], t["haara_km"] + 0.3, alku]
     x = np.linspace(kx[0], kx[-1], 100)
     kz = PchipInterpolator(kx, [t["joki_mutkassa_m"], t["kynnys_m"], t["matajoki_alku_m"]])(x)
-    ax.plot(x, kz, color=vanha, lw=3, ls=(0, (1, 1.6)), dash_capstyle="round")
+    ax.plot(x, kz, color=vanha, lw=6, ls=(0, (1, 1.6)), dash_capstyle="round")
     for q, siirto, vari in ((m, alku, vanha), (v, 0, nyky)):
         xy = pehmenna(q[["matka_m", "pinta_m"]].to_numpy(), 80)
         ax.plot(siirto + xy[:, 0] / 1000, xy[:, 1], color=vari, **tyyli)
     kynnys = f"Kaivokselan kynnys, {k.luku(t['kynnys_m'], 0)} m"
-    for x, y, teksti, vari in (
-        (5.2, 22.3, "Vantaankoski", k.TEKSTI),
-        (8.6, 12.8, "Pitkäkoski", k.TEKSTI),
-        (t["haara_km"] + 0.15, 21.5, kynnys, k.TEKSTI),
-        (13.4, 16.3, "Vanha uoma (Mätäjoki)", "#2f7fc4"),
-        (13.7, 6.1, "Nykyinen uoma", nyky),
-        (17.6, 9.3, "Strömberginkoski", k.TEKSTI),
-        (18.2, 6.1, "Vanhankaupunginkoski", k.TEKSTI),
+    lihava = {"fontweight": "bold"}
+    for x, y, teksti, vari, muu in (
+        (5.5, 23.4, "Vantaankoski", k.TEKSTI, {}),
+        (9.9, 12.9, "Pitkäkoski", k.TEKSTI, {"ha": "right"}),
+        (t["haara_km"] + 0.1, 21.5, kynnys, k.TEKSTI, {}),
+        (13.6, 17.0, "Vanha uoma", "#2f7fc4", lihava),
+        (12.6, 3.7, "Nykyinen uoma", nyky, lihava | {"ha": "right"}),
+        (17.4, 10.4, "Strömbergin-\nkoski", k.TEKSTI, {}),
+        (22.6, 6.4, "Vanhankau-\npunginkoski", k.TEKSTI, {"ha": "right"}),
     ):
-        ax.text(x, y, teksti, fontsize=17, color=vari)
-    ax.set_xlabel("Etäisyys Vantaanjokea pitkin kartan pohjoisreunasta (km)", fontsize=15)
-    ax.set_ylabel("Korkeus (m, N2000)", fontsize=15)
-    ax.set_ylim(0, 27)
+        ax.text(x, y, teksti, fontsize=TEKSTI_PT, color=vari, linespacing=1.05, **muu)
+    ax.set_xlabel("Matka kartan pohjoisreunasta (km)", fontsize=TEKSTI_PT)
+    fig.text(0.012, 0.94, "Korkeus (m, N2000)", fontsize=TEKSTI_PT)
+    ax.set_ylim(0, 26)
     ax.set_xlim(0, v["matka_m"].max() / 1000 + 0.3)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: k.luku(x)))
     ax.set_xticks(range(0, 23, 5))
-    ax.tick_params(labelsize=14)
+    ax.set_yticks(range(5, 26, 5))
+    ax.tick_params(labelsize=TEKSTI_PT)
     ax.grid(axis="y", color="#e5e5e5")
     for reuna in ("top", "right"):
         ax.spines[reuna].set_visible(False)
     rivi = f"Aineisto: {AINEISTO.format(ladattu=a['ladattu'])} · N2000 · Markus Valo"
-    fig.text(0.5, 0.015, rivi, fontsize=10.5, color=k.HUOM, ha="center")
+    fig.text(0.5, 0.008, rivi, fontsize=14, color=k.HUOM, ha="center")
     tallenna(fig, p["kuvat"] / "profiili.png")
 
 

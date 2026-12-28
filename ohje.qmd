@@ -513,7 +513,7 @@ Jokaisessa kartassa on lähde, lisenssi, aineiston ajankohta, koordinaattijärje
 pohjoisnuoli. Paletit tulevat moduulista `karttajutut.kartta`. Desimaalierotin on pilkku ja tuhaterotin välilyönti.
 
 Mobiili ensin: 390 px:n näytöllä kuva on noin 340 px leveä. Kuvan olennaiset tekstit ovat siinä vähintään 11 px, eli
-matplotlibissä (dpi 100) 1600 px:n kuvassa vähintään 37 pt ja 1920 px:n kuvassa 45 pt. Vähennä nimiä mieluummin kuin
+matplotlibissä (dpi 100) 1600 px:n kuvassa vähintään 37 pt ja 1920 px:n kuvassa 45 pt (`k.pt(leveys)`). Vähennä nimiä mieluummin kuin
 pienennä tekstiä, ja toista pitkä lähderivi kuvatekstissä.
 
 ## Otsikkotiedot {#otsikkotiedot}

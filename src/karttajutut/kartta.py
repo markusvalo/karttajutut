@@ -25,6 +25,15 @@ LUOKKAVARIT = ListedColormap([(0, 0, 0, 0), HARMAA, ORANSSI_VAALEA, ORANSSI])
 
 plt.rcParams["font.family"] = "DejaVu Sans"
 
+# Mobiili ensin (CLAUDE.md): 390 px:n näytöllä kuva on noin 340 px leveä, ja olennainen teksti on siinä vähintään 11 px.
+KUVA_PUHELIMELLA_PX = 340
+TEKSTI_PUHELIMELLA_PX = 11
+
+
+def pt(leveys_px: int, kerroin: float = 1) -> float:
+    """Pienin olennaisen tekstin fonttikoko (pt, dpi 100) kuvassa, jonka leveys on leveys_px."""
+    return kerroin * TEKSTI_PUHELIMELLA_PX * leveys_px / KUVA_PUHELIMELLA_PX * 72 / 100
+
 
 def luku(arvo: float, desimaalit: int = 0) -> str:
     """Suomalainen numeromuoto: 3 041,2 (tuhaterotin välilyönti, desimaalipilkku)."""
