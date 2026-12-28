@@ -13,3 +13,16 @@
 .juttulista a { display: block; color: inherit; text-decoration: none; }
 .juttulista a:hover span, .juttulista a:focus-visible span { text-decoration: underline; }
 .juttulista img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: .3rem; border: 1px solid #dee2e6; border-radius: 3px; }
+
+/* Kapea näyttö: Quarto piilottaa sivupalkin. Näytetään siitä vain juttulista, jutun jälkeen. */
+@media (max-width: 767.98px) {
+  #quarto-content #quarto-margin-sidebar:has(.juttulista) { display: block; position: static; grid-column: body-content-start / body-content-end; grid-row: content-bottom / page-bottom; max-height: none; height: auto; padding: 0; overflow: visible; }
+  #quarto-margin-sidebar:has(.juttulista) #TOC { display: none; }
+  .juttulista { font-size: 1rem; }
+  .juttulista h2 { font-size: 1.15rem; }
+  .juttulista h3 { font-size: .9rem; }
+  .juttulista img { max-width: 24rem; }
+}
+
+/* Pitkä komento tekstin seassa rivittyy eikä levitä sivua */
+main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }

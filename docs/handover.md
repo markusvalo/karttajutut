@@ -25,7 +25,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #32 Muut jutut -lista | Toteutettu haarassa `claude/project-thread-64srzx`, PR avattu | Ylläpitäjän katselmointi ja yhdistäminen. |
+| #32 Muut jutut -lista | Toteutettu haarassa `claude/project-thread-64srzx`, PR #33 avoinna | Ylläpitäjän katselmointi ja yhdistäminen. |
 | #28 Juttu: antipodit | Luonnos haarassa `juttu/antipodit` | Ylläpitäjän kommenttikohdat, sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
@@ -43,7 +43,8 @@
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
 - 28.12.2026: ylläpitäjän pyyntö: juttusivun reunaan *Muut jutut* -lista kuukausittain (#32; `posts/_juttulista.ejs.md`,
-  `posts/_metadata.yml`). Linkeissä `utm_campaign=juttulista` (ADR 0002, täydennys). Lista näkyy vain leveällä näytöllä.
+  `posts/_metadata.yml`). Linkeissä `utm_campaign=juttulista` (ADR 0002, täydennys). Kapealla näytöllä lista
+  on jutun lopussa, ja pitkät komennot rivittyvät, joten vantaanjoki-juttu ei enää leviä kännykässä (`styles.css`).
 - 26.12.2026: julkaistun vantaanjoki-jutun aloituslauseessa *nousta* → *syntyä* ja
   *Pitäjänmäelle* → *Pitäjänmäkeen* (ylläpitäjän pyyntö; Pitäjänmäki taipuu sisäpaikallissijoissa).
 - 26.12.2026: vantaanjoki-juttu julkaistu (PR #29). Ylläpitäjä vahvisti merenpinnan tasot ja lähdeviitteet. PR #27 suljettu
@@ -65,7 +66,6 @@
 
 - Repo on julkinen: ei henkilötietoja, salaisuuksia eikä API-avaimia vaativia lähteitä.
 - Luonnokset (`draft: true`) ovat julkisia GitHubissa, ja niiden `kuvat/` ja `tulokset.json` ovat sivustolla suorilla osoitteilla (sivu itse on tyhjä, `draft-mode: gone`). Hyväksytty 21.12.2026; vaihtoehto myöhemmin yksityinen luonnosrepo.
-- Vantaanjoki-jutun pitkä toistokomento (*Miten laskin*) levittää sivun kännykässä noin 950 px:iin (havaittu 28.12.2026, korjaamatta).
 - Mainissa ei ole haarasuojausta eikä rulesettejä. Issue-pohjien labelit (esim. `tehtävä`) ja milestonet puuttuvat repolta.
 - Ryhdin rakennusdata päivittyy jatkuvasti: uusinta-ajo voi muuttaa lukuja hieman. Jutun luvut ovat `tulokset.json`:ssa.
 - Idea paikkatieto-pohjaan: `karttajutut.virtahaku` (suurten OGC API -pistelähteiden virtahaku) kirjastoon.
