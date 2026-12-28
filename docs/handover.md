@@ -68,7 +68,7 @@
 - Repo on julkinen: ei henkilötietoja, salaisuuksia eikä API-avaimia vaativia lähteitä.
 - Luonnokset (`draft: true`) ovat julkisia GitHubissa, ja niiden `kuvat/` ja `tulokset.json` ovat sivustolla suorilla osoitteilla (sivu itse on tyhjä, `draft-mode: gone`). Hyväksytty 21.12.2026; vaihtoehto myöhemmin yksityinen luonnosrepo.
 - Julkaistujen juttujen kuvien tekstit ovat puhelimella liian pieniä: 1600 px:n kuvassa 14–17 pt on noin 4–5 px ja
-  lähderivi (10 pt) noin 3 px (mitattu 28.12.2026). Korjaamatta: vantaanjoen `nostokuva` ja `lahti` sekä
+  lähderivi (10 pt) noin 3 px (mitattu 28.12.2026). Jätetään ennalleen (ylläpitäjän päätös): vantaanjoen `nostokuva` ja `lahti` sekä
   tuulivoiman `nostokuva`, `kartta` ja `ita-uusimaa`, koska pilvikone ei pääse lähteisiin (kartta.hel.fi, geo.stat.fi ym.).
 - Mainissa ei ole haarasuojausta eikä rulesettejä. Issue-pohjien labelit (esim. `tehtävä`) ja milestonet puuttuvat repolta.
 - Ryhdin rakennusdata päivittyy jatkuvasti: uusinta-ajo voi muuttaa lukuja hieman. Jutun luvut ovat `tulokset.json`:ssa.
