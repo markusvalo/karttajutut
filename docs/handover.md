@@ -42,6 +42,8 @@
 
 ## Viimeisimmät muutokset (uusin ensin, enintään 10)
 
+- 28.12.2026: ylläpitäjän päätös: mobiili on etusijalla, koska yli 80 % kävijöistä tulee puhelimella (`CLAUDE.md`, *Mobiili
+  ensin*).
 - 28.12.2026: ylläpitäjän pyyntö: juttusivun reunaan *Muut jutut* -lista kuukausittain (#32; `posts/_juttulista.ejs.md`,
   `posts/_metadata.yml`). Linkeissä `utm_campaign=juttulista` (ADR 0002, täydennys). Kapealla näytöllä lista
   on jutun lopussa, ja pitkät komennot rivittyvät, joten vantaanjoki-juttu ei enää leviä kännykässä (`styles.css`).
@@ -59,13 +61,13 @@
 - 24.12.2026: PR #25 (vantaanjoki-luonnos) yhdistetty mainiin, #24 sulkeutui.
 - 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun aloitukseen lause Helsingin perustamisesta Strömberginpuistoon (#24).
 - 24.12.2026: PR #26 (Blender-kuvat ja *Miten laskin*) yhdistetty haaraan `juttu/vantaanjoki` ylläpitäjän pyynnöstä.
-- 24.12.2026: ylläpitäjän päätös: vantaanjoki-jutun mutka ja karttasarja piirretään Blenderillä (`pinnat`, `maasto`, oma
-  pixi-ympäristö `blender`). Kuvat ovat WebP-muodossa. Ilmakuviin perustuvat kuvat ennallaan.
 
 ## Tiedossa olevat riskit ja huomiot
 
 - Repo on julkinen: ei henkilötietoja, salaisuuksia eikä API-avaimia vaativia lähteitä.
 - Luonnokset (`draft: true`) ovat julkisia GitHubissa, ja niiden `kuvat/` ja `tulokset.json` ovat sivustolla suorilla osoitteilla (sivu itse on tyhjä, `draft-mode: gone`). Hyväksytty 21.12.2026; vaihtoehto myöhemmin yksityinen luonnosrepo.
+- Julkaistujen juttujen kuvien tekstit ovat puhelimella liian pieniä: 1600 px:n kuvassa 14–17 pt on noin 4–5 px ja
+  lähderivi (10 pt) noin 3 px (mitattu 28.12.2026, korjaamatta).
 - Mainissa ei ole haarasuojausta eikä rulesettejä. Issue-pohjien labelit (esim. `tehtävä`) ja milestonet puuttuvat repolta.
 - Ryhdin rakennusdata päivittyy jatkuvasti: uusinta-ajo voi muuttaa lukuja hieman. Jutun luvut ovat `tulokset.json`:ssa.
 - Idea paikkatieto-pohjaan: `karttajutut.virtahaku` (suurten OGC API -pistelähteiden virtahaku) kirjastoon.

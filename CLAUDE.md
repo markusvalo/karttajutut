@@ -69,6 +69,15 @@ Vaiheet alusta julkaisuun: [ohje.qmd](ohje.qmd) (sivustolla `/ohje.html`, ei val
 - Yhteinen koodi `src/karttajutut`:iin vasta, kun toinen juttu tarvitsee sitä. Yleishyödyllinen ratkaisu viedään
   paikkatieto-pohjaan issuena ja otetaan käyttöön tagin vaihdolla.
 
+## Mobiili ensin (ylläpitäjän päätös 28.12.2026)
+
+Yli 80 % kävijöistä lukee puhelimella, joten puhelin on ensisijainen näyttö jutuissa, kuvissa ja sivuston ulkoasussa.
+
+- Suunnittele ja tarkista ensin 390 px:n leveydellä, vasta sitten leveällä näytöllä. Kerro PR:ssä, millä leveyksillä
+  tarkistit.
+- Sivu ei vieri sivusuunnassa, ja kaikki olennainen sisältö näkyy myös ilman sivupalkkia.
+- Kuvan olennaiset tekstit ovat luettavissa puhelimella ilman zoomausta.
+
 ## Kartografia
 
 - Värisokeille sopivat paletit (`karttajutut.kartta`), ei punainen–vihreä-vastakkainasettelua.
