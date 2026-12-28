@@ -25,7 +25,7 @@
 
 | Asia | Tila | Seuraava askel |
 |---|---|---|
-| #32 Muut jutut -lista | Toteutettu haarassa `claude/project-thread-64srzx`, PR #33 avoinna | Ylläpitäjän katselmointi ja yhdistäminen. |
+| #32 Muut jutut -lista | Valmis, PR #33 yhdistetty 28.12.2026 (ylläpitäjän pyynnöstä) | Tarkista sivu puhelimella ja `juttulista`-kampanja GoatCounterissa. |
 | #28 Juttu: antipodit | Luonnos haarassa `juttu/antipodit` | Ylläpitäjän kommenttikohdat, kuvien tekstit puhelimelle (`ohje.qmd`, *Kuvat*), sitten julkaisu ohjeen osan D mukaan. |
 
 ## Odottaa ylläpitäjää
